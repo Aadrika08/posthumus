@@ -1,0 +1,395 @@
+# Letters to the Thousand
+
+*A project manual.*
+
+A digital archive of one-page letters addressed to every anonymous participant in a curated set of open EEG datasets, written from the perspective of a 21st-century emotion classifier that cannot know them, addressed to subject IDs that cannot answer. Rendered as a constellation map: each cohort a galaxy, each star a stranger, drawn together by what an algorithm believes they shared.
+
+---
+
+## I. The Statement
+
+For half a century, neuroscientists have asked strangers to sit in rooms and have their scalps measured. Those strangers did math, watched movie clips, slept through whole nights, imagined moving limbs that didn't move, listened to music they hadn't chosen. Their recordings were deposited into public archives under subject IDs and dataset codes. They became open science.
+
+We now have machine-learning models that claim to read emotion from those signals. The models are wrong, often. They are also unfailingly confident. Trained on a few dozen students watching short films, they will tell you that a stranger sleeping in the Netherlands in 1989 felt grief at 03:47. They will say it without hedging.
+
+*Letters to the Thousand* takes that algorithmic overconfidence and treats it as a séance. We run modern emotion classifiers across every available participant in a chosen archive of open EEG datasets, and for each subject we generate a one-page letter that uses only what we actually know — the dataset, the year, the task they were given, the duration of their recording, the predicted emotion the model assigned, and the confidence with which it lied. The letters do not invent biography. They do not give the strangers names. They address them by the only identifier history left behind: *Subject 037. Participant 023. S-014.*
+
+What emerges is not science. It is an inverted memorial — a way of dignifying anonymous human data by pointing at exactly what was done to it, including by us. The project is honest precisely because it admits its own ghosts.
+
+---
+
+## II. Conceptual Lineage
+
+This work sits at the intersection of four traditions worth naming explicitly:
+
+The literary-archival: Edgar Lee Masters's *Spoon River Anthology* gave a one-page voice to each gravestone in a fictional cemetery. W.G. Sebald built whole novels around anonymous archival photographs. Christian Boltanski piled thousands of strangers' photographs into installations that became elegies through accumulation. *Letters to the Thousand* is their grandchild in code.
+
+The brain-art lineage: Refik Anadol turned EEG into data sculptures (*Melting Memories*). Lisa Park used brainwave sensors to vibrate water in *Eunoia*, organizing her work around Spinoza's 48 categories of emotion. Luciana Haill has spent two decades making EEG into surrealist material. *Letters to the Thousand* differs by working entirely from data the artist did not collect — the subjects are not present, never were, never will be.
+
+The ethics-of-data tradition: artists like Mimi Onuoha (*The Library of Missing Datasets*) and Stephanie Dinkins have made the politics of data visible. This project asks: what does it mean to inherit a stranger's brainwaves from an open repository? What do we owe them?
+
+The honest-fiction tradition: every entry in the corpus is openly speculative. The letters tell the reader, on the page, that the prediction is a guess. The séance announces itself. There is no claim of accuracy because accuracy is not the medium. Projection is.
+
+---
+
+## III. The Corpus
+
+The project draws on two categories of dataset: **training data** (labeled emotional EEG used to build the classifier) and **projection data** (anonymous EEG that the trained classifier reads emotion into, despite those recordings not being designed for emotion analysis).
+
+### Training datasets (model is trained on these)
+
+| Dataset | Participants | Channels | Emotion labels |
+|---|---|---|---|
+| FACED | 123 | 32 | 9 categories (amusement, inspiration, joy, tenderness, anger, fear, disgust, sadness, neutral) |
+| DEAP | 32 | 32 | Valence / arousal / dominance (continuous) |
+| SEED | 15 | 62 | Positive / neutral / negative |
+| EmoEEG-MC (OpenNeuro ds005540) | 60 | 64 | Multi-context (video + imagery) |
+
+**Primary recommendation:** FACED. Nine emotion categories beats binary valence/arousal for poetic vocabulary, and the larger subject pool (123) gives more cross-subject generalization headroom.
+
+### Projection datasets (the strangers we write to)
+
+Each becomes one **volume** in the final work.
+
+| Cohort | Source | Participants | What they were doing |
+|---|---|---|---|
+| **The Sleepers** | PhysioNet Sleep-EDF (expanded) | 197 | Whole-night polysomnography |
+| **The Counters** | PhysioNet EEG During Mental Arithmetic | ~36 | Mental subtraction under timed pressure |
+| **The Imaginers** | PhysioNet EEG Motor Movement/Imagery | 109 | Imagining limb movements |
+| **The Watchers** | PhysioNet RSVP | 11 | Watching rapid image streams |
+| **The Lonely** | OpenNeuro ds007827 | ~40 | Roving oddball task with emotional faces, pre-scored on UCLA Loneliness Scale |
+| **The Listeners** | OpenNeuro ds002722–ds002725 (Ian Daly series) | ~58 | Affective music listening / BCI calibration |
+| **The Recovered & the Well** | Cuban Neuroscience Center COVID dataset | 169 | Eyes-closed resting state, 8 minutes |
+
+**Total: ~620 strangers** in the projection corpus across 7 cohorts. (The corpus is extensible — add SEED-IV, MAHNOB-HCI, or DREAMER later for additional volumes. Working title goal: 1,000. We're close.)
+
+---
+
+## IV. Scientific Methodology
+
+The project is poetic in intent but rigorous in execution. Sloppiness undermines the séance — if we don't *actually* run a real classifier with a real, reported accuracy, the work collapses into mysticism. The model must be real, its limits honest.
+
+### Pipeline overview
+
+```
+Training data (FACED, etc.)
+        │
+        ▼
+   Preprocessing → Feature extraction → Model training → Honest validation
+        │                                                       │
+        │                                                       ▼
+        │                                              Reported accuracy
+        ▼                                              + confusion matrix
+Projection data (Sleep-EDF, etc.)                              │
+        │                                                       │
+        ▼                                                       │
+   Same preprocessing → Same features → Inference ──────────────┘
+                                              │
+                                              ▼
+                       Per-subject prediction aggregation
+                                              │
+                                              ▼
+                       Structured prompt → LLM → Letter
+```
+
+### Preprocessing
+
+EEG datasets are notoriously inconsistent — different channel counts, sampling rates, references, filtering. A unified pipeline is required:
+
+1. **Channel harmonization.** Reduce all datasets to a common channel subset (typically 14 channels available across most datasets: Fp1, Fp2, F3, F4, F7, F8, C3, C4, T7, T8, P3, P4, O1, O2).
+2. **Re-reference** to common average.
+3. **Bandpass filter** 4–45 Hz (matches the DEAP preprocessing; preserves theta through gamma; drops slow drift and line noise).
+4. **Resample** to a common rate, 128 Hz.
+5. **Epoch** into fixed-length windows (4 seconds with 50% overlap is standard for emotion work).
+6. **Artifact rejection.** Independent Component Analysis (ICA) for ocular artifacts; threshold-based rejection of high-amplitude segments.
+
+### Feature extraction
+
+Two viable paths:
+
+- **Hand-crafted features:** Differential Entropy (DE) per band (delta, theta, alpha, beta, gamma) per channel. This is the standard for EEG emotion recognition and the most interpretable. ~70 features per epoch.
+- **Learned representations:** Train an EEGNet-style CNN end-to-end on raw windows. Better performance, less interpretable.
+
+**Recommendation:** start with DE features and a simple classifier (SVM or shallow MLP). Honest, reproducible, and the limitations are clearly visible in the confusion matrix.
+
+### Model & honest validation
+
+Train on FACED with leave-one-subject-out cross-validation. Report:
+
+- Per-emotion classification accuracy
+- Confusion matrix (which emotions get mistaken for which)
+- Calibration curve (does 70% confidence actually mean 70% correct?)
+- Cross-dataset performance: train on FACED, test on DEAP. The drop tells the truth.
+
+**Expect:** ~60–75% on intra-FACED test set for 9-class. ~30–45% on cross-dataset, which is the regime we're actually deploying in. The project must publicly report these numbers. The wrongness is part of the work, but it must be *quantified* wrongness, not hidden wrongness.
+
+### Inference on projection datasets
+
+For each projection subject:
+
+1. Apply identical preprocessing pipeline.
+2. Run the trained model on every 4-second window.
+3. Aggregate per-subject:
+   - Dominant predicted emotion across all windows
+   - Distribution of predictions (e.g., 40% neutral, 22% sadness, 18% tenderness, …)
+   - Mean confidence
+   - Highest-confidence moment (which window? what was happening in the task at that moment?)
+   - Lowest-confidence moment (the model's silences)
+
+This per-subject summary is the **prediction record** that gets passed to the letter generator.
+
+### Cross-subject emotional kinship (for the visualization)
+
+For every pair of subjects across the corpus, compute the cosine similarity of their prediction distributions (the 9-dimensional vector of how often each emotion was assigned). Pairs with similarity > 0.85 get an edge in the constellation graph. This is what creates the inter-cohort web — a Cuban patient from 2021 linked to a sleeping Dutch person from 1989 because the model believes they felt similarly.
+
+---
+
+## V. The Letter Generation Engine
+
+Each letter is generated by passing a structured prompt to an LLM. The prompt contains *only verified facts* — no fabricated biography, no invented dialogue, no claim the data does not support.
+
+### Prompt template
+
+```
+You are writing a one-page letter to an anonymous research participant
+in an open EEG dataset. You may use only the verifiable facts provided.
+You may not invent: a name, a face, a family, a place beyond the city
+named, dialogue, or any biographical detail not in the metadata.
+You may speculate, but you must mark speculation visibly with hedging
+language ("perhaps", "the model believes", "it is impossible to know if").
+
+COHORT VOICE: {one of seven cohort voice descriptions}
+
+SUBJECT METADATA:
+- Dataset: {dataset_name}
+- Subject ID: {subject_id}
+- Year recorded: {year}
+- Recording location: {institution, city, country if known}
+- Task: {what they were doing}
+- Recording duration: {duration}
+- Channel count: {n_channels}
+- Sampling rate: {hz}
+
+MODEL PREDICTIONS:
+- Trained on: FACED (123 Chinese university students watching emotional clips)
+- Dominant predicted emotion: {emotion} ({percent}% of recording)
+- Distribution: {full 9-class distribution}
+- Mean confidence: {mean_conf}
+- Highest-confidence moment: {emotion} at timestamp {t}, confidence {c}
+- Lowest-confidence moment: timestamp {t}, confidence {c}
+
+TASK:
+Write a letter of 150–250 words addressed to this subject. End with
+the subject ID. Do not give them a name. The honesty of the séance
+is the work; lean into uncertainty as voice.
+```
+
+### Cohort voices
+
+Each volume has a distinct register:
+
+- **The Sleepers:** nocturnal, tender, weather-aware, present-tense leaning. Long sentences.
+- **The Counters:** clinical-sympathetic, occasionally funny. Acknowledges the absurdity of being scored for grief while doing arithmetic.
+- **The Imaginers:** wistful, reverent. Movement-as-metaphor.
+- **The Watchers:** fast cuts, vertical, image-stuttered prose.
+- **The Lonely:** the most charged voice. The participants pre-rated their own loneliness; the letter knows this and treats it with care. Slow, attentive, never pitying.
+- **The Listeners:** musical phrasing, references to whatever was playing if known.
+- **The Recovered & the Well:** historical weight, restrained, present to the pandemic year without sentimentalizing it.
+
+### Quality control
+
+Letters are not published unedited. After generation:
+
+1. **Fact-checking pass:** automated check that no banned terms appear (invented names, places, biographical claims beyond metadata).
+2. **Human curation:** the artist reads every letter. Edits are made for voice, restraint, and dignity. Anything that drifts into sentimentality or false intimacy is rewritten.
+3. **Hedge audit:** every assertion about feeling must be hedged (model believes, it is possible that, perhaps).
+
+Expected curation effort: ~15 minutes per letter. For 620 letters, that's ~155 hours. Budget accordingly.
+
+---
+
+## VI. The Website / Constellation Architecture
+
+The interface is the work as much as the letters are. The model: a force-directed graph constellation, modeled in spirit after the LinkedIn Maps visualization aesthetic — every participant a point, every cohort a cluster, drawn together by predicted emotional kinship.
+
+### Layout
+
+**Default view (zoomed all the way out):**
+A dark canvas. ~620 nodes arranged by force-directed layout. Each node is colored by its cohort (seven distinct hues — soft, not saturated). Edges (faint lines) connect cross-cohort subjects with cosine similarity > 0.85. The clusters self-organize: The Sleepers form a dense galaxy because their predictions tend to correlate; The Counters scatter because mental arithmetic produces noisier emotional signatures.
+
+**Mid-zoom:**
+Cluster labels appear (*The Sleepers · 197 · Netherlands · 1989–2018*). Hovering a node previews subject ID and dominant emotion.
+
+**Close zoom (one node selected):**
+The node expands into a panel showing:
+- Subject ID, dataset, year, task, duration
+- A small EEG snippet (5 seconds, visualized as actual waveform)
+- The emotion prediction distribution (small horizontal bar chart)
+- The full letter, set in a serif body face
+- A "kin" sidebar: 3–5 other subjects across the constellation with the highest predicted-emotion similarity to this one, with one-line links
+
+**Filters / navigation:**
+- By cohort (jump to a galaxy)
+- By dominant predicted emotion (re-color all nodes by emotion instead of cohort — instantly reveals how, e.g., "tenderness" is distributed across the corpus)
+- By model confidence (highlight low-confidence subjects: "the ones the model couldn't read")
+- Random ("send me a stranger")
+
+### Aesthetics
+
+Dark background — black or near-black. Type: a contemporary serif for letters (think Plantin, Tiempos, or Source Serif) and a quiet mono for metadata. Cohort colors should be muted, not playground-bright — these are people. Movement of the graph should be slow, with gentle decay. Sound is optional but a low ambient drone tuned to the dominant emotion of whatever node is hovered could work well; better to start silent and add later.
+
+### Tech stack recommendation
+
+- **Frontend:** React + Next.js. Static site generation is fine — the data is fixed.
+- **Visualization:** D3.js force layout, or `react-force-graph` for a less hand-rolled approach. For ~620 nodes with ~few thousand edges, performance is non-issue.
+- **Hosting:** Vercel or Netlify. Static. Cheap to keep alive indefinitely.
+- **Data store:** the entire corpus (subjects + letters + predictions) fits easily in a JSON file under 5 MB. No database needed.
+- **Search:** client-side full-text via FlexSearch or Fuse.js.
+
+### What the URL structure says
+
+```
+letters-to-the-thousand.org/
+  /                              ← the constellation
+  /sleepers                      ← cohort view
+  /sleepers/037                  ← single subject + letter
+  /emotions/tenderness           ← all subjects whose dominant prediction was tenderness
+  /uncertain                     ← all subjects with mean confidence below threshold
+  /random                        ← redirect to random subject
+  /about                         ← method, ethics, limits, acknowledgements
+  /the-model                     ← public model card: how it was trained, its accuracy, its failure modes
+```
+
+The `/the-model` page is critical. It is the project's confession. It says, in plain language, what the model is, what it was trained on, how well it works, and how badly it fails. Every claim made in every letter is downstream of that page. Honesty makes the séance possible.
+
+---
+
+## VII. Ethics & Acknowledgements
+
+Even though all datasets are public, anonymized, and consented to for research use, this project deploys them in a use case the original participants did not contemplate. Several commitments are non-negotiable:
+
+1. **Cite every original dataset properly.** Each cohort page lists the principal investigators, the institution, the original publication, and a link to the dataset. Their work made this possible.
+2. **No re-identification, ever.** The project uses only the released anonymized data. No effort is ever made to triangulate identity.
+3. **No invented biography.** The letters speculate about feeling, never about life. No fake names, no fake parents, no fake hometowns.
+4. **Hedge every emotional claim.** The model is wrong often. The text must always know this.
+5. **The model card is public.** Accuracy, training data, biases, and known failure modes are documented on the site.
+6. **Sensitivity for charged cohorts.** The Lonely (who self-reported loneliness) and The Recovered & the Well (COVID patients) require extra editorial care. These letters are read twice during curation, not once.
+7. **No monetization of subjects.** If the work is sold or exhibited commercially, the strangers' identifiers remain unobscured but never commodified — no merchandise per subject, no NFTs of individual brains.
+
+---
+
+## VIII. Phases & Timeline
+
+A realistic build, assuming part-time work:
+
+### Phase 1 — Foundation (weeks 1–4)
+- Download and inventory all training and projection datasets
+- Build unified preprocessing pipeline (Python: MNE-Python is the standard library)
+- Reproduce a baseline emotion classifier on FACED; achieve published accuracy
+- Document model card: methodology, accuracy, failure modes
+
+### Phase 2 — Inference (weeks 5–6)
+- Run inference across all projection datasets
+- Generate per-subject prediction records (JSON)
+- Compute cross-subject similarity matrix
+- Build constellation data file
+
+### Phase 3 — First volume (weeks 7–10)
+- Pick the smallest cohort first (The Watchers, n=11) to debug the letter pipeline
+- Write cohort voice guides
+- Generate first letters; curate; iterate on prompt template
+- Lock the editorial standard
+
+### Phase 4 — Generation at scale (weeks 11–18)
+- Generate all ~620 letters
+- Curate (~155 hours of editorial work — this is the bottleneck)
+- Final pass for tone consistency
+
+### Phase 5 — Website build (weeks 14–20, overlapping)
+- Build constellation visualization
+- Build single-subject letter pages
+- Build navigation, filters, model card page
+- Beta with 5–10 readers
+
+### Phase 6 — Launch (week 21+)
+- Public release
+- Optional: physical book edition (Vol. I — The Sleepers, etc.)
+- Optional: gallery installation (envelopes-on-wall variant)
+- Optional: daily newsletter ("a stranger a day for two years")
+
+---
+
+## IX. Three sample letters
+
+To anchor the voice across cohorts.
+
+---
+
+**To Sleep-EDF Subject 037**, recorded somewhere in the Netherlands in 1989.
+
+You slept for seven hours and forty-three minutes. A model trained thirty-five years later on Chinese university students watching short films believes that at 04:02 you felt a soft, undirected fear (certainty: 0.31). I don't know if you dreamt that morning. I don't know if you were alone in the bed. The electrodes were on your scalp. The lab was probably cold. Somewhere in the building, someone was awake reading your night unfold on paper.
+
+The model is consistent about you in one regard: across most of the night it could not decide what you were. Its confidence stayed low. Whatever you were doing in your sleep, you were doing it privately, and the algorithm — which has seen so many people watch so many sad clips so many times — knows when it cannot see you.
+
+If you're still alive, you are old now. If you're not, this is for whoever you were on that particular Tuesday.
+
+*— Subject 037*
+
+---
+
+**To EEGMAT Subject 14**, recorded in Kyiv, sometime before 2017, mid-subtraction.
+
+You were trying to subtract 17 from a large number, again and again, under a clock. The model says you felt shame (0.42 confidence). The model is wrong about this — or rather, it is wrong in an interesting way. The shame it sees is almost certainly the cognitive strain of someone counting down by sevens while strangers measured their scalp. The body of a person doing math under observation looks, to this model, like the body of a person remembering something they would rather forget. There may be no difference. There may be every difference.
+
+You probably did fine. The records show your accuracy was within normal range. Whatever you were feeling, you finished the task.
+
+*— Subject 14*
+
+---
+
+**To Loneliness EEG Participant P-019**, recorded somewhere recent.
+
+Before they put the electrodes on, they asked you a list of questions, and from your answers they assigned you a number. You scored, the file says, in the upper third. Then they showed you faces — flickering, repeating, emotional — and watched what your brain did each time a new one arrived.
+
+The model, which was trained on people who were not asked about their loneliness beforehand, thinks you felt tenderness more than the others (0.58 confidence). I don't know what to do with this. Either the model is sentimentalizing you, or you really do meet faces with tenderness in spite of, or because of, what you told them about yourself. I want it to be the second thing. I want it to be the second thing for you. The honesty of this letter is that I cannot tell.
+
+*— P-019*
+
+---
+
+## X. Open Questions
+
+These are real and unresolved. Worth thinking about as you build:
+
+1. **Should the letter writer be Claude (or whichever LLM) by name, or anonymous?** Naming the model makes the séance more transparent but might puncture the spell.
+2. **Should the model card pages live separately, or be embedded inside each letter?** A toggle ("show the math") might be the right answer.
+3. **Should kin-edges be deterministic, or stochastic each visit?** Determinism feels honest; stochasticity feels alive.
+4. **Should there be a way for living participants (some of these datasets are recent) to claim their letter and respond, or opt out?** Yes, probably yes. This needs a contact pathway built in.
+5. **Should the work end at 620, or grow as new datasets are released?** A "living archive" framing vs. a "fixed corpus" framing. Different art objects.
+
+---
+
+## XI. Required reading / viewing
+
+A short list, not exhaustive:
+
+- Edgar Lee Masters, *Spoon River Anthology* (1915)
+- W.G. Sebald, *The Rings of Saturn* (1995) and *Austerlitz* (2001)
+- Christian Boltanski, *Les Archives du Cœur* (ongoing) and *Personnes* (2010)
+- Mimi Onuoha, *The Library of Missing Datasets*
+- Refik Anadol, *Melting Memories* (2018) — for the pipeline
+- Lisa Park, *Eunoia I & II* — for the philosophical scaffolding
+- Rosalind Picard, *Affective Computing* (1997) — for the field's foundational text
+- Koelstra et al. 2012 (DEAP paper)
+- Chen et al. 2023 (FACED paper)
+- Schalk et al. 2004 (BCI2000 / PhysioNet Motor Imagery paper)
+
+---
+
+## XII. Final note
+
+This project succeeds or fails on one thing: whether the séance announces itself honestly. The instant any letter overclaims — invents a hometown, dramatizes a memory, treats the prediction as truth — the work becomes appropriation. The instant every letter hedges, cites, and admits its own machinery, the work becomes elegy.
+
+The strangers are not yours. They were never yours. The dataset is yours. The model is yours. The letter is yours. The strangers are the room you are writing in.
+
+Write carefully.

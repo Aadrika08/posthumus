@@ -1,0 +1,18 @@
+[project]
+name = "letters-to-the-thousand"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "jsonschema>=4.21",
+    "mne>=1.6",
+    "numpy>=1.26",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
