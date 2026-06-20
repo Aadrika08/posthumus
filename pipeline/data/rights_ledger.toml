@@ -1,0 +1,59 @@
+# pipeline/data/rights_ledger.toml
+# Rights + availability per dataset. `available` set true after verified download;
+# `rights_ok` true only when license permits public artistic display + derivative
+# text + waveform-excerpt redistribution. Both true => cohort is CLEARED.
+# Values below are PROVISIONAL pending the v0.1 manual review of each license.
+
+[faced]
+available = false
+rights_ok = false
+license = "TBD-review"
+redistribution_note = "pending license read"
+
+[deap]
+available = false
+rights_ok = false
+license = "TBD-review"
+redistribution_note = "pending license read"
+
+[sleepers]
+available = false
+rights_ok = false
+license = "ODC-BY-1.0 (PhysioNet) - confirm waveform reuse"
+redistribution_note = "pending license read"
+
+[counters]
+available = false
+rights_ok = false
+license = "ODC-BY-1.0 (PhysioNet) - confirm waveform reuse"
+redistribution_note = "pending license read"
+
+[imaginers]
+available = false
+rights_ok = false
+license = "ODC-BY-1.0 (PhysioNet) - confirm waveform reuse"
+redistribution_note = "pending license read"
+
+[watchers]
+available = false
+rights_ok = false
+license = "ODC-BY-1.0 (PhysioNet) - confirm waveform reuse"
+redistribution_note = "pending license read"
+
+[lonely]
+available = false
+rights_ok = false
+license = "CC0 (OpenNeuro) - confirm sensitive-cohort display"
+redistribution_note = "pending license read"
+
+[listeners]
+available = false
+rights_ok = false
+license = "CC0 (OpenNeuro) - confirm waveform reuse"
+redistribution_note = "pending license read"
+
+[recovered]
+available = false
+rights_ok = false
+license = "TBD-review"
+redistribution_note = "pending license read"
