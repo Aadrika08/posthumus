@@ -1,0 +1,21 @@
+{
+  "name": "letters-web",
+  "private": true,
+  "scripts": {
+    "prebuild": "node scripts/build-corpus.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-force-graph-2d": "^1.25"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/react": "^19",
+    "@types/node": "^24"
+  }
+}
