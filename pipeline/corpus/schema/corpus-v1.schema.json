@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "letters-to-the-thousand/corpus-v1",
+  "type": "object",
+  "required": ["schema_version", "subjects", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "subjects": { "type": "array", "items": { "$ref": "#/$defs/subject" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
+  },
+  "$defs": {
+    "emotion": {
+      "enum": ["amusement", "inspiration", "joy", "tenderness", "anger",
+               "fear", "disgust", "sadness", "neutral"]
+    },
+    "cohort": {
+      "enum": ["sleepers", "counters", "imaginers", "watchers",
+               "lonely", "listeners", "recovered"]
+    },
+    "subject": {
+      "type": "object",
+      "required": ["subject_id", "cohort", "dataset", "year", "task",
+                   "duration_seconds", "n_channels", "sampling_rate", "provenance"],
+      "additionalProperties": false,
+      "properties": {
+        "subject_id": { "type": "string", "minLength": 1 },
+        "cohort": { "$ref": "#/$defs/cohort" },
+        "dataset": { "type": "string", "minLength": 1 },
+        "year": { "type": ["integer", "null"], "minimum": 1970, "maximum": 2100 },
+        "institution": { "type": ["string", "null"] },
+        "city": { "type": ["string", "null"] },
+        "country": { "type": ["string", "null"] },
+        "task": { "type": "string", "minLength": 1 },
+        "duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "n_channels": { "type": "integer", "minimum": 1 },
+        "sampling_rate": { "type": "number", "exclusiveMinimum": 0 },
+        "provenance": { "type": "object" },
+        "prediction": { "$ref": "#/$defs/prediction" },
+        "letter": { "$ref": "#/$defs/letter" },
+        "citation": { "$ref": "#/$defs/citation" },
+        "waveform_ref": { "$ref": "#/$defs/waveform_ref" }
+      }
+    },
+    "prediction": { "type": "object" },
+    "letter": { "type": "object" },
+    "citation": { "type": "object" },
+    "waveform_ref": { "type": "object" },
+    "edge": { "type": "object" }
+  }
+}
