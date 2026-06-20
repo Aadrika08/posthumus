@@ -1,0 +1,57 @@
+# pipeline/data/registry.py
+"""Dataset registry + checksum verification. Logic is tested with synthetic files;
+actual downloads are operator-run against the URLs in datasets.toml."""
+import hashlib
+import tomllib
+from dataclasses import dataclass
+from pathlib import Path
+
+REGISTRY_PATH = Path(__file__).parent / "datasets.toml"
+
+
+@dataclass
+class FileSpec:
+    name: str
+    sha256: str
+
+
+@dataclass
+class DatasetEntry:
+    id: str
+    kind: str
+    source: str
+    url: str
+    files: list[FileSpec]
+
+
+def load_registry(path: Path = REGISTRY_PATH) -> dict[str, DatasetEntry]:
+    with path.open("rb") as fh:
+        raw = tomllib.load(fh)
+    out: dict[str, DatasetEntry] = {}
+    for ds_id, body in raw.items():
+        files = [FileSpec(f["name"], f.get("sha256", "")) for f in body["files"]]
+        out[ds_id] = DatasetEntry(ds_id, body["kind"], body["source"], body["url"], files)
+    return out
+
+
+def verify_file(path: Path, expected_sha256: str) -> bool:
+    if not path.exists():
+        return False
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest() == expected_sha256
+
+
+def verify_dataset(entry: DatasetEntry, raw_root: Path) -> list[str]:
+    """Return list of problems. A file with empty sha256 must merely exist."""
+    problems: list[str] = []
+    ds_dir = raw_root / entry.id
+    for spec in entry.files:
+        fpath = ds_dir / spec.name
+        if not fpath.exists():
+            problems.append(f"missing: {entry.id}/{spec.name}")
+        elif spec.sha256 and not verify_file(fpath, spec.sha256):
+            problems.append(f"checksum mismatch: {entry.id}/{spec.name}")
+    return problems

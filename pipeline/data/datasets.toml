@@ -1,0 +1,57 @@
+# pipeline/data/datasets.toml
+# Registry of all datasets. `sha256` is filled in after first verified download
+# (left empty here; verify_dataset treats empty sha256 as "present-but-unverified").
+
+[faced]
+kind = "training"
+source = "FACED"
+url = "https://www.synapse.org/#!Synapse:syn50614194"
+files = [{ name = "faced.zip", sha256 = "" }]
+
+[deap]
+kind = "training"
+source = "DEAP"
+url = "https://www.eecs.qmul.ac.uk/mmv/datasets/deap/"
+files = [{ name = "deap.zip", sha256 = "" }]
+
+[sleepers]
+kind = "projection"
+source = "Sleep-EDF-expanded"
+url = "https://physionet.org/content/sleep-edfx/"
+files = [{ name = "sleep-edfx.zip", sha256 = "" }]
+
+[counters]
+kind = "projection"
+source = "EEG-Mental-Arithmetic"
+url = "https://physionet.org/content/eegmat/"
+files = [{ name = "eegmat.zip", sha256 = "" }]
+
+[imaginers]
+kind = "projection"
+source = "Motor-Movement-Imagery"
+url = "https://physionet.org/content/eegmmidb/"
+files = [{ name = "eegmmidb.zip", sha256 = "" }]
+
+[watchers]
+kind = "projection"
+source = "RSVP"
+url = "https://physionet.org/content/ltrsvp/"
+files = [{ name = "rsvp.zip", sha256 = "" }]
+
+[lonely]
+kind = "projection"
+source = "ds007827"
+url = "https://openneuro.org/datasets/ds007827"
+files = [{ name = "ds007827.zip", sha256 = "" }]
+
+[listeners]
+kind = "projection"
+source = "ds002722-725"
+url = "https://openneuro.org/datasets/ds002722"
+files = [{ name = "ds002722.zip", sha256 = "" }]
+
+[recovered]
+kind = "projection"
+source = "Cuban-COVID"
+url = "https://doi.org/10.7303/syn25164080"
+files = [{ name = "cuban-covid.zip", sha256 = "" }]
