@@ -1,8 +1,6 @@
 # tests/data/test_registry.py
 import hashlib
-from pathlib import Path
 
-import pytest
 from pipeline.data.registry import load_registry, verify_file, verify_dataset
 
 

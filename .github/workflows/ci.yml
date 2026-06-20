@@ -11,6 +11,7 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run pytest -v
+      - run: uv run python -m pipeline.data.gate_report
   web:
     runs-on: ubuntu-latest
     defaults:
