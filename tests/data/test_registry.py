@@ -24,3 +24,16 @@ def test_verify_dataset_reports_missing(tmp_path):
     entry = reg["watchers"]
     missing = verify_dataset(entry, tmp_path)  # nothing downloaded
     assert len(missing) == len(entry.files)
+
+
+def test_verify_dataset_rejects_present_file_with_empty_checksum(tmp_path):
+    reg = load_registry()
+    entry = reg["watchers"]
+    dataset_dir = tmp_path / entry.id
+    dataset_dir.mkdir()
+    for spec in entry.files:
+        (dataset_dir / spec.name).write_bytes(b"present but not verified")
+
+    assert verify_dataset(entry, tmp_path) == [
+        f"unverified checksum: {entry.id}/{spec.name}" for spec in entry.files
+    ]

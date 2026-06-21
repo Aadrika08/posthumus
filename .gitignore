@@ -4,7 +4,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 # datasets + generated artifacts — never committed
-pipeline/data/raw/
+pipeline/data/raw
 pipeline/corpus/out/
 web/assets/waveforms/
 web/node_modules/

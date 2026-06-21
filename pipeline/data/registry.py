@@ -52,6 +52,8 @@ def verify_dataset(entry: DatasetEntry, raw_root: Path) -> list[str]:
         fpath = ds_dir / spec.name
         if not fpath.exists():
             problems.append(f"missing: {entry.id}/{spec.name}")
-        elif spec.sha256 and not verify_file(fpath, spec.sha256):
+        elif not spec.sha256:
+            problems.append(f"unverified checksum: {entry.id}/{spec.name}")
+        elif not verify_file(fpath, spec.sha256):
             problems.append(f"checksum mismatch: {entry.id}/{spec.name}")
     return problems
