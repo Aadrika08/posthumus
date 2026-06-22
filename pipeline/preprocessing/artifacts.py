@@ -1,0 +1,31 @@
+"""Artifact-cleaning outcomes shared by adapters and QA."""
+
+from dataclasses import asdict, dataclass
+
+
+@dataclass(frozen=True)
+class ArtifactOutcome:
+    status: str
+    components: tuple[int, ...]
+    scores: tuple[float, ...]
+    fallback_used: bool
+    note: str
+
+    def to_dict(self) -> dict:
+        return asdict(self) | {
+            "components": list(self.components),
+            "scores": list(self.scores),
+        }
+
+
+def counters_artifact_outcome() -> ArtifactOutcome:
+    return ArtifactOutcome(
+        status="skipped_no_ocular_reference",
+        components=(),
+        scores=(),
+        fallback_used=True,
+        note=(
+            "Counters has no EOG reference channel and documents upstream ICA "
+            "cleaning; local amplitude rejection remains active."
+        ),
+    )
