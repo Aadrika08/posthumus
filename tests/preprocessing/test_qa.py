@@ -14,6 +14,7 @@ def _record(recording_id: str, candidate: int, rejected: int) -> RecordingQA:
     return RecordingQA(
         dataset_id="counters",
         recording_id=recording_id,
+        adapter_version="counters-v1",
         source_path=f"counters/{recording_id}.edf",
         source_checksum="abc",
         original_channels=("Fp1", "T3", "ECG"),
@@ -33,6 +34,8 @@ def _record(recording_id: str, candidate: int, rejected: int) -> RecordingQA:
         candidate_epochs=candidate,
         retained_epochs=retained,
         rejected_epochs=rejected,
+        reject_peak_to_peak_uv=150.0,
+        rejection_reasons={"peak_to_peak_amplitude": rejected},
         rejection_fraction=rejected / candidate,
         source_duration_seconds=10.0,
         retained_duration_seconds=10.0 * coverage,
@@ -49,8 +52,20 @@ def test_aggregate_qa_enforces_dataset_rejection_ceiling():
     failing = aggregate_dataset_qa([_record("a", 10, 3)], 0.20)
 
     assert passing.gate_passed is True
+    assert passing.rejection_ceiling == 0.20
     assert failing.gate_passed is False
     assert "aggregate rejection" in failing.gate_failures[0]
+
+
+def test_aggregate_qa_enforces_expected_recording_count():
+    report = aggregate_dataset_qa(
+        [_record("a", 10, 1)],
+        0.20,
+        expected_recordings=2,
+    )
+
+    assert report.gate_passed is False
+    assert "expected 2 recordings, found 1" in report.gate_failures
 
 
 def test_qa_json_is_deterministic(tmp_path):
@@ -63,3 +78,4 @@ def test_qa_json_is_deterministic(tmp_path):
         "a",
         "b",
     ]
+    assert json.loads(first.read_text())["rejection_ceiling"] == 0.2

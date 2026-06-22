@@ -9,6 +9,7 @@ from pipeline.config.target_channels import TARGET_CHANNELS
 
 COUNTERS_PATTERN = "Subject??_[12].edf"
 COUNTERS_ALIASES = {"T3": "T7", "T4": "T8"}
+COUNTERS_ADAPTER_VERSION = "counters-v1"
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,7 @@ def normalize_counters_channels(
 
 class CountersAdapter:
     dataset_id = "counters"
+    version = COUNTERS_ADAPTER_VERSION
 
     def discover(self, dataset_root: Path) -> list[Path]:
         return sorted(dataset_root.glob(COUNTERS_PATTERN))

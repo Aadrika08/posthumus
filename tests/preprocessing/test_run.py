@@ -21,9 +21,17 @@ def test_real_counters_recording_meets_tensor_and_qa_contract():
 
     assert result.tensor.shape[1:] == (14, 512)
     assert qa.recording_id == "Subject00_1"
+    assert qa.adapter_version == "counters-v1"
     assert qa.artifact.status == "skipped_no_ocular_reference"
     assert qa.original_unit == "µV"
     assert qa.final_unit == "uV"
+    assert qa.reject_peak_to_peak_uv == 150.0
+    assert qa.rejection_reasons == {"peak_to_peak_amplitude": qa.rejected_epochs}
+    assert qa.retained_duration_seconds == result.retained_coverage_seconds
+    assert qa.coverage_fraction == min(
+        1.0,
+        result.retained_coverage_seconds / result.source_duration_seconds,
+    )
     assert qa.failures == ()
 
 

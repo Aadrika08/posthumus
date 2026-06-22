@@ -23,6 +23,32 @@ class PreprocessingResult:
     rejected_epochs: int
     rejection_fraction: float
     source_duration_seconds: float
+    retained_coverage_seconds: float
+
+
+def covered_seconds(
+    epoch_starts_seconds: np.ndarray,
+    epoch_seconds: float,
+    source_duration_seconds: float,
+) -> float:
+    if not len(epoch_starts_seconds):
+        return 0.0
+    intervals = sorted(
+        (
+            max(0.0, float(start)),
+            min(source_duration_seconds, float(start) + epoch_seconds),
+        )
+        for start in epoch_starts_seconds
+    )
+    total = 0.0
+    current_start, current_end = intervals[0]
+    for start, end in intervals[1:]:
+        if start <= current_end:
+            current_end = max(current_end, end)
+        else:
+            total += current_end - current_start
+            current_start, current_end = start, end
+    return total + current_end - current_start
 
 
 def preprocess_raw(
@@ -60,6 +86,7 @@ def preprocess_raw(
     candidate = len(data_v)
     retained = int(keep.sum())
     rejected = candidate - retained
+    source_duration = float(raw.duration)
     return PreprocessingResult(
         tensor=tensor,
         epoch_starts_seconds=starts,
@@ -73,5 +100,10 @@ def preprocess_raw(
         retained_epochs=retained,
         rejected_epochs=rejected,
         rejection_fraction=rejected / candidate if candidate else 1.0,
-        source_duration_seconds=float(raw.duration),
+        source_duration_seconds=source_duration,
+        retained_coverage_seconds=covered_seconds(
+            starts,
+            config.epoch_seconds,
+            source_duration,
+        ),
     )

@@ -11,6 +11,7 @@ from pipeline.preprocessing.artifacts import ArtifactOutcome
 class RecordingQA:
     dataset_id: str
     recording_id: str
+    adapter_version: str
     source_path: str
     source_checksum: str
     original_channels: tuple[str, ...]
@@ -30,6 +31,8 @@ class RecordingQA:
     candidate_epochs: int
     retained_epochs: int
     rejected_epochs: int
+    reject_peak_to_peak_uv: float
+    rejection_reasons: dict[str, int]
     rejection_fraction: float
     source_duration_seconds: float
     retained_duration_seconds: float
@@ -43,6 +46,7 @@ class RecordingQA:
         return {
             "dataset_id": self.dataset_id,
             "recording_id": self.recording_id,
+            "adapter_version": self.adapter_version,
             "source_path": self.source_path,
             "source_checksum": self.source_checksum,
             "original_channels": list(self.original_channels),
@@ -62,6 +66,8 @@ class RecordingQA:
             "candidate_epochs": self.candidate_epochs,
             "retained_epochs": self.retained_epochs,
             "rejected_epochs": self.rejected_epochs,
+            "reject_peak_to_peak_uv": self.reject_peak_to_peak_uv,
+            "rejection_reasons": self.rejection_reasons,
             "rejection_fraction": round(self.rejection_fraction, 6),
             "source_duration_seconds": round(self.source_duration_seconds, 6),
             "retained_duration_seconds": round(self.retained_duration_seconds, 6),
@@ -81,6 +87,7 @@ class DatasetQA:
     retained_epochs: int
     rejected_epochs: int
     rejection_fraction: float
+    rejection_ceiling: float
     flagged_recordings: tuple[str, ...]
     gate_passed: bool
     gate_failures: tuple[str, ...]
@@ -99,6 +106,7 @@ class DatasetQA:
             "retained_epochs": self.retained_epochs,
             "rejected_epochs": self.rejected_epochs,
             "rejection_fraction": round(self.rejection_fraction, 6),
+            "rejection_ceiling": self.rejection_ceiling,
             "flagged_recordings": list(self.flagged_recordings),
             "gate_passed": self.gate_passed,
             "gate_failures": list(self.gate_failures),
@@ -115,6 +123,7 @@ def failed_recording_qa(
     return RecordingQA(
         dataset_id=dataset_id,
         recording_id=recording_id,
+        adapter_version="unknown",
         source_path=source_path,
         source_checksum="",
         original_channels=(),
@@ -140,6 +149,8 @@ def failed_recording_qa(
         candidate_epochs=0,
         retained_epochs=0,
         rejected_epochs=0,
+        reject_peak_to_peak_uv=0.0,
+        rejection_reasons={},
         rejection_fraction=1.0,
         source_duration_seconds=0.0,
         retained_duration_seconds=0.0,
@@ -154,6 +165,7 @@ def failed_recording_qa(
 def aggregate_dataset_qa(
     records: list[RecordingQA],
     rejection_ceiling: float,
+    expected_recordings: int | None = None,
 ) -> DatasetQA:
     ordered = tuple(sorted(records, key=lambda item: item.recording_id))
     candidate = sum(record.candidate_epochs for record in ordered)
@@ -170,6 +182,8 @@ def aggregate_dataset_qa(
     failures: list[str] = []
     if not ordered:
         failures.append("no recordings processed")
+    if expected_recordings is not None and len(ordered) != expected_recordings:
+        failures.append(f"expected {expected_recordings} recordings, found {len(ordered)}")
     failed_ids = [record.recording_id for record in ordered if record.failures]
     if failed_ids:
         failures.append(f"recording failures: {', '.join(failed_ids)}")
@@ -193,6 +207,7 @@ def aggregate_dataset_qa(
         retained_epochs=retained,
         rejected_epochs=rejected,
         rejection_fraction=rejection_fraction,
+        rejection_ceiling=rejection_ceiling,
         flagged_recordings=flagged,
         gate_passed=not failures,
         gate_failures=tuple(failures),

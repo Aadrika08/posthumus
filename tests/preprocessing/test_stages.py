@@ -2,7 +2,7 @@ import numpy as np
 import mne
 
 from pipeline.preprocessing.config import DEFAULT_CONFIG
-from pipeline.preprocessing.stages import preprocess_raw
+from pipeline.preprocessing.stages import covered_seconds, preprocess_raw
 
 
 def test_preprocess_raw_returns_locked_tensor_contract(normalized_counters_raw):
@@ -20,6 +20,7 @@ def test_preprocess_raw_returns_locked_tensor_contract(normalized_counters_raw):
     assert np.isfinite(result.tensor).all()
     assert result.candidate_epochs == 4
     np.testing.assert_allclose(result.epoch_starts_seconds, [0.0, 2.0, 4.0, 6.0])
+    assert result.retained_coverage_seconds == 10.0
     assert len(result.epoch_starts_seconds) == result.retained_epochs
 
 
@@ -76,3 +77,8 @@ def test_preprocessing_is_deterministic(normalized_counters_raw):
         first.epoch_starts_seconds,
         second.epoch_starts_seconds,
     )
+
+
+def test_covered_seconds_uses_the_union_of_overlapping_retained_epochs():
+    assert covered_seconds(np.array([0.0, 2.0, 6.0]), 4.0, 10.0) == 10.0
+    assert covered_seconds(np.array([0.0, 6.0]), 4.0, 10.0) == 8.0

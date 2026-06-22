@@ -5,7 +5,11 @@ from pathlib import Path
 
 from pipeline.data.acquisition import load_manifest
 from pipeline.data.registry import REGISTRY_PATH
-from pipeline.preprocessing.adapters import COUNTERS_ALIASES, CountersAdapter
+from pipeline.preprocessing.adapters import (
+    COUNTERS_ADAPTER_VERSION,
+    COUNTERS_ALIASES,
+    CountersAdapter,
+)
 from pipeline.preprocessing.artifacts import counters_artifact_outcome
 from pipeline.preprocessing.config import DEFAULT_CONFIG, PreprocessingConfig
 from pipeline.preprocessing.qa import (
@@ -50,18 +54,17 @@ def process_counters_recording(
     loaded = CountersAdapter().load(path, raw_root)
     _validate_target_units(loaded.provenance.original_units, config.target_channels)
     result = preprocess_raw(loaded.raw, config)
-    coverage = (
-        result.retained_epochs / result.candidate_epochs
-        if result.candidate_epochs
-        else 0.0
+    coverage = min(
+        1.0,
+        result.retained_coverage_seconds / result.source_duration_seconds,
     )
-    retained_duration = result.source_duration_seconds * coverage
     digest = _manifest_digests().get(path.name, "")
     if not digest:
         raise ValueError(f"missing committed checksum for {path.name}")
     qa = RecordingQA(
         dataset_id="counters",
         recording_id=loaded.provenance.recording_id,
+        adapter_version=COUNTERS_ADAPTER_VERSION,
         source_path=loaded.provenance.source_path,
         source_checksum=digest,
         original_channels=loaded.provenance.original_channels,
@@ -81,9 +84,11 @@ def process_counters_recording(
         candidate_epochs=result.candidate_epochs,
         retained_epochs=result.retained_epochs,
         rejected_epochs=result.rejected_epochs,
+        reject_peak_to_peak_uv=config.reject_peak_to_peak_uv,
+        rejection_reasons={"peak_to_peak_amplitude": result.rejected_epochs},
         rejection_fraction=result.rejection_fraction,
         source_duration_seconds=result.source_duration_seconds,
-        retained_duration_seconds=retained_duration,
+        retained_duration_seconds=result.retained_coverage_seconds,
         coverage_fraction=coverage,
         tensor_shape=result.tensor.shape,
         tensor_dtype=str(result.tensor.dtype),
@@ -125,6 +130,7 @@ def process_counters_dataset(
     report = aggregate_dataset_qa(
         records,
         config.max_dataset_rejection_fraction,
+        expected_recordings=72,
     )
     write_dataset_qa(report, report_root / "counters" / "dataset-qa.json")
     return report
