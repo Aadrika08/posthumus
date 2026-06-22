@@ -1,0 +1,100 @@
+# v0.1 inventory reviewed 2026-06-22. Counts are participants, not recordings.
+
+[faced]
+participant_count = 123
+channel_count = 32
+channel_names = ["Fp1", "Fp2", "Fz", "F3", "F4", "F7", "F8", "FC1", "FC2", "FC5", "FC6", "Cz", "C3", "C4", "T7", "T8", "CP1", "CP2", "CP5", "CP6", "Pz", "P3", "P4", "P7", "P8", "PO3", "PO4", "Oz", "O1", "O2", "HEOR", "HEOL"]
+sampling_rates = [250.0, 1000.0]
+reference = "CPz during acquisition; published preprocessing uses common average."
+montage = "International 10-20, NeuSen.W32. Six legacy names in cohort 1 map to the cohort-2 names listed here."
+units = ["uV"]
+quality_notes = "Two acquisition cohorts; raw data are 250 or 1000 Hz. The official preprocessing downsamples to 250 Hz. Inventory is from the data descriptor and Supplementary Tables S2-S3; local archive still requires authenticated download."
+source_url = "https://www.nature.com/articles/s41597-023-02650-w"
+
+[deap]
+participant_count = 32
+channel_count = 32
+channel_names = ["Fp1", "AF3", "F3", "F7", "FC5", "FC1", "C3", "T7", "CP5", "CP1", "P3", "P7", "PO3", "O1", "Oz", "Pz", "Fp2", "AF4", "Fz", "F4", "F8", "FC6", "FC2", "Cz", "C4", "T8", "CP6", "CP2", "P4", "P8", "PO4", "O2"]
+sampling_rates = [128.0, 512.0]
+reference = "BioSemi CMS/DRL during acquisition; official preprocessed distribution is common-average referenced."
+montage = "32-channel BioSemi ActiveTwo, international 10-20 locations."
+units = ["uV"]
+quality_notes = "The official distribution provides raw 512 Hz and preprocessed 128 Hz data. Local archive still requires registration and accepted terms."
+source_url = "https://www.eecs.qmul.ac.uk/mmv/datasets/deap/"
+
+[sleepers]
+participant_count = 100
+channel_count = 7
+channel_names = ["EEG Fpz-Cz", "EEG Pz-Oz", "EOG horizontal", "Resp oro-nasal", "EMG submental", "Temp rectal", "Event marker"]
+sampling_rates = [1.0, 100.0]
+reference = "Two bipolar EEG derivations: Fpz-Cz and Pz-Oz."
+montage = "Sleep polysomnography; cassette and telemetry subsets vary in auxiliary channels."
+units = ["uV", "degC", "n/a"]
+quality_notes = "197 whole-night PSG recordings from 100 participants. Only two bipolar EEG derivations are present, so the locked 14-channel target cannot be reconstructed responsibly."
+source_url = "https://physionet.org/content/sleep-edfx/1.0.0/"
+
+[counters]
+participant_count = 36
+channel_count = 21
+channel_names = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "T3", "T4", "C3", "C4", "T5", "T6", "P3", "P4", "O1", "O2", "Fz", "Cz", "Pz", "A2-A1", "ECG"]
+sampling_rates = [500.0]
+reference = "Interconnected ear reference electrodes; A2-A1 is also recorded."
+montage = "International 10-20, Neurocom 23-channel system."
+units = ["uV"]
+quality_notes = "Two 60-second artifact-cleaned recordings per participant. T3/T4 are the legacy names for T7/T8; T5/T6 map to P7/P8."
+source_url = "https://physionet.org/content/eegmat/1.0.0/"
+
+[imaginers]
+participant_count = 109
+channel_count = 64
+channel_names = ["FC5", "FC3", "FC1", "FCz", "FC2", "FC4", "FC6", "C5", "C3", "C1", "Cz", "C2", "C4", "C6", "CP5", "CP3", "CP1", "CPz", "CP2", "CP4", "CP6", "Fp1", "Fpz", "Fp2", "AF7", "AF3", "AFz", "AF4", "AF8", "F7", "F5", "F3", "F1", "Fz", "F2", "F4", "F6", "F8", "FT7", "FT8", "T7", "T8", "T9", "T10", "TP7", "TP8", "P7", "P5", "P3", "P1", "Pz", "P2", "P4", "P6", "P8", "PO7", "PO3", "POz", "PO4", "PO8", "O1", "Oz", "O2", "Iz"]
+sampling_rates = [160.0]
+reference = "BCI2000 acquisition reference; v0.2 must verify per-recording header and rereference to common average."
+montage = "64-channel international 10-10 montage."
+units = ["uV"]
+quality_notes = "Fourteen runs per participant covering baseline, executed movement, and motor imagery. Header labels contain punctuation that adapters must normalize."
+source_url = "https://physionet.org/content/eegmmidb/1.0.0/"
+
+[watchers]
+participant_count = 11
+channel_count = 9
+channel_names = ["PO8", "PO7", "P8", "P7", "O1", "O2", "PO3", "PO4", "Status Channel"]
+sampling_rates = [2048.0]
+reference = "Not stated in the EDF header; v0.2 adapter review required."
+montage = "Eight posterior EEG electrodes plus one status channel."
+units = ["uV", "n/a"]
+quality_notes = "Only O1 and O2 overlap the locked 14-channel target. Interpolating the other twelve target channels from posterior-only measurements is scientifically rejected."
+source_url = "https://physionet.org/content/ltrsvp/1.0.0/"
+
+[lonely]
+participant_count = 99
+channel_count = 64
+channel_names = ["Fp1", "AF7", "AF3", "F1", "F3", "F5", "F7", "FT7", "FC5", "FC3", "FC1", "C1", "C3", "C5", "T7", "TP7", "CP5", "CP3", "CP1", "P1", "P3", "P5", "P7", "P9", "PO7", "PO3", "O1", "Iz", "Oz", "POz", "Pz", "CPz", "Fpz", "Fp2", "AF8", "AF4", "AFz", "Fz", "F2", "F4", "F6", "F8", "FT8", "FC6", "FC4", "FC2", "FCz", "Cz", "C2", "C4", "C6", "T8", "TP8", "CP6", "CP4", "CP2", "P2", "P4", "P6", "P8", "P10", "PO8", "PO4", "O2"]
+sampling_rates = [2048.0]
+reference = "BioSemi CMS at Cz with DRL at Fz; BIDS sidecars describe raw channels as unreferenced."
+montage = "64-channel BioSemi ActiveTwo scalp montage; separate mastoid, EOG, ECG, and trigger channels are excluded from this scalp count."
+units = ["uV"]
+quality_notes = "99 participants are present, seven flagged for recommended exclusion. Restricted FACES images are placeholders and are outside project scope."
+source_url = "https://openneuro.org/datasets/ds007827/versions/1.0.0"
+
+[listeners]
+participant_count = 21
+channel_count = 29
+channel_names = ["Fp1", "Fp2", "F7", "F3", "Fz", "F4", "F8", "FC5", "FC1", "FC2", "FC6", "T7", "C3", "Cz", "C4", "T8", "TP9", "CP5", "CP1", "CP2", "CP6", "TP10", "P7", "P3", "Pz", "P4", "P8", "O1", "O2"]
+sampling_rates = [1000.0]
+reference = "FCz acquisition reference."
+montage = "The listed 29 EEG channels are common to all four BCMI-MIdAS datasets; individual datasets contain 30-32 EEG channels."
+units = ["microV"]
+quality_notes = "21 unique subject IDs occur across the four related snapshots; subject IDs overlap between sessions and must not be summed."
+source_url = "https://openneuro.org/datasets/ds002722"
+
+[recovered]
+participant_count = 0
+channel_count = 0
+channel_names = []
+sampling_rates = []
+reference = "Unavailable."
+montage = "Unavailable."
+units = []
+quality_notes = "The roadmap DOI returns 404 and Synapse reports that syn25164080 does not exist. The original estimate of 169 participants is unverified."
+source_url = "https://doi.org/10.7303/syn25164080"

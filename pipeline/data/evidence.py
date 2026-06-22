@@ -14,6 +14,7 @@ COMPATIBILITY_PATH = Path(__file__).parent / "channel_compatibility.toml"
 @dataclass(frozen=True)
 class InventoryRecord:
     participant_count: int
+    channel_count: int
     channel_names: list[str]
     sampling_rates: list[float]
     reference: str
@@ -62,9 +63,17 @@ def evidence_problems(
         if inv is None:
             problems.append(f"{dataset_id}: missing inventory")
         else:
-            if inv.participant_count < 1:
+            unavailable = registry[dataset_id].access == "unavailable"
+            if unavailable:
+                if inv.participant_count != 0 or inv.channel_count != 0:
+                    problems.append(f"{dataset_id}: unavailable source must use zero counts")
+            elif inv.participant_count < 1:
                 problems.append(f"{dataset_id}: invalid participant count")
-            if not inv.channel_names or not inv.sampling_rates or not inv.units:
+            if inv.channel_count != len(inv.channel_names):
+                problems.append(f"{dataset_id}: channel count does not match named channels")
+            if not unavailable and (
+                not inv.channel_names or not inv.sampling_rates or not inv.units
+            ):
                 problems.append(f"{dataset_id}: incomplete signal inventory")
             if not inv.reference.strip() or not inv.montage.strip() or not inv.quality_notes.strip():
                 problems.append(f"{dataset_id}: incomplete acquisition inventory")

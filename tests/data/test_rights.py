@@ -24,9 +24,8 @@ def test_cleared_requires_both_available_and_rights():
             assert not (rec.available and rec.rights_ok)
 
 
-def test_provisional_ledger_is_not_release_ready():
-    problems = rights_problems(load_ledger())
-    assert {problem.split(":", 1)[0] for problem in problems} == set(load_ledger())
+def test_committed_ledger_has_final_consistent_decisions():
+    assert rights_problems(load_ledger()) == []
 
 
 def test_final_rights_record_is_release_ready(tmp_path: Path):

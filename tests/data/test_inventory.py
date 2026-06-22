@@ -1,6 +1,11 @@
 # tests/data/test_inventory.py
 from pipeline.config.target_channels import TARGET_CHANNELS
-from pipeline.data.inventory import channel_compat, MAX_MISSING
+from pipeline.data.evidence import load_compatibility
+from pipeline.data.inventory import (
+    MAX_INTERPOLATED_CHANNELS,
+    MAX_MISSING,
+    channel_compat,
+)
 
 
 def test_target_is_fourteen_channels():
@@ -19,3 +24,32 @@ def test_too_many_missing_is_unusable():
     r = channel_compat(available)
     assert r["n_missing"] == MAX_MISSING + 1
     assert r["usable"] is False
+
+
+def test_max_missing_alias_matches_binding_interpolation_limit():
+    assert MAX_MISSING == MAX_INTERPOLATED_CHANNELS == 2
+
+
+def test_watchers_are_rejected_by_committed_matrix():
+    watchers = load_compatibility()["watchers"]
+    assert watchers.usable is False
+    assert watchers.present == ["O1", "O2"]
+    assert watchers.n_missing == 12
+
+
+def test_scientifically_usable_projection_cohorts_are_explicit():
+    report = load_compatibility()
+    usable = {
+        dataset_id
+        for dataset_id in (
+            "sleepers",
+            "counters",
+            "imaginers",
+            "watchers",
+            "lonely",
+            "listeners",
+            "recovered",
+        )
+        if report[dataset_id].usable
+    }
+    assert usable == {"counters", "imaginers", "lonely", "listeners"}
