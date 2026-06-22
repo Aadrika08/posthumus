@@ -17,5 +17,8 @@
     "typescript": "^5",
     "@types/react": "^19",
     "@types/node": "^24"
+  },
+  "overrides": {
+    "postcss": "8.5.15"
   }
 }

@@ -1,11 +1,12 @@
 """Reproducible public-dataset downloader driven by committed manifests."""
 
 import argparse
+import hashlib
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from pipeline.data.acquisition import ManifestEntry, load_manifest
+from pipeline.data.acquisition import ManifestEntry, load_manifest, verify_manifest
 from pipeline.data.registry import REGISTRY_PATH, DatasetEntry, load_registry
 
 PHYSIONET_SLUGS = {
@@ -45,17 +46,29 @@ def require_public_download(entry: DatasetEntry, manifest_root: Path) -> Path:
 def _download_one(entry: DatasetEntry, item: ManifestEntry, raw_root: Path) -> None:
     destination = raw_root / entry.local_dir / item.path
     destination.parent.mkdir(parents=True, exist_ok=True)
+    partial = destination.with_name(f"{destination.name}.part")
     subprocess.run(
         [
             "wget",
             "-c",
             "-q",
             "-O",
-            str(destination),
+            str(partial),
             download_url(entry, item),
         ],
         check=True,
     )
+    partial.replace(destination)
+
+
+def _matches_manifest(path: Path, item: ManifestEntry) -> bool:
+    if not path.exists() or path.stat().st_size != item.size:
+        return False
+    hasher = hashlib.new(item.algorithm)
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            hasher.update(chunk)
+    return hasher.hexdigest() == item.digest
 
 
 def download_dataset(
@@ -66,8 +79,18 @@ def download_dataset(
 ) -> None:
     manifest_path = require_public_download(entry, manifest_root)
     items = load_manifest(manifest_path)
+    pending = [
+        item
+        for item in items
+        if not _matches_manifest(raw_root / entry.local_dir / item.path, item)
+    ]
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        list(pool.map(lambda item: _download_one(entry, item, raw_root), items))
+        list(pool.map(lambda item: _download_one(entry, item, raw_root), pending))
+    problems = verify_manifest(raw_root / entry.local_dir, items)
+    if problems:
+        raise RuntimeError(
+            f"{entry.id} failed manifest verification: " + "; ".join(problems)
+        )
 
 
 def main(argv: list[str] | None = None) -> int:

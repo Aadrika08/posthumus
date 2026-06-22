@@ -56,7 +56,7 @@ basis = "PhysioNet publishes this database under ODC-By 1.0, which permits shari
 redistribution_note = "Attribute PhysioNet, Zyma, Tukaev, and Seleznov, and the source database on every published excerpt."
 
 [imaginers]
-available = false
+available = true
 rights_ok = true
 decision = "go"
 reviewed_on = "2026-06-22"
@@ -87,12 +87,12 @@ rights_ok = true
 decision = "go"
 reviewed_on = "2026-06-22"
 source_url = "https://openneuro.org/datasets/ds007827/versions/1.0.0"
-license = "CC0 1.0"
+license = "CC BY 4.0 in README; dataset_description.json also declares CC0"
 artistic_display = true
 derivative_text = true
 waveform_redistribution = true
-basis = "The official OpenNeuro snapshot declares CC0, which waives copyright and related rights to the extent legally possible."
-redistribution_note = "Cite the dataset despite CC0. Do not redistribute restricted FACES stimuli; only EEG-derived waveform excerpts are in scope."
+basis = "The official snapshot's README applies CC BY 4.0 and dataset_description.json declares CC0. Both permit reuse and adaptation; the project follows the more restrictive attribution requirement."
+redistribution_note = "Credit Bathelt, van Dijk, Otten, the University of Amsterdam, and OpenNeuro. Do not redistribute restricted FACES stimuli; only EEG-derived waveform excerpts are in scope."
 
 [listeners]
 available = false

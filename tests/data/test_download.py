@@ -1,9 +1,14 @@
+import hashlib
 from pathlib import Path
 
 import pytest
 
 from pipeline.data.acquisition import ManifestEntry
-from pipeline.data.download import download_url, require_public_download
+from pipeline.data.download import (
+    download_dataset,
+    download_url,
+    require_public_download,
+)
 from pipeline.data.registry import DatasetEntry
 
 
@@ -40,3 +45,79 @@ def test_openneuro_download_url_preserves_dataset_prefix():
 def test_gated_dataset_requires_operator_credentials(tmp_path: Path):
     with pytest.raises(RuntimeError, match="not publicly downloadable"):
         require_public_download(_entry("faced", "synapse-account-required"), tmp_path)
+
+
+def test_download_dataset_verifies_downloaded_content(tmp_path: Path, monkeypatch):
+    payload = b"verified"
+    digest = hashlib.sha256(payload).hexdigest()
+    manifest_dir = tmp_path / "evidence" / "manifests"
+    manifest_dir.mkdir(parents=True)
+    (manifest_dir / "watchers.tsv").write_text(
+        "path\talgorithm\tdigest\tsize\n"
+        f"sample.edf\tsha256\t{digest}\t{len(payload)}\n"
+    )
+
+    def fake_download(entry, item, raw_root):
+        destination = raw_root / entry.local_dir / item.path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(payload)
+
+    monkeypatch.setattr("pipeline.data.download._download_one", fake_download)
+
+    download_dataset(
+        _entry("watchers"),
+        tmp_path / "raw",
+        tmp_path / "evidence",
+        jobs=1,
+    )
+
+
+def test_download_dataset_skips_already_verified_content(tmp_path: Path, monkeypatch):
+    payload = b"verified"
+    digest = hashlib.sha256(payload).hexdigest()
+    manifest_dir = tmp_path / "evidence" / "manifests"
+    manifest_dir.mkdir(parents=True)
+    (manifest_dir / "watchers.tsv").write_text(
+        "path\talgorithm\tdigest\tsize\n"
+        f"sample.edf\tsha256\t{digest}\t{len(payload)}\n"
+    )
+    destination = tmp_path / "raw" / "watchers" / "sample.edf"
+    destination.parent.mkdir(parents=True)
+    destination.write_bytes(payload)
+
+    def fail_download(*_args):
+        raise AssertionError("verified files must not be downloaded again")
+
+    monkeypatch.setattr("pipeline.data.download._download_one", fail_download)
+
+    download_dataset(
+        _entry("watchers"),
+        tmp_path / "raw",
+        tmp_path / "evidence",
+        jobs=1,
+    )
+
+
+def test_download_dataset_rejects_corrupt_content(tmp_path: Path, monkeypatch):
+    manifest_dir = tmp_path / "evidence" / "manifests"
+    manifest_dir.mkdir(parents=True)
+    (manifest_dir / "watchers.tsv").write_text(
+        "path\talgorithm\tdigest\tsize\n"
+        "sample.edf\tsha256\t"
+        f"{hashlib.sha256(b'expected').hexdigest()}\t8\n"
+    )
+
+    def fake_download(entry, item, raw_root):
+        destination = raw_root / entry.local_dir / item.path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(b"corrupt!")
+
+    monkeypatch.setattr("pipeline.data.download._download_one", fake_download)
+
+    with pytest.raises(RuntimeError, match="checksum mismatch"):
+        download_dataset(
+            _entry("watchers"),
+            tmp_path / "raw",
+            tmp_path / "evidence",
+            jobs=1,
+        )

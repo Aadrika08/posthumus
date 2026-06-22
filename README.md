@@ -13,6 +13,9 @@ uv run python -m pipeline.data.gate_report
 
 # Full operator release gate (requires ignored local datasets)
 uv run python -m pipeline.data.gate_report --release
+
+# Resume a public manifest-backed acquisition
+uv run python -m pipeline.data.download listeners --jobs 8
 ```
 
 See:
