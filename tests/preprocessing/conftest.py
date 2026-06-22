@@ -2,6 +2,8 @@ import mne
 import numpy as np
 import pytest
 
+from pipeline.preprocessing.adapters import normalize_counters_channels
+
 
 @pytest.fixture
 def counters_raw():
@@ -30,3 +32,9 @@ def counters_raw():
         + [1e-3 * np.sin(2 * np.pi * times)]
     )
     return mne.io.RawArray(data, info, verbose="ERROR")
+
+
+@pytest.fixture
+def normalized_counters_raw(counters_raw):
+    normalized, _, _ = normalize_counters_channels(counters_raw)
+    return normalized
