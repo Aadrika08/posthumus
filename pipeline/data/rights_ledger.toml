@@ -30,7 +30,7 @@ basis = "The official distribution requires registration and its public site doe
 redistribution_note = "Use only for internal validation after the account holder accepts the official terms; do not publish DEAP waveforms."
 
 [sleepers]
-available = false
+available = true
 rights_ok = true
 decision = "go"
 reviewed_on = "2026-06-22"
@@ -82,7 +82,7 @@ basis = "PhysioNet publishes this database under ODC-By 1.0, which permits shari
 redistribution_note = "Attribute PhysioNet, the dataset authors, and the source database on every published excerpt; scientific compatibility is assessed separately."
 
 [lonely]
-available = false
+available = true
 rights_ok = true
 decision = "go"
 reviewed_on = "2026-06-22"
@@ -95,7 +95,7 @@ basis = "The official snapshot's README applies CC BY 4.0 and dataset_descriptio
 redistribution_note = "Credit Bathelt, van Dijk, Otten, the University of Amsterdam, and OpenNeuro. Do not redistribute restricted FACES stimuli; only EEG-derived waveform excerpts are in scope."
 
 [listeners]
-available = false
+available = true
 rights_ok = true
 decision = "go"
 reviewed_on = "2026-06-22"

@@ -5,6 +5,7 @@ import pytest
 
 from pipeline.data.acquisition import ManifestEntry
 from pipeline.data.download import (
+    _download_one,
     download_dataset,
     download_url,
     require_public_download,
@@ -45,6 +46,32 @@ def test_openneuro_download_url_preserves_dataset_prefix():
 def test_gated_dataset_requires_operator_credentials(tmp_path: Path):
     with pytest.raises(RuntimeError, match="not publicly downloadable"):
         require_public_download(_entry("faced", "synapse-account-required"), tmp_path)
+
+
+def test_download_uses_resumable_partial_with_bounded_network_timeouts(
+    tmp_path: Path, monkeypatch
+):
+    calls = []
+
+    def fake_run(command, check):
+        calls.append((command, check))
+        partial = Path(command[command.index("-O") + 1])
+        partial.write_bytes(b"x")
+
+    monkeypatch.setattr("pipeline.data.download.subprocess.run", fake_run)
+
+    _download_one(
+        _entry("watchers"),
+        ManifestEntry("sample.edf", "sha256", "0", 1),
+        tmp_path,
+    )
+
+    command, check = calls[0]
+    assert check is True
+    assert "--timeout=60" in command
+    assert "--tries=20" in command
+    assert command[command.index("-O") + 1].endswith("sample.edf.part")
+    assert (tmp_path / "watchers" / "sample.edf").read_bytes() == b"x"
 
 
 def test_download_dataset_verifies_downloaded_content(tmp_path: Path, monkeypatch):
