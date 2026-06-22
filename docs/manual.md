@@ -51,17 +51,20 @@ The project draws on two categories of dataset: **training data** (labeled emoti
 
 Each becomes one **volume** in the final work.
 
-| Cohort | Source | Participants | What they were doing |
-|---|---|---|---|
-| **The Sleepers** | PhysioNet Sleep-EDF (expanded) | 197 | Whole-night polysomnography |
-| **The Counters** | PhysioNet EEG During Mental Arithmetic | ~36 | Mental subtraction under timed pressure |
-| **The Imaginers** | PhysioNet EEG Motor Movement/Imagery | 109 | Imagining limb movements |
-| **The Watchers** | PhysioNet RSVP | 11 | Watching rapid image streams |
-| **The Lonely** | OpenNeuro ds007827 | ~40 | Roving oddball task with emotional faces, pre-scored on UCLA Loneliness Scale |
-| **The Listeners** | OpenNeuro ds002722–ds002725 (Ian Daly series) | ~58 | Affective music listening / BCI calibration |
-| **The Recovered & the Well** | Cuban Neuroscience Center COVID dataset | 169 | Eyes-closed resting state, 8 minutes |
+| Cohort | Source | Participants | v0.1 disposition |
+|---|---|---:|---|
+| **The Counters** | PhysioNet EEG During Mental Arithmetic | 36 | Eligible |
+| **The Imaginers** | PhysioNet EEG Motor Movement/Imagery | 109 | Eligible |
+| **The Lonely** | OpenNeuro ds007827 | 99 | Eligible; seven records carry recommended exclusion flags |
+| **The Listeners** | OpenNeuro ds002722–ds002725 | 21 unique IDs | Eligible |
+| **The Sleepers** | PhysioNet Sleep-EDF expanded | 100 / 197 recordings | Rejected for this model: only two bipolar EEG derivations |
+| **The Watchers** | PhysioNet RSVP | 11 | Rejected for this model: only two of fourteen target channels |
+| **The Recovered & the Well** | Original Cuban-COVID reference | Unverified | Rejected: recorded DOI/entity is unavailable |
 
-**Total: ~620 strangers** in the projection corpus across 7 cohorts. (The corpus is extensible — add SEED-IV, MAHNOB-HCI, or DREAMER later for additional volumes. Working title goal: 1,000. We're close.)
+**Current eligible corpus: 265 strangers across 4 cohorts.** The title remains
+aspirational; additional volumes require the same rights, availability, and
+channel-compatibility gate. The original seven-cohort, ~620-subject estimate is
+superseded by the v0.1 inventory.
 
 ---
 
@@ -98,7 +101,7 @@ EEG datasets are notoriously inconsistent — different channel counts, sampling
 
 1. **Channel harmonization.** Reduce all datasets to a common channel subset (typically 14 channels available across most datasets: Fp1, Fp2, F3, F4, F7, F8, C3, C4, T7, T8, P3, P4, O1, O2).
 2. **Re-reference** to common average.
-3. **Bandpass filter** 4–45 Hz (matches the DEAP preprocessing; preserves theta through gamma; drops slow drift and line noise).
+3. **Bandpass filter** 0.5–45 Hz (preserves the delta band used by the DE features while dropping slow drift and line noise).
 4. **Resample** to a common rate, 128 Hz.
 5. **Epoch** into fixed-length windows (4 seconds with 50% overlap is standard for emotion work).
 6. **Artifact rejection.** Independent Component Analysis (ICA) for ocular artifacts; threshold-based rejection of high-amplitude segments.
@@ -191,7 +194,8 @@ Each volume has a distinct register:
 - **The Sleepers:** nocturnal, tender, weather-aware, present-tense leaning. Long sentences.
 - **The Counters:** clinical-sympathetic, occasionally funny. Acknowledges the absurdity of being scored for grief while doing arithmetic.
 - **The Imaginers:** wistful, reverent. Movement-as-metaphor.
-- **The Watchers:** fast cuts, vertical, image-stuttered prose.
+- **The Watchers:** reserved voice for a future replacement source that passes
+  the compatibility gate; fast cuts, vertical, image-stuttered prose.
 - **The Lonely:** the most charged voice. The participants pre-rated their own loneliness; the letter knows this and treats it with care. Slow, attentive, never pitying.
 - **The Listeners:** musical phrasing, references to whatever was playing if known.
 - **The Recovered & the Well:** historical weight, restrained, present to the pandemic year without sentimentalizing it.
@@ -204,7 +208,8 @@ Letters are not published unedited. After generation:
 2. **Human curation:** the artist reads every letter. Edits are made for voice, restraint, and dignity. Anything that drifts into sentimentality or false intimacy is rewritten.
 3. **Hedge audit:** every assertion about feeling must be hedged (model believes, it is possible that, perhaps).
 
-Expected curation effort: ~15 minutes per letter. For 620 letters, that's ~155 hours. Budget accordingly.
+Expected curation effort: ~15 minutes per letter. For the current 265-letter
+corpus, that's ~66 hours. Budget separately for any replacement volumes.
 
 ---
 
@@ -215,10 +220,13 @@ The interface is the work as much as the letters are. The model: a force-directe
 ### Layout
 
 **Default view (zoomed all the way out):**
-A dark canvas. ~620 nodes arranged by force-directed layout. Each node is colored by its cohort (seven distinct hues — soft, not saturated). Edges (faint lines) connect cross-cohort subjects with cosine similarity > 0.85. The clusters self-organize: The Sleepers form a dense galaxy because their predictions tend to correlate; The Counters scatter because mental arithmetic produces noisier emotional signatures.
+A dark canvas. 265 nodes arranged by force-directed layout. Each node is
+colored by its cohort (four distinct hues — soft, not saturated). Edges (faint
+lines) connect cross-cohort subjects with cosine similarity > 0.85.
 
 **Mid-zoom:**
-Cluster labels appear (*The Sleepers · 197 · Netherlands · 1989–2018*). Hovering a node previews subject ID and dominant emotion.
+Cluster labels appear (*The Imaginers · 109 · movement and motor imagery*).
+Hovering a node previews subject ID and dominant emotion.
 
 **Close zoom (one node selected):**
 The node expands into a panel showing:
@@ -241,7 +249,7 @@ Dark background — black or near-black. Type: a contemporary serif for letters 
 ### Tech stack recommendation
 
 - **Frontend:** React + Next.js. Static site generation is fine — the data is fixed.
-- **Visualization:** D3.js force layout, or `react-force-graph` for a less hand-rolled approach. For ~620 nodes with ~few thousand edges, performance is non-issue.
+- **Visualization:** D3.js force layout, or `react-force-graph` for a less hand-rolled approach. For 265 nodes with a few thousand edges, performance is non-issue.
 - **Hosting:** Vercel or Netlify. Static. Cheap to keep alive indefinitely.
 - **Data store:** the entire corpus (subjects + letters + predictions) fits easily in a JSON file under 5 MB. No database needed.
 - **Search:** client-side full-text via FlexSearch or Fuse.js.
@@ -295,13 +303,13 @@ A realistic build, assuming part-time work:
 - Build constellation data file
 
 ### Phase 3 — First volume (weeks 7–10)
-- Pick the smallest cohort first (The Watchers, n=11) to debug the letter pipeline
+- Pick the smallest eligible cohort first (The Listeners, 21 unique IDs) to debug the letter pipeline
 - Write cohort voice guides
 - Generate first letters; curate; iterate on prompt template
 - Lock the editorial standard
 
 ### Phase 4 — Generation at scale (weeks 11–18)
-- Generate all ~620 letters
+- Generate all 265 currently eligible letters
 - Curate (~155 hours of editorial work — this is the bottleneck)
 - Final pass for tone consistency
 
@@ -365,7 +373,7 @@ These are real and unresolved. Worth thinking about as you build:
 2. **Should the model card pages live separately, or be embedded inside each letter?** A toggle ("show the math") might be the right answer.
 3. **Should kin-edges be deterministic, or stochastic each visit?** Determinism feels honest; stochasticity feels alive.
 4. **Should there be a way for living participants (some of these datasets are recent) to claim their letter and respond, or opt out?** Yes, probably yes. This needs a contact pathway built in.
-5. **Should the work end at 620, or grow as new datasets are released?** A "living archive" framing vs. a "fixed corpus" framing. Different art objects.
+5. **Should the work end at the current 265, or grow as compatible datasets are released?** A "living archive" framing vs. a "fixed corpus" framing. Different art objects.
 
 ---
 

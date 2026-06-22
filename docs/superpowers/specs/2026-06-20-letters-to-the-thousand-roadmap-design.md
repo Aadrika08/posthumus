@@ -7,6 +7,41 @@
 
 ---
 
+## 2026-06-22 v0.1 evidence amendment
+
+The v0.1 inventory supersedes the roadmap's estimated participant counts and
+the assumption that all seven proposed cohorts can enter a shared 14-channel
+pipeline:
+
+- **Eligible projection cohorts:** Counters (36), Imaginers (109), Lonely
+  (99), and Listeners (21 unique subject IDs across four related snapshots).
+- **Sleepers rejected for this model:** Sleep-EDF has 100 participants and 197
+  PSG recordings, but only two bipolar EEG derivations (`Fpz-Cz`, `Pz-Oz`).
+  These cannot be converted into the locked 14 individual electrodes without
+  fabricating spatial information.
+- **Watchers source rejected for this model:** the PhysioNet RSVP dataset has
+  11 participants but only eight posterior EEG electrodes. Only `O1` and `O2`
+  overlap the target, requiring twelve synthetic channels against the binding
+  maximum of two.
+- **Recovered source rejected as unavailable:** the recorded DOI
+  `10.7303/syn25164080` returns 404 and Synapse reports that the entity does not
+  exist.
+- **FACED and DEAP remain mandatory training inputs**, but their official
+  downloads require an authenticated Synapse account and DEAP registration,
+  respectively.
+
+Consequences for later gates:
+
+- The v0.6 pilot changes from Watchers to **Listeners**, the smallest eligible
+  cohort.
+- The minimum v1 launch corpus is the four v0.1-eligible cohorts above. A
+  replacement Watchers dataset may restore that cohort ID only after an
+  independent rights, inventory, and compatibility review.
+- References below to "Watchers mandatory" or the original seven cohorts are
+  historical design assumptions superseded by this amendment.
+
+---
+
 ## 0. Context
 
 *Letters to the Thousand* is a digital archive: one-page letters addressed to anonymous participants in open EEG datasets, written from the perspective of an overconfident emotion classifier. Rendered as a force-directed constellation map (each cohort a galaxy, each subject a star, edges = predicted emotional kinship).
@@ -23,15 +58,20 @@ Full conceptual/ethical detail lives in `docs/manual.md`. This document is **onl
 - **Data-contract-first.** v0.1 defines the *complete* corpus JSON schema (incl. letters, curation state, citations, waveform refs) and proves it end-to-end with a fake 3-subject corpus, so the data contract never blocks later versions.
 - **Versioned schema, no silent freeze.** The schema carries a `schema_version` field from v0.1. Changes ship with migrations + fixtures. No hard "freeze" that breaks downstream consumers (codex critical #4).
 - **Honesty is a gate, not a feature.** The model card (v0.3) must publish real accuracy + failure modes + domain-shift limits before any letter claims anything.
-- **Pilot small.** The full letter chain is debugged on the smallest cohort (The Watchers, n=11) before scaling to ~620.
+- **Pilot small.** The full letter chain is debugged on the smallest eligible
+  cohort (The Listeners, 21 unique subject IDs) before scaling.
 - **Curation is a spanning cost, not a version.** ~155 hrs of editorial work spans v0.6→v0.8.
 
-### Datasets (locked, with minimum-launch fallback)
+### Datasets (v0.1 evidence-controlled)
 - **Training:** FACED (primary — 123 subj, 32 ch, 9 emotion classes). DEAP used only for cross-dataset honesty test. SEED / EmoEEG-MC optional later.
-- **Projection (1 cohort each, ~620 total):** Sleepers (Sleep-EDF, 197), Counters (EEG Mental Arithmetic, ~36), Imaginers (Motor Movement/Imagery, 109), Watchers (RSVP, 11), Lonely (ds007827, ~40), Listeners (ds002722–725, ~58), Recovered & Well (Cuban COVID, 169).
-- Participant counts/channel availability marked `~` are **estimates**; verified during v0.1 inventory.
+- **Eligible projection corpus (265 unique subjects):** Counters (36),
+  Imaginers (109), Lonely (99), and Listeners (21).
+- **Rejected sources:** Sleepers (100 participants / 197 recordings; two
+  bipolar EEG derivations), Watchers (11; posterior-only eight-channel
+  montage), and Recovered (unresolvable source identifier).
 - **Cleared cohort:** a cohort that passes the v0.1 rights + availability check (§0 rights ledger). Only cleared cohorts enter the pipeline. A cohort that fails is dropped as a volume *before* v0.2 — so every "all datasets / all cohorts" gate wording below means **all cleared cohorts**, never the original 7. Dropping a cohort never makes an earlier gate impossible.
-- **Minimum launch corpus:** v1.0 may ship only if the cleared set includes **Watchers + at least 3 of {Sleepers, Counters, Imaginers, Lonely, Listeners, Recovered}** (≥4 cohorts total, Watchers mandatory). Fewer than that → project re-scoped, not launched.
+- **Minimum launch corpus:** superseded by the 2026-06-22 amendment: the four
+  eligible cohorts are Counters, Imaginers, Lonely, and Listeners.
 
 ---
 
@@ -119,22 +159,23 @@ The schema MUST cover, from day one, every field any consumer needs (codex criti
 **Gate:** corpus JSON containing all surviving subjects + edges; schema-validated + semantically-validated (valid kin counts, no self-edges, size budget enforced, waveform manifest resolves); loads in web skeleton.
 
 ### v0.6.0 — Letter engine (pilot)
-**Goal:** prove the letter chain on the smallest cohort.
+**Goal:** prove the letter chain on the smallest eligible cohort.
 - Prompt template + 7 cohort voice guides. Prompt enumerates **exactly which corpus fields are permitted facts** (codex major: examples contradict contract — manual sample letters used "shame"/non-existent class + task-accuracy + "Tuesday" not in schema; reconcile examples to the 9-class ontology + permitted-field list).
 - LLM integration with **generation manifest**: prompt version, model version, seed/params, raw↔curated linkage, retry/idempotency, rate-limit + cost budget (codex major: LLM ops).
 - Automated QC: banned-term/fact-check scan (no invented names/places/biography beyond permitted fields), hedge audit (every emotional claim hedged).
-- Generate **The Watchers (n=11)** only. Curate, iterate prompt, **lock editorial standard**.
+- Generate **The Listeners (21 unique subject IDs)** only. Curate, iterate
+  prompt, **lock editorial standard**.
 
-**Gate:** editorial standard written down (checklist + prohibited-claim taxonomy + reviewer fields). 11 curated letters each with a recorded human sign-off, **written back into the corpus JSON** (letter text + status + QC + provenance fields populated and re-validated against schema). QC scripts catch banned terms + unhedged claims on a labeled test set. Generation manifest reproduces any letter.
+**Gate:** editorial standard written down (checklist + prohibited-claim taxonomy + reviewer fields). 21 curated letters each with a recorded human sign-off, **written back into the corpus JSON** (letter text + status + QC + provenance fields populated and re-validated against schema). QC scripts catch banned terms + unhedged claims on a labeled test set. Generation manifest reproduces any letter.
 
-### v0.7.0 — Website (Watchers volume, private preview)
+### v0.7.0 — Website (Listeners volume, private preview)
 **Goal:** one cohort fully navigable in the real UI, with safeguards present (codex major: safeguards-too-late). Marked **private preview**, not public.
 - react-force-graph constellation. Single-subject letter pages (serif body, mono metadata). EEG waveform (from manifest) + distribution bar chart.
 - **`/the-model` model-card page + citations present for the shown cohort** (manual calls `/the-model` critical — cannot show letters without it).
-- Reads real corpus JSON (Watchers subset).
+- Reads real corpus JSON (Listeners subset).
 - **Accessibility + perf baselines established now** (keyboard nav, reduced-motion, contrast, node/edge perf budget) so the force graph isn't re-architected at v1.0.
 
-**Gate:** Watchers browsable (constellation → node → letter) on a non-public preview URL; `/the-model` + citations live; a11y + perf baselines documented + met.
+**Gate:** Listeners browsable (constellation → node → letter) on a non-public preview URL; `/the-model` + citations live; a11y + perf baselines documented + met.
 
 ### v0.8.0 — Letters at scale (cohort releases)
 **Goal:** all letters generated + curated, released per cohort.
@@ -155,7 +196,7 @@ The schema MUST cover, from day one, every field any consumer needs (codex criti
 
 ### v1.0.0 — Launch
 **Goal:** public release.
-- All surviving cohorts live (≥4 incl. Watchers per minimum-launch rule). Accessibility audit (keyboard, contrast, reduced-motion) against target. Perf pass on full graph against budget. Final tone/polish.
+- All four v0.1-eligible cohorts live. Accessibility audit (keyboard, contrast, reduced-motion) against target. Perf pass on full graph against budget. Final tone/polish.
 - Public deploy (Vercel/Netlify static).
 
 **Gate:** auditable ethics checklist (manual §VII) all satisfied; a11y target met on stated browser/device matrix; perf budget met on full corpus; no broken routes; rights ledger clears every published cohort.
@@ -180,7 +221,8 @@ The schema MUST cover, from day one, every field any consumer needs (codex criti
 - **Confidence validity under domain shift** — projection confidence reported as post-shift, never as held-out-equivalent.
 - **Schema evolution** — versioned + migrated, never silently frozen.
 - **Curation bottleneck** — piloted at v0.6, cohort-released v0.8.
-- **Dataset rights/availability** — rights ledger at v0.1; minimum-launch corpus (≥4 cohorts) defined so one drop ≠ project death.
+- **Dataset rights/availability** — rights ledger and scientific compatibility
+  matrix at v0.1; the launch corpus is the four eligible cohorts.
 - **Filter/delta contradiction** — fixed: high-pass lowered to 0.5 Hz.
 
 ## 6. Deferred specifics (resolved in per-version implementation plans)
