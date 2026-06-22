@@ -16,7 +16,16 @@ uv run python -m pipeline.data.gate_report --release
 
 # Resume a public manifest-backed acquisition
 uv run python -m pipeline.data.download listeners --jobs 8
+
+# Process all Counters recordings and write ignored QA evidence
+uv run python -m pipeline.preprocessing.run counters \
+  --raw-root pipeline/data/raw \
+  --report-root pipeline/qa_reports
 ```
+
+The Counters command does not persist tensors. It writes
+`pipeline/qa_reports/counters/dataset-qa.json` and must finish with
+`COUNTERS QA: PASS`.
 
 See:
 
