@@ -1,4 +1,5 @@
 import numpy as np
+import mne
 
 from pipeline.preprocessing.config import DEFAULT_CONFIG
 from pipeline.preprocessing.stages import preprocess_raw
@@ -18,6 +19,7 @@ def test_preprocess_raw_returns_locked_tensor_contract(normalized_counters_raw):
     assert result.h_freq == 45.0
     assert np.isfinite(result.tensor).all()
     assert result.candidate_epochs == 4
+    np.testing.assert_allclose(result.epoch_starts_seconds, [0.0, 2.0, 4.0, 6.0])
     assert len(result.epoch_starts_seconds) == result.retained_epochs
 
 
@@ -37,3 +39,40 @@ def test_epoch_is_rejected_when_any_channel_exceeds_threshold(
 
     assert result.rejected_epochs >= 1
     assert result.retained_epochs + result.rejected_epochs == result.candidate_epochs
+
+
+def test_filter_attenuates_60_hz_while_preserving_10_hz():
+    sfreq = 500.0
+    times = np.arange(int(sfreq * 20.0)) / sfreq
+    signal = 10e-6 * np.sin(2 * np.pi * 10.0 * times)
+    signal += 10e-6 * np.sin(2 * np.pi * 60.0 * times)
+    data = np.zeros((14, len(times)))
+    data[0] = signal
+    raw = mne.io.RawArray(
+        data,
+        mne.create_info(
+            list(DEFAULT_CONFIG.target_channels),
+            sfreq=sfreq,
+            ch_types="eeg",
+        ),
+        verbose="ERROR",
+    )
+
+    result = preprocess_raw(raw, DEFAULT_CONFIG)
+    spectrum = np.abs(np.fft.rfft(result.tensor[2, 0]))
+    frequencies = np.fft.rfftfreq(512, d=1 / DEFAULT_CONFIG.sfreq)
+    at_10_hz = spectrum[np.argmin(np.abs(frequencies - 10.0))]
+    at_60_hz = spectrum[np.argmin(np.abs(frequencies - 60.0))]
+
+    assert at_60_hz < at_10_hz * 0.05
+
+
+def test_preprocessing_is_deterministic(normalized_counters_raw):
+    first = preprocess_raw(normalized_counters_raw, DEFAULT_CONFIG)
+    second = preprocess_raw(normalized_counters_raw, DEFAULT_CONFIG)
+
+    np.testing.assert_array_equal(first.tensor, second.tensor)
+    np.testing.assert_array_equal(
+        first.epoch_starts_seconds,
+        second.epoch_starts_seconds,
+    )

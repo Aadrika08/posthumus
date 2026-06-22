@@ -22,6 +22,8 @@ def test_real_counters_recording_meets_tensor_and_qa_contract():
     assert result.tensor.shape[1:] == (14, 512)
     assert qa.recording_id == "Subject00_1"
     assert qa.artifact.status == "skipped_no_ocular_reference"
+    assert qa.original_unit == "µV"
+    assert qa.final_unit == "uV"
     assert qa.failures == ()
 
 

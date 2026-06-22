@@ -72,7 +72,7 @@ def process_counters_recording(
         final_sfreq=result.sfreq,
         original_reference=loaded.provenance.original_reference,
         final_reference=result.reference,
-        original_unit="uV",
+        original_unit="µV",
         final_unit=result.unit,
         l_freq=result.l_freq,
         h_freq=result.h_freq,
