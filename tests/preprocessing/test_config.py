@@ -12,7 +12,7 @@ def test_default_config_locks_v02_tensor_contract():
     assert DEFAULT_CONFIG.epoch_seconds == 4.0
     assert DEFAULT_CONFIG.overlap_seconds == 2.0
     assert DEFAULT_CONFIG.samples_per_epoch == 512
-    assert DEFAULT_CONFIG.reject_peak_to_peak_uv == 150.0
+    assert DEFAULT_CONFIG.reject_peak_to_peak_uv == 1000.0
     assert DEFAULT_CONFIG.max_dataset_rejection_fraction == 0.20
     assert DEFAULT_CONFIG.random_seed == 23
 

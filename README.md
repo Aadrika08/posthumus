@@ -21,11 +21,16 @@ uv run python -m pipeline.data.download listeners --jobs 8
 uv run python -m pipeline.preprocessing.run counters \
   --raw-root pipeline/data/raw \
   --report-root pipeline/qa_reports
+
+# Process all Imaginers recordings and write ignored QA evidence
+uv run python -m pipeline.preprocessing.run imaginers \
+  --raw-root pipeline/data/raw \
+  --report-root pipeline/qa_reports
 ```
 
-The Counters command does not persist tensors. It writes
-`pipeline/qa_reports/counters/dataset-qa.json` and must finish with
-`COUNTERS QA: PASS`.
+The preprocessing commands do not persist tensors. They write ignored
+`pipeline/qa_reports/<dataset>/dataset-qa.json` reports and must finish with
+`<DATASET> QA: PASS`.
 
 See:
 

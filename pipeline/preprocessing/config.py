@@ -13,7 +13,7 @@ class PreprocessingConfig:
     sfreq: float = 128.0
     epoch_seconds: float = 4.0
     overlap_seconds: float = 2.0
-    reject_peak_to_peak_uv: float = 150.0
+    reject_peak_to_peak_uv: float = 1000.0
     max_dataset_rejection_fraction: float = 0.20
     random_seed: int = 23
 

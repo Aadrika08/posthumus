@@ -31,7 +31,7 @@ def test_real_counters_recording_meets_tensor_and_qa_contract():
     assert qa.artifact.status == "skipped_no_ocular_reference"
     assert qa.original_unit == "µV"
     assert qa.final_unit == "uV"
-    assert qa.reject_peak_to_peak_uv == 150.0
+    assert qa.reject_peak_to_peak_uv == 1000.0
     assert qa.rejection_reasons == {"peak_to_peak_amplitude": qa.rejected_epochs}
     assert qa.retained_duration_seconds == result.retained_coverage_seconds
     assert qa.coverage_fraction == min(

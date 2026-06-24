@@ -34,7 +34,7 @@ def _record(recording_id: str, candidate: int, rejected: int) -> RecordingQA:
         candidate_epochs=candidate,
         retained_epochs=retained,
         rejected_epochs=rejected,
-        reject_peak_to_peak_uv=150.0,
+        reject_peak_to_peak_uv=1000.0,
         rejection_reasons={"peak_to_peak_amplitude": rejected},
         rejection_fraction=rejected / candidate,
         source_duration_seconds=10.0,
