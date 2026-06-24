@@ -26,6 +26,11 @@ uv run python -m pipeline.preprocessing.run counters \
 uv run python -m pipeline.preprocessing.run imaginers \
   --raw-root pipeline/data/raw \
   --report-root pipeline/qa_reports
+
+# Process all Listeners recordings and write ignored QA evidence
+uv run python -m pipeline.preprocessing.run listeners \
+  --raw-root pipeline/data/raw \
+  --report-root pipeline/qa_reports
 ```
 
 The preprocessing commands do not persist tensors. They write ignored

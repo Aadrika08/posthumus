@@ -12,6 +12,8 @@ COUNTERS_ALIASES = {"T3": "T7", "T4": "T8"}
 COUNTERS_ADAPTER_VERSION = "counters-v1"
 IMAGINERS_PATTERN = "S???/S???R??.edf"
 IMAGINERS_ADAPTER_VERSION = "imaginers-v1"
+LISTENERS_PATTERN = "*.edf"
+LISTENERS_ADAPTER_VERSION = "listeners-v1"
 
 
 @dataclass(frozen=True)
@@ -106,12 +108,41 @@ def normalize_imaginers_channels(
     return normalized, aliases, dropped, target_units
 
 
+def normalize_listeners_label(label: str) -> str:
+    return normalize_imaginers_label(label)
+
+
+def normalize_listeners_channels(
+    raw: mne.io.BaseRaw,
+) -> tuple[mne.io.BaseRaw, dict[str, str], list[str], dict[str, str]]:
+    normalized = raw.copy()
+    aliases = {channel: normalize_listeners_label(channel) for channel in raw.ch_names}
+    normalized.rename_channels(aliases)
+    missing = [name for name in TARGET_CHANNELS if name not in normalized.ch_names]
+    if missing:
+        raise ValueError(f"missing target channels: {', '.join(missing)}")
+    dropped = [name for name in raw.ch_names if aliases[name] not in TARGET_CHANNELS]
+    normalized.pick(TARGET_CHANNELS)
+    if normalized.ch_names != TARGET_CHANNELS:
+        normalized.reorder_channels(TARGET_CHANNELS)
+    original_units = _channel_units_by_name(raw)
+    inverse_aliases = {new: old for old, new in aliases.items()}
+    target_units = {
+        channel: original_units.get(inverse_aliases.get(channel, channel), "")
+        for channel in TARGET_CHANNELS
+    }
+    return normalized, aliases, dropped, target_units
+
+
 class CountersAdapter:
     dataset_id = "counters"
     version = COUNTERS_ADAPTER_VERSION
 
     def discover(self, dataset_root: Path) -> list[Path]:
         return sorted(dataset_root.glob(COUNTERS_PATTERN))
+
+    def recording_id(self, path: Path, raw_root: Path) -> str:
+        return path.stem
 
     def load(self, path: Path, raw_root: Path) -> LoadedRecording:
         raw = mne.io.read_raw_edf(
@@ -149,6 +180,9 @@ class ImaginersAdapter:
     def discover(self, dataset_root: Path) -> list[Path]:
         return sorted(dataset_root.glob(IMAGINERS_PATTERN))
 
+    def recording_id(self, path: Path, raw_root: Path) -> str:
+        return path.stem
+
     def load(self, path: Path, raw_root: Path) -> LoadedRecording:
         raw = mne.io.read_raw_edf(
             path,
@@ -171,6 +205,47 @@ class ImaginersAdapter:
                 original_channels=original_channels,
                 original_sfreq=original_sfreq,
                 original_reference="BCI2000-acquisition-reference",
+                original_units=original_units,
+                target_units=target_units,
+                aliases=aliases,
+                dropped_channels=tuple(dropped),
+            ),
+        )
+
+
+class ListenersAdapter:
+    dataset_id = "listeners"
+    version = LISTENERS_ADAPTER_VERSION
+
+    def discover(self, dataset_root: Path) -> list[Path]:
+        return sorted(dataset_root.rglob(LISTENERS_PATTERN))
+
+    def recording_id(self, path: Path, raw_root: Path) -> str:
+        dataset_root = raw_root / self.dataset_id
+        return str(path.relative_to(dataset_root).with_suffix(""))
+
+    def load(self, path: Path, raw_root: Path) -> LoadedRecording:
+        raw = mne.io.read_raw_edf(
+            path,
+            preload=True,
+            infer_types=True,
+            verbose="ERROR",
+        )
+        original_channels = tuple(raw.ch_names)
+        original_sfreq = float(raw.info["sfreq"])
+        original_units = _channel_units_by_name(raw)
+        normalized, aliases, dropped, target_units = normalize_listeners_channels(raw)
+        dataset_root = raw_root / self.dataset_id
+        return LoadedRecording(
+            raw=normalized,
+            provenance=AdapterProvenance(
+                dataset_id=self.dataset_id,
+                recording_id=self.recording_id(path, raw_root),
+                source_path=str(path.relative_to(raw_root)),
+                manifest_path=str(path.relative_to(dataset_root)),
+                original_channels=original_channels,
+                original_sfreq=original_sfreq,
+                original_reference="FCz-acquisition-reference",
                 original_units=original_units,
                 target_units=target_units,
                 aliases=aliases,

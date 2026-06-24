@@ -114,3 +114,52 @@ def imaginers_raw():
         [15e-6 * np.sin(2 * np.pi * (index + 2) * times) for index in range(64)]
     )
     return mne.io.RawArray(data, info, verbose="ERROR")
+
+
+@pytest.fixture
+def listeners_raw():
+    names = [
+        "FP1",
+        "FPz",
+        "FP2",
+        "F7",
+        "F3",
+        "Fz",
+        "F4",
+        "F8",
+        "FT9",
+        "FC5",
+        "FC1",
+        "FC2",
+        "FC6",
+        "FT10",
+        "T7",
+        "C3",
+        "Cz",
+        "C4",
+        "T8",
+        "TP9",
+        "CP5",
+        "CP1",
+        "CP2",
+        "CP6",
+        "TP10",
+        "P7",
+        "P3",
+        "Pz",
+        "P4",
+        "P8",
+        "O1",
+        "O2",
+        "GSR",
+        "ECG",
+        "VA1",
+        "VA2",
+        "VAtarg",
+    ]
+    info = mne.create_info(names, sfreq=1000.0, ch_types="eeg")
+    times = np.arange(4000) / 1000.0
+    data = np.vstack(
+        [10e-6 * np.sin(2 * np.pi * (index + 2) * times) for index in range(37)]
+    )
+    return mne.io.RawArray(data, info, verbose="ERROR")

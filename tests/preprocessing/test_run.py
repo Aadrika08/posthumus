@@ -6,11 +6,15 @@ from pipeline.preprocessing.run import (
     process_counters_dataset,
     process_counters_recording,
     process_imaginers_recording,
+    process_listeners_recording,
 )
 
 RAW_ROOT = Path("pipeline/data/raw")
 SAMPLE = RAW_ROOT / "counters" / "Subject00_1.edf"
 IMAGINERS_SAMPLE = RAW_ROOT / "imaginers" / "S001" / "S001R01.edf"
+LISTENERS_SAMPLE = (
+    RAW_ROOT / "listeners" / "ds002722" / "sub-01" / "eeg" / "sub-01_task-run1_eeg.edf"
+)
 requires_counters = pytest.mark.skipif(
     not SAMPLE.exists(),
     reason="ignored Counters data is unavailable",
@@ -18,6 +22,10 @@ requires_counters = pytest.mark.skipif(
 requires_imaginers = pytest.mark.skipif(
     not IMAGINERS_SAMPLE.exists(),
     reason="ignored Imaginers data is unavailable",
+)
+requires_listeners = pytest.mark.skipif(
+    not LISTENERS_SAMPLE.exists(),
+    reason="ignored Listeners data is unavailable",
 )
 
 
@@ -69,4 +77,20 @@ def test_real_imaginers_recording_meets_tensor_and_qa_contract():
     assert qa.original_unit == "µV"
     assert qa.final_unit == "uV"
     assert len(qa.source_checksum) == 64
+    assert qa.failures == ()
+
+
+@requires_listeners
+def test_real_listeners_recording_meets_tensor_and_qa_contract():
+    result, qa = process_listeners_recording(LISTENERS_SAMPLE, RAW_ROOT)
+
+    assert result.tensor.shape[1:] == (14, 512)
+    assert qa.dataset_id == "listeners"
+    assert qa.recording_id == "ds002722/sub-01/eeg/sub-01_task-run1_eeg"
+    assert qa.adapter_version == "listeners-v1"
+    assert qa.artifact.status == "skipped_no_ocular_reference"
+    assert qa.original_reference == "FCz-acquisition-reference"
+    assert qa.original_unit == "µV"
+    assert qa.final_unit == "uV"
+    assert len(qa.source_checksum) == 32
     assert qa.failures == ()

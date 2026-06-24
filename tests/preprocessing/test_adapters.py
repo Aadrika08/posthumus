@@ -6,9 +6,12 @@ from pipeline.config.target_channels import TARGET_CHANNELS
 from pipeline.preprocessing.adapters import (
     CountersAdapter,
     ImaginersAdapter,
+    ListenersAdapter,
     normalize_counters_channels,
     normalize_imaginers_label,
     normalize_imaginers_channels,
+    normalize_listeners_channels,
+    normalize_listeners_label,
 )
 
 
@@ -64,4 +67,42 @@ def test_imaginers_channel_normalization_orders_target(imaginers_raw):
     assert aliases["Fp1."] == "Fp1"
     assert aliases["C3.."] == "C3"
     assert "Fc5." in dropped
+    assert target_units == {channel: "µV" for channel in TARGET_CHANNELS}
+
+
+def test_listeners_discovery_returns_recursive_edf_files(tmp_path: Path):
+    direct = tmp_path / "ds002722" / "sub-01" / "eeg" / "sub-01_task-run1_eeg.edf"
+    nested = (
+        tmp_path
+        / "ds002724"
+        / "sub-15"
+        / "ses-2"
+        / "eeg"
+        / "sub-15_ses-2_task-run1_eeg.edf"
+    )
+    ignored = tmp_path / "ds002722" / "sub-01" / "eeg" / "sub-01_task-run1_eeg.json"
+    for path in (direct, nested, ignored):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+
+    assert ListenersAdapter().discover(tmp_path) == [direct, nested]
+
+
+def test_listeners_label_normalization_restores_fp_case():
+    assert normalize_listeners_label("FP1") == "Fp1"
+    assert normalize_listeners_label("FP2") == "Fp2"
+    assert normalize_listeners_label("T7") == "T7"
+    assert normalize_listeners_label("POz") == "POz"
+
+
+def test_listeners_channel_normalization_orders_target(listeners_raw):
+    normalized, aliases, dropped, target_units = normalize_listeners_channels(
+        listeners_raw,
+    )
+
+    assert normalized.ch_names == TARGET_CHANNELS
+    assert aliases["FP1"] == "Fp1"
+    assert aliases["FP2"] == "Fp2"
+    assert "ECG" in dropped
+    assert "GSR" in dropped
     assert target_units == {channel: "µV" for channel in TARGET_CHANNELS}
