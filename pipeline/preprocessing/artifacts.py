@@ -29,3 +29,16 @@ def counters_artifact_outcome() -> ArtifactOutcome:
             "cleaning; local amplitude rejection remains active."
         ),
     )
+
+
+def no_ocular_artifact_outcome(dataset_id: str) -> ArtifactOutcome:
+    return ArtifactOutcome(
+        status="skipped_no_ocular_reference",
+        components=(),
+        scores=(),
+        fallback_used=True,
+        note=(
+            f"{dataset_id} has no EOG reference channel; local amplitude "
+            "rejection remains active."
+        ),
+    )

@@ -1,4 +1,4 @@
-from pipeline.preprocessing.artifacts import counters_artifact_outcome
+from pipeline.preprocessing.artifacts import counters_artifact_outcome, no_ocular_artifact_outcome
 
 
 def test_counters_records_explicit_no_eog_ica_fallback():
@@ -22,3 +22,11 @@ def test_artifact_outcome_serializes_without_hidden_runtime_objects():
             "cleaning; local amplitude rejection remains active."
         ),
     }
+
+
+def test_generic_no_ocular_fallback_names_dataset():
+    outcome = no_ocular_artifact_outcome("imaginers")
+
+    assert outcome.status == "skipped_no_ocular_reference"
+    assert outcome.fallback_used is True
+    assert "imaginers has no EOG reference channel" in outcome.note

@@ -6,11 +6,11 @@ from pathlib import Path
 from pipeline.data.acquisition import load_manifest
 from pipeline.data.registry import REGISTRY_PATH
 from pipeline.preprocessing.adapters import (
-    COUNTERS_ADAPTER_VERSION,
-    COUNTERS_ALIASES,
     CountersAdapter,
+    ImaginersAdapter,
+    LoadedRecording,
 )
-from pipeline.preprocessing.artifacts import counters_artifact_outcome
+from pipeline.preprocessing.artifacts import ArtifactOutcome, counters_artifact_outcome, no_ocular_artifact_outcome
 from pipeline.preprocessing.config import DEFAULT_CONFIG, PreprocessingConfig
 from pipeline.preprocessing.qa import (
     DatasetQA,
@@ -21,50 +21,55 @@ from pipeline.preprocessing.qa import (
 )
 from pipeline.preprocessing.stages import PreprocessingResult, preprocess_raw
 
-COUNTERS_MANIFEST = REGISTRY_PATH.parent / "manifests" / "counters.tsv"
 MICROVOLT_UNITS = {"µV", "uV", "microV"}
+EXPECTED_RECORDINGS = {"counters": 72, "imaginers": 1526}
 
 
-def _manifest_digests() -> dict[str, str]:
-    return {entry.path: entry.digest for entry in load_manifest(COUNTERS_MANIFEST)}
+def _manifest_digests(dataset_id: str) -> dict[str, str]:
+    manifest_path = REGISTRY_PATH.parent / "manifests" / f"{dataset_id}.tsv"
+    return {
+        entry.path: entry.digest
+        for entry in load_manifest(manifest_path)
+        if entry.path.endswith(".edf")
+    }
 
 
 def _validate_target_units(
-    original_units: dict[str, str],
+    target_units: dict[str, str],
     target_channels: tuple[str, ...],
 ) -> None:
-    inverse_aliases = {new: old for old, new in COUNTERS_ALIASES.items()}
     invalid: list[str] = []
     for channel in target_channels:
-        original = inverse_aliases.get(channel, channel)
-        unit = original_units.get(original)
+        unit = target_units.get(channel)
         if unit not in MICROVOLT_UNITS:
-            invalid.append(f"{original}={unit!r}")
+            invalid.append(f"{channel}={unit!r}")
     if invalid:
         raise ValueError(
             "target EEG channels must declare microvolt units: " + ", ".join(invalid)
         )
 
 
-def process_counters_recording(
+def _process_recording(
     path: Path,
     raw_root: Path,
+    adapter: CountersAdapter | ImaginersAdapter,
+    artifact: ArtifactOutcome,
     config: PreprocessingConfig = DEFAULT_CONFIG,
 ) -> tuple[PreprocessingResult, RecordingQA]:
-    loaded = CountersAdapter().load(path, raw_root)
-    _validate_target_units(loaded.provenance.original_units, config.target_channels)
+    loaded: LoadedRecording = adapter.load(path, raw_root)
+    _validate_target_units(loaded.provenance.target_units, config.target_channels)
     result = preprocess_raw(loaded.raw, config)
     coverage = min(
         1.0,
         result.retained_coverage_seconds / result.source_duration_seconds,
     )
-    digest = _manifest_digests().get(path.name, "")
+    digest = _manifest_digests(adapter.dataset_id).get(loaded.provenance.manifest_path, "")
     if not digest:
-        raise ValueError(f"missing committed checksum for {path.name}")
+        raise ValueError(f"missing committed checksum for {loaded.provenance.manifest_path}")
     qa = RecordingQA(
-        dataset_id="counters",
+        dataset_id=adapter.dataset_id,
         recording_id=loaded.provenance.recording_id,
-        adapter_version=COUNTERS_ADAPTER_VERSION,
+        adapter_version=adapter.version,
         source_path=loaded.provenance.source_path,
         source_checksum=digest,
         original_channels=loaded.provenance.original_channels,
@@ -79,7 +84,7 @@ def process_counters_recording(
         final_unit=result.unit,
         l_freq=result.l_freq,
         h_freq=result.h_freq,
-        artifact=counters_artifact_outcome(),
+        artifact=artifact,
         bad_channels=tuple(loaded.raw.info["bads"]),
         candidate_epochs=result.candidate_epochs,
         retained_epochs=result.retained_epochs,
@@ -98,18 +103,47 @@ def process_counters_recording(
     return result, qa
 
 
-def process_counters_dataset(
+def process_counters_recording(
+    path: Path,
+    raw_root: Path,
+    config: PreprocessingConfig = DEFAULT_CONFIG,
+) -> tuple[PreprocessingResult, RecordingQA]:
+    return _process_recording(
+        path,
+        raw_root,
+        CountersAdapter(),
+        counters_artifact_outcome(),
+        config,
+    )
+
+
+def process_imaginers_recording(
+    path: Path,
+    raw_root: Path,
+    config: PreprocessingConfig = DEFAULT_CONFIG,
+) -> tuple[PreprocessingResult, RecordingQA]:
+    return _process_recording(
+        path,
+        raw_root,
+        ImaginersAdapter(),
+        no_ocular_artifact_outcome("imaginers"),
+        config,
+    )
+
+
+def _process_dataset(
     raw_root: Path,
     report_root: Path,
+    adapter: CountersAdapter | ImaginersAdapter,
+    artifact: ArtifactOutcome,
     config: PreprocessingConfig = DEFAULT_CONFIG,
 ) -> DatasetQA:
-    adapter = CountersAdapter()
     dataset_root = raw_root / adapter.dataset_id
     paths = adapter.discover(dataset_root)
     records: list[RecordingQA] = []
     for path in paths:
         try:
-            _, qa = process_counters_recording(path, raw_root, config)
+            _, qa = _process_recording(path, raw_root, adapter, artifact, config)
         except ValueError as error:
             qa = failed_recording_qa(
                 adapter.dataset_id,
@@ -130,13 +164,41 @@ def process_counters_dataset(
     report = aggregate_dataset_qa(
         records,
         config.max_dataset_rejection_fraction,
-        expected_recordings=72,
+        expected_recordings=EXPECTED_RECORDINGS[adapter.dataset_id],
     )
-    write_dataset_qa(report, report_root / "counters" / "dataset-qa.json")
+    write_dataset_qa(report, report_root / adapter.dataset_id / "dataset-qa.json")
     return report
 
 
-def _print_report(report: DatasetQA, report_path: Path) -> None:
+def process_counters_dataset(
+    raw_root: Path,
+    report_root: Path,
+    config: PreprocessingConfig = DEFAULT_CONFIG,
+) -> DatasetQA:
+    return _process_dataset(
+        raw_root,
+        report_root,
+        CountersAdapter(),
+        counters_artifact_outcome(),
+        config,
+    )
+
+
+def process_imaginers_dataset(
+    raw_root: Path,
+    report_root: Path,
+    config: PreprocessingConfig = DEFAULT_CONFIG,
+) -> DatasetQA:
+    return _process_dataset(
+        raw_root,
+        report_root,
+        ImaginersAdapter(),
+        no_ocular_artifact_outcome("imaginers"),
+        config,
+    )
+
+
+def _print_report(report: DatasetQA, report_path: Path, dataset_id: str) -> None:
     print(f"report             : {report_path}")
     print(f"recordings         : {len(report.recordings)}")
     print(f"candidate epochs   : {report.candidate_epochs}")
@@ -145,12 +207,12 @@ def _print_report(report: DatasetQA, report_path: Path) -> None:
     print(f"rejection fraction : {report.rejection_fraction:.6f}")
     if report.gate_failures:
         print(f"gate failures      : {list(report.gate_failures)}")
-    print("COUNTERS QA:", "PASS" if report.gate_passed else "FAIL")
+    print(f"{dataset_id.upper()} QA:", "PASS" if report.gate_passed else "FAIL")
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("dataset", choices=["counters"])
+    parser.add_argument("dataset", choices=["counters", "imaginers"])
     parser.add_argument("--raw-root", type=Path, default=Path("pipeline/data/raw"))
     parser.add_argument(
         "--report-root",
@@ -159,9 +221,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    report = process_counters_dataset(args.raw_root, args.report_root)
-    report_path = args.report_root / "counters" / "dataset-qa.json"
-    _print_report(report, report_path)
+    processors = {
+        "counters": process_counters_dataset,
+        "imaginers": process_imaginers_dataset,
+    }
+    report = processors[args.dataset](args.raw_root, args.report_root)
+    report_path = args.report_root / args.dataset / "dataset-qa.json"
+    _print_report(report, report_path, args.dataset)
     return 0 if report.gate_passed else 1
 
 
