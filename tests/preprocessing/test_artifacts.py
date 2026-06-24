@@ -1,4 +1,8 @@
-from pipeline.preprocessing.artifacts import counters_artifact_outcome, no_ocular_artifact_outcome
+from pipeline.preprocessing.artifacts import (
+    counters_artifact_outcome,
+    no_ocular_artifact_outcome,
+    ocular_ica_deferred_outcome,
+)
 
 
 def test_counters_records_explicit_no_eog_ica_fallback():
@@ -30,3 +34,14 @@ def test_generic_no_ocular_fallback_names_dataset():
     assert outcome.status == "skipped_no_ocular_reference"
     assert outcome.fallback_used is True
     assert "imaginers has no EOG reference channel" in outcome.note
+
+
+def test_ocular_ica_deferred_fallback_records_available_channels():
+    outcome = ocular_ica_deferred_outcome("lonely", ("vEOG-0", "hEOG-0"))
+
+    assert outcome.status == "skipped_ocular_ica_deferred"
+    assert outcome.components == ()
+    assert outcome.scores == ()
+    assert outcome.fallback_used is True
+    assert "vEOG-0, hEOG-0" in outcome.note
+    assert "amplitude rejection remains active" in outcome.note

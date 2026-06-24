@@ -7,11 +7,15 @@ from pipeline.preprocessing.adapters import (
     CountersAdapter,
     ImaginersAdapter,
     ListenersAdapter,
+    LonelyAdapter,
+    lonely_channels_sidecar,
     normalize_counters_channels,
     normalize_imaginers_label,
     normalize_imaginers_channels,
     normalize_listeners_channels,
     normalize_listeners_label,
+    normalize_lonely_channels,
+    read_bids_bad_channels,
 )
 
 
@@ -106,3 +110,67 @@ def test_listeners_channel_normalization_orders_target(listeners_raw):
     assert "ECG" in dropped
     assert "GSR" in dropped
     assert target_units == {channel: "µV" for channel in TARGET_CHANNELS}
+
+
+def test_lonely_discovery_returns_bdf_files_and_ignores_partials(tmp_path: Path):
+    bdf = (
+        tmp_path
+        / "ds007827"
+        / "sub-01"
+        / "eeg"
+        / "sub-01_task-RovingOddball_eeg.bdf"
+    )
+    partial = bdf.with_suffix(".bdf.part")
+    sidecar = bdf.with_name("sub-01_task-RovingOddball_channels.tsv")
+    for path in (bdf, partial, sidecar):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+
+    assert LonelyAdapter().discover(tmp_path) == [bdf]
+
+
+def test_lonely_channel_normalization_orders_target_and_preserves_target_bads(
+    lonely_raw,
+):
+    normalized, aliases, dropped, target_units = normalize_lonely_channels(lonely_raw)
+
+    assert normalized.ch_names == TARGET_CHANNELS
+    assert aliases["Fp1"] == "Fp1"
+    assert "vEOG-0" in dropped
+    assert "ECG1" in dropped
+    assert "Status" in dropped
+    assert normalized.info["bads"] == ["O2"]
+    assert target_units == {channel: "µV" for channel in TARGET_CHANNELS}
+
+
+def test_lonely_sidecar_path_points_to_openneuro_metadata():
+    raw_root = Path("pipeline/data/raw")
+    recording = (
+        raw_root
+        / "lonely"
+        / "ds007827"
+        / "sub-01"
+        / "eeg"
+        / "sub-01_task-RovingOddball_eeg.bdf"
+    )
+
+    assert lonely_channels_sidecar(recording, raw_root) == (
+        raw_root
+        / "openneuro-meta"
+        / "ds007827"
+        / "sub-01"
+        / "eeg"
+        / "sub-01_task-RovingOddball_channels.tsv"
+    )
+
+
+def test_read_bids_bad_channels_returns_bad_rows(tmp_path: Path):
+    sidecar = tmp_path / "channels.tsv"
+    sidecar.write_text(
+        "name\ttype\tunits\tstatus\n"
+        "Fp1\tEEG\tµV\tgood\n"
+        "O2\tEEG\tµV\tbad\n"
+        "vEOG-0\tEEG\tµV\tbad\n",
+    )
+
+    assert read_bids_bad_channels(sidecar) == ("O2", "vEOG-0")

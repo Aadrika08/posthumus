@@ -42,3 +42,21 @@ def no_ocular_artifact_outcome(dataset_id: str) -> ArtifactOutcome:
             "rejection remains active."
         ),
     )
+
+
+def ocular_ica_deferred_outcome(
+    dataset_id: str,
+    ocular_channels: tuple[str, ...],
+) -> ArtifactOutcome:
+    return ArtifactOutcome(
+        status="skipped_ocular_ica_deferred",
+        components=(),
+        scores=(),
+        fallback_used=True,
+        note=(
+            f"{dataset_id} exposes EOG-like channels "
+            f"({', '.join(ocular_channels)}), but automated ocular ICA is "
+            "not part of the validated v0.2 adapter path; local amplitude "
+            "rejection remains active."
+        ),
+    )

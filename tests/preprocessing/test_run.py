@@ -7,6 +7,7 @@ from pipeline.preprocessing.run import (
     process_counters_recording,
     process_imaginers_recording,
     process_listeners_recording,
+    process_lonely_recording,
 )
 
 RAW_ROOT = Path("pipeline/data/raw")
@@ -14,6 +15,14 @@ SAMPLE = RAW_ROOT / "counters" / "Subject00_1.edf"
 IMAGINERS_SAMPLE = RAW_ROOT / "imaginers" / "S001" / "S001R01.edf"
 LISTENERS_SAMPLE = (
     RAW_ROOT / "listeners" / "ds002722" / "sub-01" / "eeg" / "sub-01_task-run1_eeg.edf"
+)
+LONELY_SAMPLE = (
+    RAW_ROOT
+    / "lonely"
+    / "ds007827"
+    / "sub-01"
+    / "eeg"
+    / "sub-01_task-RovingOddball_eeg.bdf"
 )
 requires_counters = pytest.mark.skipif(
     not SAMPLE.exists(),
@@ -26,6 +35,10 @@ requires_imaginers = pytest.mark.skipif(
 requires_listeners = pytest.mark.skipif(
     not LISTENERS_SAMPLE.exists(),
     reason="ignored Listeners data is unavailable",
+)
+requires_lonely = pytest.mark.skipif(
+    not LONELY_SAMPLE.exists(),
+    reason="ignored Lonely data is unavailable",
 )
 
 
@@ -93,4 +106,20 @@ def test_real_listeners_recording_meets_tensor_and_qa_contract():
     assert qa.original_unit == "µV"
     assert qa.final_unit == "uV"
     assert len(qa.source_checksum) == 32
+    assert qa.failures == ()
+
+
+@requires_lonely
+def test_real_lonely_recording_meets_tensor_and_qa_contract():
+    result, qa = process_lonely_recording(LONELY_SAMPLE, RAW_ROOT)
+
+    assert result.tensor.shape[1:] == (14, 512)
+    assert qa.dataset_id == "lonely"
+    assert qa.recording_id == "ds007827/sub-01/eeg/sub-01_task-RovingOddball_eeg"
+    assert qa.adapter_version == "lonely-v1"
+    assert qa.artifact.status == "skipped_ocular_ica_deferred"
+    assert qa.original_reference == "BioSemi-CMS-DRL; BIDS-EEGReference-n/a"
+    assert qa.original_unit == "µV"
+    assert qa.final_unit == "uV"
+    assert len(qa.source_checksum) == 64
     assert qa.failures == ()

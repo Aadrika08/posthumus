@@ -8,13 +8,16 @@ from pipeline.data.registry import REGISTRY_PATH
 from pipeline.preprocessing.adapters import (
     CountersAdapter,
     ImaginersAdapter,
+    LONELY_EOG_CHANNELS,
     ListenersAdapter,
+    LonelyAdapter,
     LoadedRecording,
 )
 from pipeline.preprocessing.artifacts import (
     ArtifactOutcome,
     counters_artifact_outcome,
     no_ocular_artifact_outcome,
+    ocular_ica_deferred_outcome,
 )
 from pipeline.preprocessing.config import DEFAULT_CONFIG, PreprocessingConfig
 from pipeline.preprocessing.qa import (
@@ -27,8 +30,13 @@ from pipeline.preprocessing.qa import (
 from pipeline.preprocessing.stages import PreprocessingResult, preprocess_raw
 
 MICROVOLT_UNITS = {"µV", "uV", "microV"}
-EXPECTED_RECORDINGS = {"counters": 72, "imaginers": 1526, "listeners": 339}
-DatasetAdapter = CountersAdapter | ImaginersAdapter | ListenersAdapter
+EXPECTED_RECORDINGS = {
+    "counters": 72,
+    "imaginers": 1526,
+    "listeners": 339,
+    "lonely": 99,
+}
+DatasetAdapter = CountersAdapter | ImaginersAdapter | ListenersAdapter | LonelyAdapter
 
 
 def _manifest_digests(dataset_id: str) -> dict[str, str]:
@@ -36,7 +44,7 @@ def _manifest_digests(dataset_id: str) -> dict[str, str]:
     return {
         entry.path: entry.digest
         for entry in load_manifest(manifest_path)
-        if entry.path.endswith(".edf")
+        if entry.path.endswith((".edf", ".bdf"))
     }
 
 
@@ -151,6 +159,20 @@ def process_listeners_recording(
     )
 
 
+def process_lonely_recording(
+    path: Path,
+    raw_root: Path,
+    config: PreprocessingConfig = DEFAULT_CONFIG,
+) -> tuple[PreprocessingResult, RecordingQA]:
+    return _process_recording(
+        path,
+        raw_root,
+        LonelyAdapter(),
+        ocular_ica_deferred_outcome("lonely", LONELY_EOG_CHANNELS),
+        config,
+    )
+
+
 def _process_dataset(
     raw_root: Path,
     report_root: Path,
@@ -232,6 +254,20 @@ def process_listeners_dataset(
     )
 
 
+def process_lonely_dataset(
+    raw_root: Path,
+    report_root: Path,
+    config: PreprocessingConfig = DEFAULT_CONFIG,
+) -> DatasetQA:
+    return _process_dataset(
+        raw_root,
+        report_root,
+        LonelyAdapter(),
+        ocular_ica_deferred_outcome("lonely", LONELY_EOG_CHANNELS),
+        config,
+    )
+
+
 def _print_report(report: DatasetQA, report_path: Path, dataset_id: str) -> None:
     print(f"report             : {report_path}")
     print(f"recordings         : {len(report.recordings)}")
@@ -246,7 +282,10 @@ def _print_report(report: DatasetQA, report_path: Path, dataset_id: str) -> None
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("dataset", choices=["counters", "imaginers", "listeners"])
+    parser.add_argument(
+        "dataset",
+        choices=["counters", "imaginers", "listeners", "lonely"],
+    )
     parser.add_argument("--raw-root", type=Path, default=Path("pipeline/data/raw"))
     parser.add_argument(
         "--report-root",
@@ -259,6 +298,7 @@ def main(argv: list[str] | None = None) -> int:
         "counters": process_counters_dataset,
         "imaginers": process_imaginers_dataset,
         "listeners": process_listeners_dataset,
+        "lonely": process_lonely_dataset,
     }
     report = processors[args.dataset](args.raw_root, args.report_root)
     report_path = args.report_root / args.dataset / "dataset-qa.json"
