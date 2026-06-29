@@ -46,4 +46,5 @@ See:
 
 - `docs/manual.md` — project manual
 - `docs/releases/v0.1.0-gate.md` — exact release status and acquisition blockers
+- `docs/releases/v0.2.0-preprocessing-qa.md` — preprocessing QA summary and flagged-recording policy
 - `docs/superpowers/specs/` — version roadmap and evidence amendment
