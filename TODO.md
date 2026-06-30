@@ -6,26 +6,37 @@ Last updated: 2026-07-01
 
 - `v0.1.0` is tagged locally on `release/v0.1.0-closure`.
 - v0.1 strict release gate passed with FACED present and DEAP deferred.
+- `master` now includes the v0.1 release closure and v0.2 preprocessing work.
 - v0.2 preprocessing adapters/QA are complete for:
   - Counters
   - Imaginers
   - Listeners
   - Lonely
   - FACED
+- Integrated `master` validation passed:
+  - `uv run ruff check .`
+  - `uv run pytest -v`
+  - `uv run python -m pipeline.data.gate_report --release`
 - DEAP is deferred. SEED-VII/SEED-V remain the preferred replacement candidates
   for later cross-dataset validation, pending access and rights review.
 - GitHub push is blocked until a remote is configured and `gh auth` is repaired.
 
+## Completed integration steps
+
+1. Merged local release/v0.1 work into `master`.
+2. Merged local v0.2 preprocessing work into `master`.
+3. Re-ran validation on integrated `master`.
+4. Created `feature/v0.3-faced-model` from validated `master`.
+
 ## Immediate next steps
 
-1. Merge local release/v0.1 work into `master`.
-2. Merge local v0.2 preprocessing work into `master`.
-3. Re-run validation on integrated `master`.
-4. When GitHub is ready:
+1. Approve the v0.3 model design before implementation.
+2. When GitHub is ready:
    - add `origin`;
    - refresh `gh auth`;
    - push `master`, `release/v0.1.0-closure`,
-     `feature/v0.2-counters-preprocessing`, and tag `v0.1.0`.
+     `feature/v0.2-counters-preprocessing`,
+     `feature/v0.3-faced-model`, and tag `v0.1.0`.
 
 ## v0.3 model work
 
