@@ -166,6 +166,50 @@ def listeners_raw():
 
 
 @pytest.fixture
+def faced_raw():
+    names = [
+        "Fp1",
+        "Fp2",
+        "Fz",
+        "F3",
+        "F4",
+        "F7",
+        "F8",
+        "FC1",
+        "FC2",
+        "FC5",
+        "FC6",
+        "Cz",
+        "C3",
+        "C4",
+        "T3",
+        "T4",
+        "A1",
+        "A2",
+        "CP1",
+        "CP2",
+        "CP5",
+        "CP6",
+        "Pz",
+        "P3",
+        "P4",
+        "T5",
+        "T6",
+        "PO3",
+        "PO4",
+        "Oz",
+        "O1",
+        "O2",
+    ]
+    info = mne.create_info(names, sfreq=1000.0, ch_types="eeg")
+    times = np.arange(4000) / 1000.0
+    data = np.vstack(
+        [8e-6 * np.sin(2 * np.pi * (index + 2) * times) for index in range(32)]
+    )
+    return mne.io.RawArray(data, info, verbose="ERROR")
+
+
+@pytest.fixture
 def lonely_raw():
     names = [
         "Fp1",

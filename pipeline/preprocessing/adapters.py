@@ -1,6 +1,9 @@
 """Dataset adapters for the shared preprocessing pipeline."""
 
 import csv
+import shutil
+import tempfile
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -11,6 +14,10 @@ from pipeline.config.target_channels import TARGET_CHANNELS
 COUNTERS_PATTERN = "Subject??_[12].edf"
 COUNTERS_ALIASES = {"T3": "T7", "T4": "T8"}
 COUNTERS_ADAPTER_VERSION = "counters-v1"
+FACED_ARCHIVE = "Data.zip"
+FACED_PATTERN_SUFFIX = "/data.bdf"
+FACED_ALIASES = {"T3": "T7", "T4": "T8"}
+FACED_ADAPTER_VERSION = "faced-v1"
 IMAGINERS_PATTERN = "S???/S???R??.edf"
 IMAGINERS_ADAPTER_VERSION = "imaginers-v1"
 LISTENERS_PATTERN = "*.edf"
@@ -74,6 +81,51 @@ def normalize_counters_channels(
         for channel in TARGET_CHANNELS
     }
     return normalized, aliases, dropped, target_units
+
+
+def normalize_faced_channels(
+    raw: mne.io.BaseRaw,
+) -> tuple[mne.io.BaseRaw, dict[str, str], list[str], dict[str, str]]:
+    normalized = raw.copy()
+    aliases = {
+        old: new for old, new in FACED_ALIASES.items() if old in normalized.ch_names
+    }
+    normalized.rename_channels(aliases)
+    missing = [name for name in TARGET_CHANNELS if name not in normalized.ch_names]
+    if missing:
+        raise ValueError(f"missing target channels: {', '.join(missing)}")
+    dropped = [name for name in normalized.ch_names if name not in TARGET_CHANNELS]
+    normalized.pick(TARGET_CHANNELS)
+    if normalized.ch_names != TARGET_CHANNELS:
+        normalized.reorder_channels(TARGET_CHANNELS)
+    original_units = _channel_units_by_name(raw)
+    inverse_aliases = {new: old for old, new in aliases.items()}
+    target_units = {
+        channel: (
+            "µV"
+            if original_units.get(inverse_aliases.get(channel, channel), "") in {"", "n/a"}
+            else original_units[inverse_aliases.get(channel, channel)]
+        )
+        for channel in TARGET_CHANNELS
+    }
+    return normalized, aliases, dropped, target_units
+
+
+def repair_faced_units(raw: mne.io.BaseRaw) -> mne.io.BaseRaw:
+    channel_types = dict(zip(raw.ch_names, raw.get_channel_types(), strict=True))
+    eeg_channels = [
+        channel for channel in raw.ch_names if channel_types[channel] == "eeg"
+    ]
+    units = _channel_units_by_name(raw)
+    if eeg_channels and all(units.get(channel) == "n/a" for channel in eeg_channels):
+        if not raw.preload:
+            raw.load_data(verbose="ERROR")
+        picks = mne.pick_types(raw.info, eeg=True, exclude=[])
+        raw._data[picks] *= 1e-6
+        raw._orig_units = raw._orig_units | {
+            channel: "µV" for channel in eeg_channels
+        }
+    return raw
 
 
 def normalize_imaginers_label(label: str) -> str:
@@ -220,6 +272,72 @@ class CountersAdapter:
                 dropped_channels=tuple(dropped),
             ),
         )
+
+
+class FacedAdapter:
+    dataset_id = "faced"
+    version = FACED_ADAPTER_VERSION
+
+    def discover(self, dataset_root: Path) -> list[Path]:
+        archive = dataset_root / FACED_ARCHIVE
+        with zipfile.ZipFile(archive) as zip_file:
+            return sorted(
+                Path(name)
+                for name in zip_file.namelist()
+                if name.startswith("Data/sub")
+                and name.endswith(FACED_PATTERN_SUFFIX)
+            )
+
+    def recording_id(self, path: Path, raw_root: Path) -> str:
+        return self._member_path(path).parent.name
+
+    def source_path(self, path: Path, raw_root: Path) -> str:
+        return f"{self.dataset_id}/{FACED_ARCHIVE}:{self._member_path(path).as_posix()}"
+
+    def load(self, path: Path, raw_root: Path) -> LoadedRecording:
+        member_path = self._member_path(path)
+        archive = raw_root / self.dataset_id / FACED_ARCHIVE
+        with tempfile.TemporaryDirectory(prefix="faced-bdf-") as tmpdir:
+            temp_path = Path(tmpdir) / f"{member_path.parent.name}.bdf"
+            with zipfile.ZipFile(archive) as zip_file:
+                with zip_file.open(member_path.as_posix()) as source:
+                    with temp_path.open("wb") as target:
+                        shutil.copyfileobj(source, target)
+            raw = mne.io.read_raw_bdf(
+                temp_path,
+                preload=True,
+                infer_types=True,
+                verbose="ERROR",
+            )
+            raw = repair_faced_units(raw)
+        original_channels = tuple(raw.ch_names)
+        original_sfreq = float(raw.info["sfreq"])
+        original_units = _channel_units_by_name(raw)
+        normalized, aliases, dropped, target_units = normalize_faced_channels(raw)
+        return LoadedRecording(
+            raw=normalized,
+            provenance=AdapterProvenance(
+                dataset_id=self.dataset_id,
+                recording_id=self.recording_id(path, raw_root),
+                source_path=self.source_path(path, raw_root),
+                manifest_path=FACED_ARCHIVE,
+                original_channels=original_channels,
+                original_sfreq=original_sfreq,
+                original_reference="CPz-acquisition-reference",
+                original_units=original_units,
+                target_units=target_units,
+                aliases=aliases,
+                dropped_channels=tuple(dropped),
+            ),
+        )
+
+    def _member_path(self, path: Path) -> Path:
+        parts = path.parts
+        if parts and parts[0] == "Data":
+            return path
+        if "Data" in parts:
+            return Path(*parts[parts.index("Data"):])
+        raise ValueError(f"not a FACED archive member path: {path}")
 
 
 class ImaginersAdapter:

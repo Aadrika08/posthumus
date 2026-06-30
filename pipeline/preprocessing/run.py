@@ -7,6 +7,7 @@ from pipeline.data.acquisition import load_manifest
 from pipeline.data.registry import REGISTRY_PATH
 from pipeline.preprocessing.adapters import (
     CountersAdapter,
+    FacedAdapter,
     ImaginersAdapter,
     LONELY_EOG_CHANNELS,
     ListenersAdapter,
@@ -32,11 +33,14 @@ from pipeline.preprocessing.stages import PreprocessingResult, preprocess_raw
 MICROVOLT_UNITS = {"µV", "uV", "microV"}
 EXPECTED_RECORDINGS = {
     "counters": 72,
+    "faced": 123,
     "imaginers": 1526,
     "listeners": 339,
     "lonely": 99,
 }
-DatasetAdapter = CountersAdapter | ImaginersAdapter | ListenersAdapter | LonelyAdapter
+DatasetAdapter = (
+    CountersAdapter | FacedAdapter | ImaginersAdapter | ListenersAdapter | LonelyAdapter
+)
 
 
 def _manifest_digests(dataset_id: str) -> dict[str, str]:
@@ -44,7 +48,7 @@ def _manifest_digests(dataset_id: str) -> dict[str, str]:
     return {
         entry.path: entry.digest
         for entry in load_manifest(manifest_path)
-        if entry.path.endswith((".edf", ".bdf"))
+        if entry.path.endswith((".edf", ".bdf", ".zip"))
     }
 
 
@@ -145,6 +149,20 @@ def process_imaginers_recording(
     )
 
 
+def process_faced_recording(
+    path: Path,
+    raw_root: Path,
+    config: PreprocessingConfig = DEFAULT_CONFIG,
+) -> tuple[PreprocessingResult, RecordingQA]:
+    return _process_recording(
+        path,
+        raw_root,
+        FacedAdapter(),
+        no_ocular_artifact_outcome("faced"),
+        config,
+    )
+
+
 def process_listeners_recording(
     path: Path,
     raw_root: Path,
@@ -190,7 +208,7 @@ def _process_dataset(
             qa = failed_recording_qa(
                 adapter.dataset_id,
                 adapter.recording_id(path, raw_root),
-                str(path.relative_to(raw_root)),
+                _source_path_for_failure(adapter, path, raw_root),
                 "adapter_or_contract_error",
                 str(error),
             )
@@ -198,7 +216,7 @@ def _process_dataset(
             qa = failed_recording_qa(
                 adapter.dataset_id,
                 adapter.recording_id(path, raw_root),
-                str(path.relative_to(raw_root)),
+                _source_path_for_failure(adapter, path, raw_root),
                 "processing_error",
                 f"{type(error).__name__}: {error}",
             )
@@ -210,6 +228,17 @@ def _process_dataset(
     )
     write_dataset_qa(report, report_root / adapter.dataset_id / "dataset-qa.json")
     return report
+
+
+def _source_path_for_failure(
+    adapter: DatasetAdapter,
+    path: Path,
+    raw_root: Path,
+) -> str:
+    source_path = getattr(adapter, "source_path", None)
+    if source_path is not None:
+        return source_path(path, raw_root)
+    return str(path.relative_to(raw_root))
 
 
 def process_counters_dataset(
@@ -236,6 +265,20 @@ def process_imaginers_dataset(
         report_root,
         ImaginersAdapter(),
         no_ocular_artifact_outcome("imaginers"),
+        config,
+    )
+
+
+def process_faced_dataset(
+    raw_root: Path,
+    report_root: Path,
+    config: PreprocessingConfig = DEFAULT_CONFIG,
+) -> DatasetQA:
+    return _process_dataset(
+        raw_root,
+        report_root,
+        FacedAdapter(),
+        no_ocular_artifact_outcome("faced"),
         config,
     )
 
@@ -284,7 +327,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "dataset",
-        choices=["counters", "imaginers", "listeners", "lonely"],
+        choices=["counters", "faced", "imaginers", "listeners", "lonely"],
     )
     parser.add_argument("--raw-root", type=Path, default=Path("pipeline/data/raw"))
     parser.add_argument(
@@ -296,6 +339,7 @@ def main(argv: list[str] | None = None) -> int:
 
     processors = {
         "counters": process_counters_dataset,
+        "faced": process_faced_dataset,
         "imaginers": process_imaginers_dataset,
         "listeners": process_listeners_dataset,
         "lonely": process_lonely_dataset,

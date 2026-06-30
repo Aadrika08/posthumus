@@ -5,9 +5,12 @@ import pytest
 from pipeline.config.target_channels import TARGET_CHANNELS
 from pipeline.preprocessing.adapters import (
     CountersAdapter,
+    FacedAdapter,
     ImaginersAdapter,
     ListenersAdapter,
     LonelyAdapter,
+    repair_faced_units,
+    normalize_faced_channels,
     lonely_channels_sidecar,
     normalize_counters_channels,
     normalize_imaginers_label,
@@ -110,6 +113,57 @@ def test_listeners_channel_normalization_orders_target(listeners_raw):
     assert "ECG" in dropped
     assert "GSR" in dropped
     assert target_units == {channel: "µV" for channel in TARGET_CHANNELS}
+
+
+def test_faced_discovery_returns_subject_bdfs_inside_zip():
+    paths = FacedAdapter().discover(Path("pipeline/data/raw/faced"))
+
+    assert len(paths) == 123
+    assert paths[0].as_posix() == "Data/sub000/data.bdf"
+    assert paths[-1].as_posix() == "Data/sub122/data.bdf"
+
+
+def test_faced_channel_normalization_maps_legacy_temporal_names_and_orders_target(
+    faced_raw,
+):
+    normalized, aliases, dropped, target_units = normalize_faced_channels(faced_raw)
+
+    assert normalized.ch_names == TARGET_CHANNELS
+    assert aliases == {"T3": "T7", "T4": "T8"}
+    assert "A1" in dropped
+    assert "A2" in dropped
+    assert "T5" in dropped
+    assert "T6" in dropped
+    assert target_units == {channel: "µV" for channel in TARGET_CHANNELS}
+
+
+def test_faced_channel_normalization_treats_header_na_units_as_microvolts(
+    faced_raw,
+):
+    faced_raw._orig_units = {channel: "n/a" for channel in faced_raw.ch_names}
+
+    _, _, _, target_units = normalize_faced_channels(faced_raw)
+
+    assert target_units == {channel: "µV" for channel in TARGET_CHANNELS}
+
+
+def test_faced_unit_repair_converts_header_na_microvolt_values_to_volts(
+    faced_raw,
+):
+    original = faced_raw.get_data().copy()
+    faced_raw._data *= 1e6
+    faced_raw._orig_units = {channel: "n/a" for channel in faced_raw.ch_names}
+
+    repaired = repair_faced_units(faced_raw)
+
+    assert repaired._orig_units == {channel: "µV" for channel in faced_raw.ch_names}
+    assert repaired.get_data().copy() == pytest.approx(original)
+
+
+def test_faced_recording_id_uses_subject_id():
+    adapter = FacedAdapter()
+
+    assert adapter.recording_id(Path("Data/sub042/data.bdf"), Path("pipeline/data/raw")) == "sub042"
 
 
 def test_lonely_discovery_returns_bdf_files_and_ignores_partials(tmp_path: Path):
