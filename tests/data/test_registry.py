@@ -20,6 +20,8 @@ def test_registry_loads_all_nine_datasets():
     assert reg["watchers"].version == "1.0.0"
     assert reg["watchers"].local_dir == "watchers"
     assert reg["watchers"].manifest == "manifests/watchers.tsv"
+    assert reg["faced"].release_required is True
+    assert reg["deap"].release_required is False
 
 
 def test_verify_file_matches_sha256(tmp_path):
