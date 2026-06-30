@@ -4,8 +4,9 @@ Digital archive of letters to anonymous EEG-dataset participants.
 
 The v0.1 software contract, fake-corpus walking skeleton, rights decisions,
 dataset inventory, and channel-compatibility matrix are implemented. The
-operator release remains blocked until the account-gated FACED and DEAP
-training archives are downloaded and checksummed.
+operator release remains blocked until the account-gated FACED training archive
+is downloaded and checksummed. DEAP is now explicitly deferred from the v0.1
+release gate while a replacement cross-dataset validation source is reviewed.
 
 ```bash
 # Committed schema/evidence gate (runs in CI)

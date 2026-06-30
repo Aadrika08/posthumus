@@ -29,6 +29,7 @@ class DatasetEntry:
     manifest: str = ""
     access: str = ""
     scope: str = ""
+    release_required: bool = True
 
 
 def load_registry(path: Path = REGISTRY_PATH) -> dict[str, DatasetEntry]:
@@ -48,6 +49,7 @@ def load_registry(path: Path = REGISTRY_PATH) -> dict[str, DatasetEntry]:
             manifest=body.get("manifest", ""),
             access=body.get("access", ""),
             scope=body.get("scope", ""),
+            release_required=body.get("release_required", True),
         )
     return out
 

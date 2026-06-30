@@ -76,9 +76,18 @@ def gate_report(
 
     required_datasets = sorted(
         {
-            *(dataset_id for dataset_id, entry in registry.items() if entry.kind == "training"),
+            *(
+                dataset_id
+                for dataset_id, entry in registry.items()
+                if entry.kind == "training" and entry.release_required
+            ),
             *eligible_cohorts,
         }
+    )
+    deferred_datasets = sorted(
+        dataset_id
+        for dataset_id, entry in registry.items()
+        if not entry.release_required
     )
     data_problems: dict[str, list[str]] = {}
     if verify_data:
@@ -110,6 +119,7 @@ def gate_report(
         "cleared": eligible_cohorts,
         "rejected_cohorts": rejected_cohorts,
         "required_datasets": required_datasets,
+        "deferred_datasets": deferred_datasets,
         "data_problems": data_problems,
         "rights_problems": [*missing_ledger, *rights_issues],
         "evidence_problems": evidence_issues,
@@ -125,6 +135,7 @@ def _print_report(report: dict, verify_data: bool) -> None:
     print(f"eligible cohorts    : {report['eligible_cohorts']}")
     print(f"rejected cohorts    : {report['rejected_cohorts']}")
     print(f"required datasets   : {report['required_datasets']}")
+    print(f"deferred datasets   : {report['deferred_datasets']}")
     if report["rights_problems"]:
         print(f"rights problems     : {report['rights_problems']}")
     if report["evidence_problems"]:

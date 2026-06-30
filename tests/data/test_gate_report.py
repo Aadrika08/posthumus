@@ -27,7 +27,9 @@ def test_release_gate_reports_account_gated_training_blockers(tmp_path: Path):
 
     assert report["release_ready"] is False
     assert report["data_problems"]["faced"] == ["unverified manifest: faced"]
-    assert report["data_problems"]["deap"] == ["unverified manifest: deap"]
+    assert "deap" not in report["data_problems"]
+    assert "deap" not in report["required_datasets"]
+    assert report["deferred_datasets"] == ["deap"]
 
 
 def test_release_gate_can_pass_with_complete_fixture(tmp_path: Path):

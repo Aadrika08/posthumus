@@ -26,9 +26,10 @@ pipeline:
 - **Recovered source rejected as unavailable:** the recorded DOI
   `10.7303/syn25164080` returns 404 and Synapse reports that the entity does not
   exist.
-- **FACED and DEAP remain mandatory training inputs**, but their official
-  downloads require an authenticated Synapse account and DEAP registration,
-  respectively.
+- **FACED remains the mandatory training input for v0.1.** DEAP is deferred
+  from the v0.1 release gate because the official host is unavailable during
+  the 2026-06-30 audit. A replacement cross-dataset validation source is under
+  review before v0.3.
 
 Consequences for later gates:
 
@@ -63,7 +64,10 @@ Full conceptual/ethical detail lives in `docs/manual.md`. This document is **onl
 - **Curation is a spanning cost, not a version.** ~155 hrs of editorial work spans v0.6→v0.8.
 
 ### Datasets (v0.1 evidence-controlled)
-- **Training:** FACED (primary — 123 subj, 32 ch, 9 emotion classes). DEAP used only for cross-dataset honesty test. SEED / EmoEEG-MC optional later.
+- **Training:** FACED (primary — 123 subj, 32 ch, 9 emotion classes). DEAP was
+  originally planned only for a cross-dataset honesty test and is now deferred;
+  SEED-V/SEED-VII are the preferred replacement candidates pending access and
+  rights review.
 - **Eligible projection corpus (265 unique subjects):** Counters (36),
   Imaginers (109), Lonely (99), and Listeners (21).
 - **Rejected sources:** Sleepers (100 participants / 197 recordings; two
@@ -120,12 +124,14 @@ The schema MUST cover, from day one, every field any consumer needs (codex criti
 - Define **complete, versioned corpus JSON schema** (all fields above) + JSON-schema validator + fixture suite.
 - Walking skeleton: fake 3-subject corpus (incl. a letter + waveform ref) → web renders one node + one letter page.
 
-**Gate (all required):** CI green; **all cleared cohorts** (+ FACED, DEAP) downloaded + checksums verified (a no-go cohort is dropped here, not blocking the gate); inventory report complete; rights ledger complete with go/no-go per cohort; schema validates fixtures; fake corpus renders end-to-end. **Channel-compatibility matrix** produced: per-dataset montage/units/reference/quality, not just name existence — with drop/interpolate/fallback rule per channel, plus a **max-interpolated-channels limit** above which a cohort is ruled scientifically unusable (codex major: harmonization).
+**Gate (all required):** CI green; **all cleared cohorts** (+ FACED) downloaded + checksums verified (a no-go cohort is dropped here, not blocking the gate); inventory report complete; rights ledger complete with go/no-go per cohort; schema validates fixtures; fake corpus renders end-to-end. **Channel-compatibility matrix** produced: per-dataset montage/units/reference/quality, not just name existence — with drop/interpolate/fallback rule per channel, plus a **max-interpolated-channels limit** above which a cohort is ruled scientifically unusable (codex major: harmonization). DEAP is tracked as deferred, not release-required.
 
 ### v0.2.0 — Preprocessing pipeline (all adapters)
 **Goal:** one unified, tested preprocessing path, with an adapter + QA for every dataset (codex major: v0.2→v0.4 gap).
 - Pipeline: 14-channel harmonization, common-average reref, **bandpass 0.5–45 Hz** (revised from 4 Hz — 4 Hz high-pass killed the delta band the DE features require; codex major: filter/delta contradiction), 128 Hz resample, 4 s epochs @ 50% overlap, ICA ocular + amplitude rejection. **Defined fallback** when ICA can't isolate ocular components or supporting channels absent.
-- Config-driven adapters for **all cleared** training + projection datasets, incl. **DEAP** (needed for v0.3 cross-dataset test; codex major: DEAP adapter).
+- Config-driven adapters for **all cleared** training + projection datasets. The
+  cross-dataset validation adapter will target the approved DEAP replacement
+  once access and rights review are complete.
 - **Per-dataset QA report** (`qa_reports/`): channel mapping, bad channels, retained/rejected epochs, ICA outcome, recording coverage, adapter failures.
 
 **Gate:** every cleared dataset (FACED, DEAP, all cleared projection cohorts) passes through identical pipeline. Output tensor spec fixed + asserted: shape `[epochs, 14, 512]`, channel order, µV units, common-avg ref, 128 Hz, filter tolerance, max rejection rate. QA report reviewed + signed per dataset. Unit tests per stage.
@@ -134,7 +140,10 @@ The schema MUST cover, from day one, every field any consumer needs (codex criti
 **Goal:** real classifier with published, honest limits + a loadable frozen bundle.
 - DE features (5 bands × 14 channels). **All learned transforms (scaler, calibration, model) fitted inside each LOSO fold** — no leakage. Predefined hyperparameter-selection protocol + fixed seeds. SVM-vs-MLP decided here against a predefined baseline target.
 - LOSO CV on FACED. Report: per-emotion accuracy, confusion matrix, **calibration curve (with the specific probability-calibration method for the chosen classifier)**, reproducible-run tolerance.
-- **FACED→DEAP cross-dataset test** with an explicit, justified **9-class → valence/arousal ontology mapping** (codex critical #1): documented mapping, excluded classes, metric, threshold. If no defensible mapping exists, cross-dataset claim is reframed as a qualitative domain-shift demonstration, not an accuracy number.
+- **FACED→replacement cross-dataset test** with an explicit, justified ontology
+  mapping (codex critical #1): documented mapping, excluded classes, metric,
+  threshold. If no defensible mapping exists, cross-dataset claim is reframed
+  as a qualitative domain-shift demonstration, not an accuracy number.
 - **Model bundle** (codex major: handoff) serialized to `model_bundle/`: feature order, channel order, scaler, class map, calibration, config, artifact hash. Load-tested.
 - **Model card v1** published.
 

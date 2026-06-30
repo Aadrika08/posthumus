@@ -19,7 +19,8 @@ version = "official-distribution"
 local_dir = "deap"
 manifest = ""
 access = "registration-required"
-scope = "Official preprocessed Python archive for all 32 participants."
+scope = "Deferred cross-dataset validation candidate. The official host is unavailable from current audits; a replacement training-validation dataset review is active."
+release_required = false
 
 [sleepers]
 kind = "projection"
