@@ -1,0 +1,227 @@
+# v0.1 compatibility matrix. The binding maximum is two interpolated target
+# channels. "usable" is a scientific disposition, independent of licensing.
+
+[faced]
+usable = true
+present = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "C3", "C4", "T7", "T8", "P3", "P4", "O1", "O2"]
+missing = []
+n_present = 14
+n_missing = 0
+fallback = "Normalize cohort-1 T3/T4 to T7/T8; no interpolation required for target channels."
+source_url = "https://www.nature.com/articles/s41597-023-02650-w"
+
+[faced.channel_rules]
+Fp1 = "direct"
+Fp2 = "direct"
+F3 = "direct"
+F4 = "direct"
+F7 = "direct"
+F8 = "direct"
+C3 = "direct"
+C4 = "direct"
+T7 = "direct-or-T3-alias"
+T8 = "direct-or-T4-alias"
+P3 = "direct"
+P4 = "direct"
+O1 = "direct"
+O2 = "direct"
+
+[deap]
+usable = true
+present = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "C3", "C4", "T7", "T8", "P3", "P4", "O1", "O2"]
+missing = []
+n_present = 14
+n_missing = 0
+fallback = "No target-channel interpolation required."
+source_url = "https://www.eecs.qmul.ac.uk/mmv/datasets/deap/"
+
+[deap.channel_rules]
+Fp1 = "direct"
+Fp2 = "direct"
+F3 = "direct"
+F4 = "direct"
+F7 = "direct"
+F8 = "direct"
+C3 = "direct"
+C4 = "direct"
+T7 = "direct"
+T8 = "direct"
+P3 = "direct"
+P4 = "direct"
+O1 = "direct"
+O2 = "direct"
+
+[sleepers]
+usable = false
+present = []
+missing = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "C3", "C4", "T7", "T8", "P3", "P4", "O1", "O2"]
+n_present = 0
+n_missing = 14
+fallback = "Rejected: Fpz-Cz and Pz-Oz are bipolar derivations, not recoverable individual target electrodes. Fourteen synthetic channels would exceed the limit and misrepresent spatial information."
+source_url = "https://physionet.org/content/sleep-edfx/1.0.0/"
+
+[sleepers.channel_rules]
+Fp1 = "unavailable-bipolar-only"
+Fp2 = "unavailable-bipolar-only"
+F3 = "unavailable-bipolar-only"
+F4 = "unavailable-bipolar-only"
+F7 = "unavailable-bipolar-only"
+F8 = "unavailable-bipolar-only"
+C3 = "unavailable-bipolar-only"
+C4 = "unavailable-bipolar-only"
+T7 = "unavailable-bipolar-only"
+T8 = "unavailable-bipolar-only"
+P3 = "unavailable-bipolar-only"
+P4 = "unavailable-bipolar-only"
+O1 = "unavailable-bipolar-only"
+O2 = "unavailable-bipolar-only"
+
+[counters]
+usable = true
+present = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "C3", "C4", "T7", "T8", "P3", "P4", "O1", "O2"]
+missing = []
+n_present = 14
+n_missing = 0
+fallback = "Normalize legacy T3/T4 labels to T7/T8. No interpolation required."
+source_url = "https://physionet.org/content/eegmat/1.0.0/"
+
+[counters.channel_rules]
+Fp1 = "direct"
+Fp2 = "direct"
+F3 = "direct"
+F4 = "direct"
+F7 = "direct"
+F8 = "direct"
+C3 = "direct"
+C4 = "direct"
+T7 = "T3-alias"
+T8 = "T4-alias"
+P3 = "direct"
+P4 = "direct"
+O1 = "direct"
+O2 = "direct"
+
+[imaginers]
+usable = true
+present = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "C3", "C4", "T7", "T8", "P3", "P4", "O1", "O2"]
+missing = []
+n_present = 14
+n_missing = 0
+fallback = "Strip punctuation and normalize case in EDF labels. No interpolation required."
+source_url = "https://physionet.org/content/eegmmidb/1.0.0/"
+
+[imaginers.channel_rules]
+Fp1 = "direct-after-label-normalization"
+Fp2 = "direct-after-label-normalization"
+F3 = "direct-after-label-normalization"
+F4 = "direct-after-label-normalization"
+F7 = "direct-after-label-normalization"
+F8 = "direct-after-label-normalization"
+C3 = "direct-after-label-normalization"
+C4 = "direct-after-label-normalization"
+T7 = "direct-after-label-normalization"
+T8 = "direct-after-label-normalization"
+P3 = "direct-after-label-normalization"
+P4 = "direct-after-label-normalization"
+O1 = "direct-after-label-normalization"
+O2 = "direct-after-label-normalization"
+
+[watchers]
+usable = false
+present = ["O1", "O2"]
+missing = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "C3", "C4", "T7", "T8", "P3", "P4"]
+n_present = 2
+n_missing = 12
+fallback = "Rejected: only posterior channels are recorded. Twelve interpolations exceed the two-channel limit and cannot reconstruct frontal, central, or temporal activity."
+source_url = "https://physionet.org/content/ltrsvp/1.0.0/"
+
+[watchers.channel_rules]
+Fp1 = "unavailable"
+Fp2 = "unavailable"
+F3 = "unavailable"
+F4 = "unavailable"
+F7 = "unavailable"
+F8 = "unavailable"
+C3 = "unavailable"
+C4 = "unavailable"
+T7 = "unavailable"
+T8 = "unavailable"
+P3 = "unavailable"
+P4 = "unavailable"
+O1 = "direct"
+O2 = "direct"
+
+[lonely]
+usable = true
+present = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "C3", "C4", "T7", "T8", "P3", "P4", "O1", "O2"]
+missing = []
+n_present = 14
+n_missing = 0
+fallback = "No target-channel interpolation required; preserve per-subject bad-channel flags for v0.2 QA."
+source_url = "https://openneuro.org/datasets/ds007827/versions/1.0.0"
+
+[lonely.channel_rules]
+Fp1 = "direct"
+Fp2 = "direct"
+F3 = "direct"
+F4 = "direct"
+F7 = "direct"
+F8 = "direct"
+C3 = "direct"
+C4 = "direct"
+T7 = "direct"
+T8 = "direct"
+P3 = "direct"
+P4 = "direct"
+O1 = "direct"
+O2 = "direct"
+
+[listeners]
+usable = true
+present = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "C3", "C4", "T7", "T8", "P3", "P4", "O1", "O2"]
+missing = []
+n_present = 14
+n_missing = 0
+fallback = "Normalize FP1/FP2 capitalization. No target-channel interpolation required across the four snapshots."
+source_url = "https://openneuro.org/datasets/ds002722"
+
+[listeners.channel_rules]
+Fp1 = "FP1-alias"
+Fp2 = "FP2-alias"
+F3 = "direct"
+F4 = "direct"
+F7 = "direct"
+F8 = "direct"
+C3 = "direct"
+C4 = "direct"
+T7 = "direct"
+T8 = "direct"
+P3 = "direct"
+P4 = "direct"
+O1 = "direct"
+O2 = "direct"
+
+[recovered]
+usable = false
+present = []
+missing = ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "C3", "C4", "T7", "T8", "P3", "P4", "O1", "O2"]
+n_present = 0
+n_missing = 14
+fallback = "Rejected: no authoritative dataset can be retrieved from the roadmap identifier."
+source_url = "https://doi.org/10.7303/syn25164080"
+
+[recovered.channel_rules]
+Fp1 = "unavailable"
+Fp2 = "unavailable"
+F3 = "unavailable"
+F4 = "unavailable"
+F7 = "unavailable"
+F8 = "unavailable"
+C3 = "unavailable"
+C4 = "unavailable"
+T7 = "unavailable"
+T8 = "unavailable"
+P3 = "unavailable"
+P4 = "unavailable"
+O1 = "unavailable"
+O2 = "unavailable"

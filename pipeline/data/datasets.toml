@@ -1,57 +1,93 @@
-# pipeline/data/datasets.toml
-# Registry of all datasets. `sha256` is filled in after first verified download
-# (left empty here; verify_dataset treats empty sha256 as "present-but-unverified").
+# v0.1 dataset registry. Raw data is gitignored; `manifest` points to the
+# committed analysis-file manifest used by the operator release gate.
 
 [faced]
 kind = "training"
 source = "FACED"
-url = "https://www.synapse.org/#!Synapse:syn50614194"
-files = [{ name = "faced.zip", sha256 = "" }]
+url = "https://www.synapse.org/Synapse:syn50614194"
+version = "syn50614821-v1"
+local_dir = "faced"
+manifest = "manifests/faced.tsv"
+access = "synapse-account-required"
+scope = "Official Data.zip archive; download requires an authenticated Synapse account."
 
 [deap]
 kind = "training"
 source = "DEAP"
 url = "https://www.eecs.qmul.ac.uk/mmv/datasets/deap/"
-files = [{ name = "deap.zip", sha256 = "" }]
+version = "official-distribution"
+local_dir = "deap"
+manifest = ""
+access = "registration-required"
+scope = "Deferred cross-dataset validation candidate. The official host is unavailable from current audits; a replacement training-validation dataset review is active."
+release_required = false
 
 [sleepers]
 kind = "projection"
-source = "Sleep-EDF-expanded"
-url = "https://physionet.org/content/sleep-edfx/"
-files = [{ name = "sleep-edfx.zip", sha256 = "" }]
+source = "Sleep-EDF Expanded"
+url = "https://physionet.org/content/sleep-edfx/1.0.0/"
+version = "1.0.0"
+local_dir = "sleepers"
+manifest = "manifests/sleepers.tsv"
+access = "public"
+scope = "Complete PhysioNet v1.0.0 file set."
 
 [counters]
 kind = "projection"
-source = "EEG-Mental-Arithmetic"
-url = "https://physionet.org/content/eegmat/"
-files = [{ name = "eegmat.zip", sha256 = "" }]
+source = "EEG During Mental Arithmetic Tasks"
+url = "https://physionet.org/content/eegmat/1.0.0/"
+version = "1.0.0"
+local_dir = "counters"
+manifest = "manifests/counters.tsv"
+access = "public"
+scope = "Complete PhysioNet v1.0.0 file set."
 
 [imaginers]
 kind = "projection"
-source = "Motor-Movement-Imagery"
-url = "https://physionet.org/content/eegmmidb/"
-files = [{ name = "eegmmidb.zip", sha256 = "" }]
+source = "EEG Motor Movement/Imagery Dataset"
+url = "https://physionet.org/content/eegmmidb/1.0.0/"
+version = "1.0.0"
+local_dir = "imaginers"
+manifest = "manifests/imaginers.tsv"
+access = "public"
+scope = "Complete PhysioNet v1.0.0 file set."
 
 [watchers]
 kind = "projection"
-source = "RSVP"
-url = "https://physionet.org/content/ltrsvp/"
-files = [{ name = "rsvp.zip", sha256 = "" }]
+source = "EEG Signals from an RSVP Task"
+url = "https://physionet.org/content/ltrsvp/1.0.0/"
+version = "1.0.0"
+local_dir = "watchers"
+manifest = "manifests/watchers.tsv"
+access = "public"
+scope = "Complete PhysioNet v1.0.0 file set."
 
 [lonely]
 kind = "projection"
-source = "ds007827"
-url = "https://openneuro.org/datasets/ds007827"
-files = [{ name = "ds007827.zip", sha256 = "" }]
+source = "Loneliness EEG - Roving Oddball Task"
+url = "https://openneuro.org/datasets/ds007827/versions/1.0.0"
+version = "1.0.0"
+local_dir = "lonely"
+manifest = "manifests/lonely.tsv"
+access = "public"
+scope = "Raw BDF EEG files for 99 participants from the OpenNeuro 1.0.0 snapshot."
 
 [listeners]
 kind = "projection"
-source = "ds002722-725"
+source = "BCMI-MIdAS affective music series"
 url = "https://openneuro.org/datasets/ds002722"
-files = [{ name = "ds002722.zip", sha256 = "" }]
+version = "ds002722-1.0.1;ds002723-1.1.0;ds002724-1.0.1;ds002725-1.0.0"
+local_dir = "listeners"
+manifest = "manifests/listeners.tsv"
+access = "public"
+scope = "Raw EDF EEG files from OpenNeuro ds002722, ds002723, ds002724, and ds002725."
 
 [recovered]
 kind = "projection"
-source = "Cuban-COVID"
+source = "Cuban-COVID reference from the original roadmap"
 url = "https://doi.org/10.7303/syn25164080"
-files = [{ name = "cuban-covid.zip", sha256 = "" }]
+version = "unresolvable-2026-06-21"
+local_dir = "recovered"
+manifest = ""
+access = "unavailable"
+scope = "The registered DOI returns 404 and Synapse reports that syn25164080 does not exist."

@@ -1,14 +1,11 @@
 # pipeline/data/inventory.py
-"""Inventory + channel-compatibility reporting.
-
-MAX_MISSING is the max channels that may be absent (and later interpolated)
-before a cohort is ruled scientifically unusable. The value here is a
-provisional default; the binding value is set against v0.1 inventory + v0.2 QA
-data per spec §6a and recorded in the v0.2 gate checklist.
-"""
+"""Inventory + channel-compatibility policy."""
 from pipeline.config.target_channels import TARGET_CHANNELS
 
-MAX_MISSING = 2
+# Binding v0.1 scientific limit. More than two synthetic target electrodes
+# would make cross-dataset spatial comparisons too dependent on interpolation.
+MAX_INTERPOLATED_CHANNELS = 2
+MAX_MISSING = MAX_INTERPOLATED_CHANNELS
 
 
 def channel_compat(available: list[str]) -> dict:

@@ -1,59 +1,121 @@
-# pipeline/data/rights_ledger.toml
-# Rights + availability per dataset. `available` set true after verified download;
-# `rights_ok` true only when license permits public artistic display + derivative
-# text + waveform-excerpt redistribution. Both true => cohort is CLEARED.
-# Values below are PROVISIONAL pending the v0.1 manual review of each license.
+# v0.1 rights and availability decisions, reviewed 2026-06-22.
+# These are conservative project determinations, not legal advice. `rights_ok`
+# means the cited terms support public artistic display, derivative letter text,
+# and redistribution of short attributed waveform excerpts.
 
 [faced]
 available = false
 rights_ok = false
-license = "TBD-review"
-redistribution_note = "pending license read"
+decision = "no-go"
+reviewed_on = "2026-06-22"
+source_url = "https://www.nature.com/articles/s41597-023-02650-w"
+license = "No explicit dataset-content license confirmed"
+artistic_display = false
+derivative_text = false
+waveform_redistribution = false
+basis = "The data descriptor is CC BY 4.0, but the authenticated Synapse archive does not expose an explicit dataset-content license to anonymous users. Public redistribution is therefore not cleared."
+redistribution_note = "Internal model-training use must be reviewed against the terms shown to the authenticated downloader; no FACED waveform may be published under this decision."
 
 [deap]
 available = false
 rights_ok = false
-license = "TBD-review"
-redistribution_note = "pending license read"
+decision = "no-go"
+reviewed_on = "2026-06-22"
+source_url = "https://www.eecs.qmul.ac.uk/mmv/datasets/deap/"
+license = "Registration-gated research dataset; redistribution permission not established"
+artistic_display = false
+derivative_text = false
+waveform_redistribution = false
+basis = "The official distribution requires registration and its public site does not establish permission to redistribute signal excerpts."
+redistribution_note = "Use only for internal validation after the account holder accepts the official terms; do not publish DEAP waveforms."
 
 [sleepers]
-available = false
-rights_ok = false
-license = "ODC-BY-1.0 (PhysioNet) - confirm waveform reuse"
-redistribution_note = "pending license read"
+available = true
+rights_ok = true
+decision = "go"
+reviewed_on = "2026-06-22"
+source_url = "https://physionet.org/content/sleep-edfx/1.0.0/"
+license = "Open Data Commons Attribution License v1.0"
+artistic_display = true
+derivative_text = true
+waveform_redistribution = true
+basis = "PhysioNet publishes this database under ODC-By 1.0, which permits sharing and adapting the database and creating produced works subject to attribution."
+redistribution_note = "Attribute PhysioNet, the dataset authors, and the source database on every published excerpt."
 
 [counters]
-available = false
-rights_ok = false
-license = "ODC-BY-1.0 (PhysioNet) - confirm waveform reuse"
-redistribution_note = "pending license read"
+available = true
+rights_ok = true
+decision = "go"
+reviewed_on = "2026-06-22"
+source_url = "https://physionet.org/content/eegmat/1.0.0/"
+license = "Open Data Commons Attribution License v1.0"
+artistic_display = true
+derivative_text = true
+waveform_redistribution = true
+basis = "PhysioNet publishes this database under ODC-By 1.0, which permits sharing and adapting the database and creating produced works subject to attribution."
+redistribution_note = "Attribute PhysioNet, Zyma, Tukaev, and Seleznov, and the source database on every published excerpt."
 
 [imaginers]
-available = false
-rights_ok = false
-license = "ODC-BY-1.0 (PhysioNet) - confirm waveform reuse"
-redistribution_note = "pending license read"
+available = true
+rights_ok = true
+decision = "go"
+reviewed_on = "2026-06-22"
+source_url = "https://physionet.org/content/eegmmidb/1.0.0/"
+license = "Open Data Commons Attribution License v1.0"
+artistic_display = true
+derivative_text = true
+waveform_redistribution = true
+basis = "PhysioNet publishes this database under ODC-By 1.0, which permits sharing and adapting the database and creating produced works subject to attribution."
+redistribution_note = "Attribute PhysioNet, the dataset authors, and the source database on every published excerpt."
 
 [watchers]
-available = false
-rights_ok = false
-license = "ODC-BY-1.0 (PhysioNet) - confirm waveform reuse"
-redistribution_note = "pending license read"
+available = true
+rights_ok = true
+decision = "go"
+reviewed_on = "2026-06-22"
+source_url = "https://physionet.org/content/ltrsvp/1.0.0/"
+license = "Open Data Commons Attribution License v1.0"
+artistic_display = true
+derivative_text = true
+waveform_redistribution = true
+basis = "PhysioNet publishes this database under ODC-By 1.0, which permits sharing and adapting the database and creating produced works subject to attribution."
+redistribution_note = "Attribute PhysioNet, the dataset authors, and the source database on every published excerpt; scientific compatibility is assessed separately."
 
 [lonely]
-available = false
-rights_ok = false
-license = "CC0 (OpenNeuro) - confirm sensitive-cohort display"
-redistribution_note = "pending license read"
+available = true
+rights_ok = true
+decision = "go"
+reviewed_on = "2026-06-22"
+source_url = "https://openneuro.org/datasets/ds007827/versions/1.0.0"
+license = "CC BY 4.0 in README; dataset_description.json also declares CC0"
+artistic_display = true
+derivative_text = true
+waveform_redistribution = true
+basis = "The official snapshot's README applies CC BY 4.0 and dataset_description.json declares CC0. Both permit reuse and adaptation; the project follows the more restrictive attribution requirement."
+redistribution_note = "Credit Bathelt, van Dijk, Otten, the University of Amsterdam, and OpenNeuro. Do not redistribute restricted FACES stimuli; only EEG-derived waveform excerpts are in scope."
 
 [listeners]
-available = false
-rights_ok = false
-license = "CC0 (OpenNeuro) - confirm waveform reuse"
-redistribution_note = "pending license read"
+available = true
+rights_ok = true
+decision = "go"
+reviewed_on = "2026-06-22"
+source_url = "https://openneuro.org/datasets/ds002722"
+license = "CC0 1.0 in BIDS metadata; dataset README additionally requests CC BY 4.0 attribution"
+artistic_display = true
+derivative_text = true
+waveform_redistribution = true
+basis = "Each official OpenNeuro snapshot declares CC0 in dataset_description.json. The included README requests attribution, which the project will honor."
+redistribution_note = "Credit the University of Reading rights holders and cite Daly et al. for every published excerpt."
 
 [recovered]
 available = false
 rights_ok = false
-license = "TBD-review"
-redistribution_note = "pending license read"
+decision = "no-go"
+reviewed_on = "2026-06-22"
+source_url = "https://doi.org/10.7303/syn25164080"
+license = "Unavailable source; no license established"
+artistic_display = false
+derivative_text = false
+waveform_redistribution = false
+basis = "The roadmap DOI returns 404 and the Synapse API reports that syn25164080 does not exist, so neither availability nor rights can be established."
+redistribution_note = "Drop this cohort unless a corrected authoritative source and license are supplied."
