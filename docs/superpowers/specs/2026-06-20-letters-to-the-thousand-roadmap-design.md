@@ -134,7 +134,7 @@ The schema MUST cover, from day one, every field any consumer needs (codex criti
   once access and rights review are complete.
 - **Per-dataset QA report** (`qa_reports/`): channel mapping, bad channels, retained/rejected epochs, ICA outcome, recording coverage, adapter failures.
 
-**Gate:** every cleared dataset (FACED, DEAP, all cleared projection cohorts) passes through identical pipeline. Output tensor spec fixed + asserted: shape `[epochs, 14, 512]`, channel order, µV units, common-avg ref, 128 Hz, filter tolerance, max rejection rate. QA report reviewed + signed per dataset. Unit tests per stage.
+**Gate:** every cleared dataset (FACED, approved cross-dataset replacement source, all cleared projection cohorts) passes through identical pipeline. Output tensor spec fixed + asserted: shape `[epochs, 14, 512]`, channel order, µV units, common-avg ref, 128 Hz, filter tolerance, max rejection rate. QA report reviewed + signed per dataset. Unit tests per stage.
 
 ### v0.3.0 — Model + honest validation (HARD GATE)
 **Goal:** real classifier with published, honest limits + a loadable frozen bundle.
@@ -226,7 +226,7 @@ The schema MUST cover, from day one, every field any consumer needs (codex criti
 
 ## 5. Risks (codex-reviewed)
 - **Channel/format heterogeneity** — mitigated by v0.1 compatibility matrix + v0.2 all-adapter gate.
-- **Cross-dataset/projection-domain validity** (critical) — FACED→DEAP is only emotion-elicitation; real deployment is sleep/arithmetic/rest. Honesty requires per-cohort domain-shift diagnostics (v0.4), not a single accuracy number.
+- **Cross-dataset/projection-domain validity** (critical) — FACED→the approved replacement source is still only emotion-elicitation; real deployment is sleep/arithmetic/rest. Honesty requires per-cohort domain-shift diagnostics (v0.4), not a single accuracy number.
 - **Confidence validity under domain shift** — projection confidence reported as post-shift, never as held-out-equivalent.
 - **Schema evolution** — versioned + migrated, never silently frozen.
 - **Curation bottleneck** — piloted at v0.6, cohort-released v0.8.

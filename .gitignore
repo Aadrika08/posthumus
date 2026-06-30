@@ -6,6 +6,7 @@ __pycache__/
 # datasets + generated artifacts — never committed
 pipeline/data/raw
 pipeline/corpus/out/
+pipeline/qa_reports/
 web/assets/waveforms/
 web/node_modules/
 web/.next/
