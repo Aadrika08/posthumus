@@ -22,11 +22,11 @@ def test_committed_gate_has_valid_contract_and_evidence(tmp_path: Path):
     ]
 
 
-def test_release_gate_reports_account_gated_training_blockers(tmp_path: Path):
+def test_release_gate_reports_missing_account_gated_training_data(tmp_path: Path):
     report = gate_report(tmp_path, verify_data=True)
 
     assert report["release_ready"] is False
-    assert report["data_problems"]["faced"] == ["unverified manifest: faced"]
+    assert report["data_problems"]["faced"] == ["missing: Data.zip"]
     assert "deap" not in report["data_problems"]
     assert "deap" not in report["required_datasets"]
     assert report["deferred_datasets"] == ["deap"]

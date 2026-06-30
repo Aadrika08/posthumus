@@ -7,7 +7,7 @@ source = "FACED"
 url = "https://www.synapse.org/Synapse:syn50614194"
 version = "syn50614821-v1"
 local_dir = "faced"
-manifest = ""
+manifest = "manifests/faced.tsv"
 access = "synapse-account-required"
 scope = "Official Data.zip archive; download requires an authenticated Synapse account."
 
