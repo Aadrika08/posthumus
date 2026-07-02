@@ -38,6 +38,51 @@ def test_load_stimulus_table_rejects_unknown_emotion(tmp_path: Path):
         load_stimulus_table(table)
 
 
+@pytest.mark.parametrize(
+    "header",
+    [
+        "video_id,emotion,start_seconds\n",
+        "video_id,emotion,start_seconds,duration_seconds,subject_sidecar\n",
+    ],
+)
+def test_load_stimulus_table_rejects_malformed_schema(
+    tmp_path: Path, header: str
+):
+    table = tmp_path / "stimuli.csv"
+    table.write_text(f"{header}1,amusement,10.0,30.0,secret-sidecar-id\n")
+
+    with pytest.raises(ValueError, match="invalid FACED stimulus table schema"):
+        load_stimulus_table(table)
+
+
+@pytest.mark.parametrize(
+    ("start_seconds", "duration_seconds", "field"),
+    [
+        ("-1.0", "30.0", "start_seconds"),
+        ("10.0", "0.0", "duration_seconds"),
+        ("10.0", "-1.0", "duration_seconds"),
+        ("nan", "30.0", "start_seconds"),
+        ("10.0", "inf", "duration_seconds"),
+    ],
+)
+def test_load_stimulus_table_rejects_invalid_timing_with_sanitized_error(
+    tmp_path: Path, start_seconds: str, duration_seconds: str, field: str
+):
+    table = tmp_path / "stimuli.csv"
+    table.write_text(
+        "video_id,emotion,start_seconds,duration_seconds\n"
+        f"1,amusement,{start_seconds},{duration_seconds}\n"
+    )
+
+    with pytest.raises(
+        ValueError, match=f"invalid FACED interval timing at row 2: {field}"
+    ) as exc_info:
+        load_stimulus_table(table)
+
+    assert "amusement" not in str(exc_info.value)
+    assert "video_id" not in str(exc_info.value)
+
+
 def test_assign_epoch_labels_requires_full_epoch_inside_interval():
     intervals = (
         StimulusInterval(1, "joy", 10.0, 20.0),
@@ -51,6 +96,18 @@ def test_assign_epoch_labels_requires_full_epoch_inside_interval():
     )
 
     assert labels == (None, "joy", "joy", None, "sadness", None)
+
+
+@pytest.mark.parametrize("epoch_seconds", [0.0, -1.0, float("nan"), float("inf")])
+def test_assign_epoch_labels_requires_positive_finite_epoch_seconds(
+    epoch_seconds: float,
+):
+    with pytest.raises(ValueError, match="epoch_seconds must be positive and finite"):
+        assign_epoch_labels(
+            np.array([10.0]),
+            epoch_seconds=epoch_seconds,
+            intervals=(StimulusInterval(1, "joy", 10.0, 20.0),),
+        )
 
 
 def test_sanitized_label_audit_contains_no_subject_sidecar_identifiers():
