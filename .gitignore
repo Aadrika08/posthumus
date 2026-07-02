@@ -5,6 +5,7 @@ __pycache__/
 .ruff_cache/
 # datasets + generated artifacts — never committed
 pipeline/data/raw
+pipeline/model_bundle/
 pipeline/corpus/out/
 pipeline/qa_reports/
 web/assets/waveforms/

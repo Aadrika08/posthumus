@@ -6,6 +6,8 @@ dependencies = [
     "jsonschema>=4.21",
     "mne>=1.6",
     "numpy>=1.26",
+    "scikit-learn>=1.9",
+    "scipy>=1.18",
 ]
 
 [dependency-groups]
