@@ -30,14 +30,10 @@ Last updated: 2026-07-03
 
 ## Immediate next steps
 
-1. Extract or reconstruct the verified FACED stimulus timing/label table from
-   official FACED materials into ignored local raw data:
-   `pipeline/data/raw/faced/stimuli.csv`.
-2. Rerun the v0.3 FACED label audit:
-   `uv run python -m pipeline.model.audit_faced_labels --stimulus-table pipeline/data/raw/faced/stimuli.csv --output docs/releases/v0.3.0-label-audit.md`.
-3. If the label audit passes, run the v0.3 training CLI to produce the real
-   model card, local bundle, and committed bundle manifest.
-4. When GitHub is ready:
+1. Review the v0.3 FACED-only baseline numbers and decide whether to tag the
+   branch as the honest v0.3 baseline or add another baseline model before
+   tagging.
+2. When GitHub is ready:
    - add `origin`;
    - refresh `gh auth`;
    - push `master`, `release/v0.1.0-closure`,
@@ -47,11 +43,14 @@ Last updated: 2026-07-03
 ## v0.3 model work
 
 1. Create a v0.3 model branch after master integration. Done.
-2. Define FACED label extraction from `Data.zip`. In progress:
-   - FACED stimulus-table audit utility implemented.
-   - Training is blocked until a verified non-sensitive
-     `pipeline/data/raw/faced/stimuli.csv` is extracted from official FACED
-     `Code.zip` or documentation.
+2. Define FACED label extraction from official FACED materials. Done:
+   - FACED event-label audit utility implemented.
+   - Labels are derived per subject from `Data.zip` event annotations:
+     each video uses the last 30 seconds before the subject-specific `102`
+     event marker.
+   - Video IDs are mapped through the official `Code.zip` `video2label()`
+     source.
+   - Real audit passed for 123 subjects and 3,444 video intervals.
 3. Feature extraction is implemented and tested:
    - 14 target channels;
    - 4-second retained epochs;
@@ -61,30 +60,30 @@ Last updated: 2026-07-03
    - subject-level grouping;
    - LOSO cross-validation;
    - scaler/model/calibration fit inside each fold only.
-5. Baseline training CLI is implemented and tested with synthetic/monkeypatched
-   inputs:
+5. FACED-only baseline training is implemented and run:
    - balanced logistic baseline;
+   - fixed C=1.0 for repeatable runtime;
    - fixed seeds/config;
    - confusion matrix, per-class report, ECE, and sub091 sensitivity fields.
-   - Real FACED training remains blocked by the missing verified stimulus table.
-6. Model-card writer is implemented:
+   - Real FACED LOSO result: 0.1983 overall accuracy, 0.1959 balanced
+     accuracy, 0.1884 macro F1, and 0.0132 mean one-vs-rest ECE.
+6. Model-card writer is implemented and the v0.3 model card is generated:
    - FACED-only validation;
    - no independent cross-dataset validation until SEED/alternative clears;
    - known domain-shift limits for projection cohorts.
-   - The real model-card file is not generated until real training runs.
-7. Bundle helpers are implemented:
+7. Bundle helpers are implemented and the v0.3 manifest is generated:
    - local binary bundle path remains ignored under `pipeline/model_bundle/`;
    - committed manifest records a relative bundle path, SHA-256, dependency
      versions, class order, feature count, and selected metrics.
-   - The real bundle/manifest are not generated until real training runs.
 
 ## Open blockers
 
 - GitHub remote is not configured.
 - `gh auth` token is invalid.
 - SEED/DEAP replacement access and rights are not cleared.
-- FACED stimulus timing/label table has not yet been verified from official
-  FACED materials; do not train the v0.3 classifier until the audit passes.
 - The raw FACED archive is currently symlinked from
   `/home/utkarsh/Downloads/Data.zip`; do not delete it unless the project raw
+  cache gets a real copy.
+- The FACED code archive is currently symlinked from
+  `/home/utkarsh/Downloads/Code.zip`; do not delete it unless the project raw
   cache gets a real copy.

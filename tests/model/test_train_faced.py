@@ -5,6 +5,7 @@ import numpy as np
 
 from pipeline.model import train_faced
 from pipeline.model.dataset import LabeledFeatureRows
+from pipeline.model.faced_labels import StimulusInterval
 
 
 def _metrics() -> dict:
@@ -36,20 +37,22 @@ def test_write_model_card_records_faced_only_limits(tmp_path: Path):
     assert "FACED-only validation" in text
     assert "No independent cross-dataset accuracy" in text
     assert "native logistic softmax probabilities" in text
+    assert "fixed C=1.0" in text
     assert "Macro F1" in text
     assert "Expected calibration error" in text
     assert "Confusion matrix" in text
 
 
-def test_main_blocks_missing_verified_stimulus_table(tmp_path: Path, capsys):
-    stimulus_table = tmp_path / "missing-stimuli.csv"
+def test_main_blocks_missing_faced_data_zip(tmp_path: Path, capsys):
+    code_zip = tmp_path / "Code.zip"
+    code_zip.write_bytes(b"fake")
 
     code = train_faced.main(
         [
             "--raw-root",
             str(tmp_path / "raw"),
-            "--stimulus-table",
-            str(stimulus_table),
+            "--code-zip",
+            str(code_zip),
             "--model-card",
             str(tmp_path / "model-card.md"),
             "--bundle-dir",
@@ -60,19 +63,22 @@ def test_main_blocks_missing_verified_stimulus_table(tmp_path: Path, capsys):
     )
 
     assert code == 2
-    assert "verified FACED stimulus table is missing" in capsys.readouterr().out
+    assert "FACED Data.zip is missing" in capsys.readouterr().out
 
 
 def test_train_and_report_writes_card_manifest_and_loadable_bundle(
     tmp_path: Path,
     monkeypatch,
 ):
-    stimulus_table = tmp_path / "stimuli.csv"
-    stimulus_table.write_text("verified by monkeypatch\n")
     raw_root = tmp_path / "raw"
+    data_zip = raw_root / "faced" / "Data.zip"
+    code_zip = tmp_path / "Code.zip"
     model_card = tmp_path / "docs" / "releases" / "model-card.md"
     bundle_dir = tmp_path / "pipeline" / "model_bundle" / "v0.3.0"
     manifest = tmp_path / "docs" / "releases" / "manifest.json"
+    data_zip.parent.mkdir(parents=True)
+    data_zip.write_bytes(b"fake")
+    code_zip.write_bytes(b"fake")
 
     class FakeFacedAdapter:
         def discover(self, dataset_root: Path) -> list[Path]:
@@ -101,22 +107,30 @@ def test_train_and_report_writes_card_manifest_and_loadable_bundle(
         )
 
     monkeypatch.setattr(train_faced, "FacedAdapter", FakeFacedAdapter)
-    monkeypatch.setattr(train_faced, "load_stimulus_table", lambda path: ("interval",))
+    monkeypatch.setattr(train_faced, "verify_official_code_zip", lambda path: None)
+    monkeypatch.setattr(
+        train_faced,
+        "load_faced_subject_intervals",
+        lambda path, subject_id: (
+            StimulusInterval(1, "joy", 10.0, 40.0),
+            StimulusInterval(2, "neutral", 50.0, 80.0),
+        ),
+    )
     monkeypatch.setattr(
         train_faced,
         "process_faced_recording",
         lambda path, root: (object(), object()),
     )
     monkeypatch.setattr(train_faced, "build_labeled_feature_rows", fake_rows)
-    monkeypatch.setattr(
-        train_faced,
-        "run_loso_logistic_regression",
-        lambda features, labels, groups, c_grid: _metrics(),
-    )
+    def fake_loso(features, labels, groups, c_grid):
+        assert c_grid == (1.0,)
+        return _metrics()
+
+    monkeypatch.setattr(train_faced, "run_loso_logistic_regression", fake_loso)
 
     code = train_faced.train_and_report(
         raw_root=raw_root,
-        stimulus_table=stimulus_table,
+        code_zip=code_zip,
         model_card=model_card,
         bundle_dir=bundle_dir,
         manifest=manifest,

@@ -186,6 +186,8 @@ def _select_c(
     groups: np.ndarray,
     c_values: tuple[float, ...],
 ) -> float:
+    if len(c_values) == 1:
+        return c_values[0]
     if len(np.unique(groups)) < 3:
         return c_values[0]
 

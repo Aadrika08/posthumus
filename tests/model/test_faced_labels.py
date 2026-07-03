@@ -6,9 +6,55 @@ import pytest
 from pipeline.model.faced_labels import (
     StimulusInterval,
     assign_epoch_labels,
+    emotion_for_video_id,
+    intervals_from_event_annotations,
     load_stimulus_table,
     sanitized_label_audit,
 )
+
+
+def test_emotion_for_video_id_uses_official_faced_mapping():
+    assert emotion_for_video_id(1) == "anger"
+    assert emotion_for_video_id(4) == "disgust"
+    assert emotion_for_video_id(7) == "fear"
+    assert emotion_for_video_id(10) == "sadness"
+    assert emotion_for_video_id(13) == "neutral"
+    assert emotion_for_video_id(17) == "amusement"
+    assert emotion_for_video_id(20) == "inspiration"
+    assert emotion_for_video_id(23) == "joy"
+    assert emotion_for_video_id(26) == "tenderness"
+
+
+def test_intervals_from_event_annotations_use_last_30_seconds_before_end_marker():
+    descriptions: list[str] = []
+    onsets: list[float] = []
+    for index, video_id in enumerate(range(1, 29)):
+        descriptions.extend([str(video_id), "101", "102"])
+        onsets.extend([100.0 * index, 100.0 * index + 0.1, 100.0 * index + 60.0])
+
+    intervals = intervals_from_event_annotations(onsets, descriptions)
+
+    assert len(intervals) == 28
+    assert intervals[0] == StimulusInterval(
+        video_id=1,
+        emotion="anger",
+        start_seconds=30.0,
+        end_seconds=60.0,
+    )
+    assert intervals[-1] == StimulusInterval(
+        video_id=28,
+        emotion="tenderness",
+        start_seconds=2730.0,
+        end_seconds=2760.0,
+    )
+
+
+def test_intervals_from_event_annotations_reject_missing_video_end_markers():
+    descriptions = [str(video_id) for video_id in range(1, 29)]
+    onsets = [float(index) for index in range(28)]
+
+    with pytest.raises(ValueError, match="expected 28 FACED video intervals"):
+        intervals_from_event_annotations(onsets, descriptions)
 
 
 def test_load_stimulus_table_accepts_only_fixed_emotions(tmp_path: Path):

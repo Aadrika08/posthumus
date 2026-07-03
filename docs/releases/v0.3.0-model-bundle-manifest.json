@@ -1,0 +1,31 @@
+{
+  "bundle_path": "pipeline/model_bundle/v0.3.0/model.pkl",
+  "class_order": [
+    "amusement",
+    "anger",
+    "disgust",
+    "fear",
+    "inspiration",
+    "joy",
+    "neutral",
+    "sadness",
+    "tenderness"
+  ],
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.0"
+  },
+  "feature_count": 70,
+  "metrics": {
+    "balanced_accuracy": 0.19585610290304795,
+    "expected_calibration_error": 0.013220400123108147,
+    "macro_f1": 0.18835744696281212,
+    "overall_accuracy": 0.19834766254701774,
+    "sensitivity_balanced_accuracy": 0.19578676860053904,
+    "sensitivity_overall_accuracy": 0.19827605659227837
+  },
+  "model_version": "v0.3.0",
+  "redistribution": "local-only; derived from account-gated FACED data",
+  "sha256": "1529b4fb24cab626d786cc604f9f9c74cbd43655f63d32ee7bd262e38168d36b"
+}

@@ -51,6 +51,33 @@ def test_run_loso_logistic_regression_returns_metrics_and_predictions():
     assert len(result["probabilities"]) == 6
 
 
+def test_run_loso_logistic_regression_uses_single_c_without_inner_grid_search():
+    features = np.array(
+        [
+            [0.0, 0.0],
+            [0.1, 0.0],
+            [2.0, 2.0],
+            [2.1, 2.0],
+            [0.0, 0.2],
+            [2.0, 2.2],
+            [0.2, 0.0],
+            [2.2, 2.0],
+        ],
+        dtype=float,
+    )
+    labels = np.array(["joy", "joy", "sadness", "sadness", "joy", "sadness", "joy", "sadness"])
+    groups = np.array(["s1", "s1", "s2", "s2", "s3", "s3", "s4", "s4"])
+
+    result = run_loso_logistic_regression(features, labels, groups, c_grid=(1.0,))
+
+    assert result["chosen_c_by_subject"] == {
+        "s1": 1.0,
+        "s2": 1.0,
+        "s3": 1.0,
+        "s4": 1.0,
+    }
+
+
 def test_run_loso_logistic_regression_rejects_group_length_mismatch():
     features = np.zeros((3, 2), dtype=float)
     labels = np.array(["joy", "joy", "sadness"])

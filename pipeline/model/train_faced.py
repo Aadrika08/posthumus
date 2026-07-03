@@ -14,7 +14,10 @@ from pipeline.model.bundle import write_bundle_manifest
 from pipeline.model.config import FEATURE_ORDER, ModelConfig
 from pipeline.model.dataset import build_labeled_feature_rows
 from pipeline.model.evaluation import run_loso_logistic_regression
-from pipeline.model.faced_labels import load_stimulus_table
+from pipeline.model.faced_labels import (
+    load_faced_subject_intervals,
+    verify_official_code_zip,
+)
 from pipeline.preprocessing.adapters import FacedAdapter
 from pipeline.preprocessing.run import process_faced_recording
 
@@ -43,8 +46,12 @@ def write_model_card(
         "## Method",
         "",
         "- Features: 70 differential-entropy features.",
+        (
+            "- Labels: last 30 seconds before each subject-specific FACED `102` "
+            "event marker, mapped through the official Code.zip `video2label()` source."
+        ),
         "- Evaluation: leave-one-subject-out over FACED subjects.",
-        "- Classifier: balanced logistic regression.",
+        "- Classifier: balanced logistic regression with fixed C=1.0.",
         "- Probability method: native logistic softmax probabilities.",
         "",
         "## Results",
@@ -98,10 +105,14 @@ def _chosen_final_c(metrics: dict) -> float:
     return float(Counter(values).most_common(1)[0][0])
 
 
+def _baseline_c(config: ModelConfig) -> float:
+    return 1.0 if 1.0 in config.logistic_c_grid else config.logistic_c_grid[0]
+
+
 def train_and_report(
     *,
     raw_root: Path,
-    stimulus_table: Path,
+    code_zip: Path,
     model_card: Path,
     bundle_dir: Path,
     manifest: Path,
@@ -109,11 +120,19 @@ def train_and_report(
     project_root: Path | None = None,
 ) -> int:
     """Run FACED preprocessing, train the baseline, and write local artifacts."""
-    if not stimulus_table.exists():
-        print(f"verified FACED stimulus table is missing: {stimulus_table}")
+    data_zip = raw_root / "faced" / "Data.zip"
+    if not data_zip.exists():
+        print(f"FACED Data.zip is missing: {data_zip}")
+        return 2
+    if not code_zip.exists():
+        print(f"FACED Code.zip is missing: {code_zip}")
+        return 2
+    try:
+        verify_official_code_zip(code_zip)
+    except ValueError as error:
+        print(str(error))
         return 2
 
-    intervals = load_stimulus_table(stimulus_table)
     adapter = FacedAdapter()
     feature_blocks: list[np.ndarray] = []
     label_blocks: list[str] = []
@@ -123,6 +142,7 @@ def train_and_report(
     for path in adapter.discover(raw_root / "faced"):
         result, _qa = process_faced_recording(path, raw_root)
         subject_id = adapter.recording_id(path, raw_root)
+        intervals = load_faced_subject_intervals(data_zip, subject_id)
         rows = build_labeled_feature_rows(subject_id, result, intervals)
         feature_blocks.append(rows.features)
         label_blocks.extend(rows.labels)
@@ -135,11 +155,12 @@ def train_and_report(
     features = np.vstack(feature_blocks)
     labels = np.asarray(label_blocks, dtype=str)
     groups = np.asarray(group_blocks, dtype=str)
+    baseline_c_grid = (_baseline_c(config),)
     metrics = run_loso_logistic_regression(
         features,
         labels,
         groups,
-        c_grid=config.logistic_c_grid,
+        c_grid=baseline_c_grid,
     )
 
     sensitivity_mask = ~np.isin(groups, config.flagged_training_subjects)
@@ -147,7 +168,7 @@ def train_and_report(
         features[sensitivity_mask],
         labels[sensitivity_mask],
         groups[sensitivity_mask],
-        c_grid=config.logistic_c_grid,
+        c_grid=baseline_c_grid,
     )
 
     final_c = _chosen_final_c(metrics)
@@ -198,7 +219,11 @@ def train_and_report(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--raw-root", type=Path, default=Path("pipeline/data/raw"))
-    parser.add_argument("--stimulus-table", type=Path, required=True)
+    parser.add_argument(
+        "--code-zip",
+        type=Path,
+        default=Path("pipeline/data/raw/faced/Code.zip"),
+    )
     parser.add_argument(
         "--model-card",
         type=Path,
@@ -217,7 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     return train_and_report(
         raw_root=args.raw_root,
-        stimulus_table=args.stimulus_table,
+        code_zip=args.code_zip,
         model_card=args.model_card,
         bundle_dir=args.bundle_dir,
         manifest=args.manifest,
