@@ -1,6 +1,6 @@
 # Project TODO
 
-Last updated: 2026-07-01
+Last updated: 2026-07-03
 
 ## Current local release state
 
@@ -40,8 +40,12 @@ Last updated: 2026-07-01
 
 ## v0.3 model work
 
-1. Create a v0.3 model branch after master integration.
-2. Define FACED label extraction from `Data.zip`.
+1. Create a v0.3 model branch after master integration. Done.
+2. Define FACED label extraction from `Data.zip`. In progress:
+   - FACED stimulus-table audit utility implemented.
+   - Training is blocked until a verified non-sensitive
+     `pipeline/data/raw/faced/stimuli.csv` is extracted from official FACED
+     `Code.zip` or documentation.
 3. Implement feature extraction:
    - 14 target channels;
    - 4-second retained epochs;
@@ -66,6 +70,8 @@ Last updated: 2026-07-01
 - GitHub remote is not configured.
 - `gh auth` token is invalid.
 - SEED/DEAP replacement access and rights are not cleared.
+- FACED stimulus timing/label table has not yet been verified from official
+  FACED materials; do not train the v0.3 classifier until the audit passes.
 - The raw FACED archive is currently symlinked from
   `/home/utkarsh/Downloads/Data.zip`; do not delete it unless the project raw
   cache gets a real copy.
