@@ -30,8 +30,14 @@ Last updated: 2026-07-03
 
 ## Immediate next steps
 
-1. Approve the v0.3 model design before implementation.
-2. When GitHub is ready:
+1. Extract or reconstruct the verified FACED stimulus timing/label table from
+   official FACED materials into ignored local raw data:
+   `pipeline/data/raw/faced/stimuli.csv`.
+2. Rerun the v0.3 FACED label audit:
+   `uv run python -m pipeline.model.audit_faced_labels --stimulus-table pipeline/data/raw/faced/stimuli.csv --output docs/releases/v0.3.0-label-audit.md`.
+3. If the label audit passes, run the v0.3 training CLI to produce the real
+   model card, local bundle, and committed bundle manifest.
+4. When GitHub is ready:
    - add `origin`;
    - refresh `gh auth`;
    - push `master`, `release/v0.1.0-closure`,
@@ -46,24 +52,31 @@ Last updated: 2026-07-03
    - Training is blocked until a verified non-sensitive
      `pipeline/data/raw/faced/stimuli.csv` is extracted from official FACED
      `Code.zip` or documentation.
-3. Implement feature extraction:
+3. Feature extraction is implemented and tested:
    - 14 target channels;
    - 4-second retained epochs;
    - differential entropy features;
    - fixed feature order.
-4. Implement leakage-safe evaluation:
+4. Leakage-safe evaluation is implemented and tested:
    - subject-level grouping;
    - LOSO cross-validation;
    - scaler/model/calibration fit inside each fold only.
-5. Train first baseline:
-   - simple SVM or logistic baseline first;
+5. Baseline training CLI is implemented and tested with synthetic/monkeypatched
+   inputs:
+   - balanced logistic baseline;
    - fixed seeds/config;
-   - confusion matrix and per-class metrics.
-6. Draft model card v1:
+   - confusion matrix, per-class report, ECE, and sub091 sensitivity fields.
+   - Real FACED training remains blocked by the missing verified stimulus table.
+6. Model-card writer is implemented:
    - FACED-only validation;
    - no independent cross-dataset validation until SEED/alternative clears;
    - known domain-shift limits for projection cohorts.
-7. Freeze a model bundle only after the model-card numbers are reproducible.
+   - The real model-card file is not generated until real training runs.
+7. Bundle helpers are implemented:
+   - local binary bundle path remains ignored under `pipeline/model_bundle/`;
+   - committed manifest records a relative bundle path, SHA-256, dependency
+     versions, class order, feature count, and selected metrics.
+   - The real bundle/manifest are not generated until real training runs.
 
 ## Open blockers
 
