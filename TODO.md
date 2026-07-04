@@ -104,6 +104,8 @@ Last updated: 2026-07-04
    - Imaginers: 1,526 records.
 6. Committed progress report:
    `docs/releases/v0.4.0-inference-progress.md`.
+7. First aggregate projection diagnostics are generated and committed:
+   `docs/releases/v0.4.0-domain-diagnostics.json`.
 
 ## Open blockers
 

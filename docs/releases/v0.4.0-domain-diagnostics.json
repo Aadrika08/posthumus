@@ -1,0 +1,152 @@
+{
+  "cohorts": [
+    {
+      "cohort": "counters",
+      "dominant_emotion_counts": {
+        "anger": 27,
+        "disgust": 3,
+        "inspiration": 2,
+        "joy": 1,
+        "neutral": 19,
+        "sadness": 2,
+        "tenderness": 18
+      },
+      "epoch_coverage": {
+        "mean_retained_epochs_per_record": 59.25,
+        "total_rejected_epochs": 0,
+        "total_retained_epochs": 4266
+      },
+      "low_confidence_fraction_below_0_35": 0.9305555555555556,
+      "mean_confidence": {
+        "max": 0.5258453519192615,
+        "mean": 0.2799845765244929,
+        "min": 0.18848425721904533
+      },
+      "mean_distribution": {
+        "amusement": 0.06244611248927486,
+        "anger": 0.18213456247102736,
+        "disgust": 0.04569892069102301,
+        "fear": 0.07609592229413614,
+        "inspiration": 0.1215735117870646,
+        "joy": 0.06960062101479181,
+        "neutral": 0.17266256198455168,
+        "sadness": 0.10812132719638969,
+        "tenderness": 0.16166646007174088
+      },
+      "record_count": 72
+    },
+    {
+      "cohort": "imaginers",
+      "dominant_emotion_counts": {
+        "amusement": 152,
+        "anger": 149,
+        "disgust": 27,
+        "fear": 148,
+        "inspiration": 131,
+        "joy": 4,
+        "neutral": 454,
+        "sadness": 259,
+        "tenderness": 202
+      },
+      "epoch_coverage": {
+        "mean_retained_epochs_per_record": 55.471821756225424,
+        "total_rejected_epochs": 459,
+        "total_retained_epochs": 84650
+      },
+      "low_confidence_fraction_below_0_35": 0.9737876802096985,
+      "mean_confidence": {
+        "max": 0.4658843355474541,
+        "mean": 0.25053917101105694,
+        "min": 0.16219178124507597
+      },
+      "mean_distribution": {
+        "amusement": 0.10909571577133463,
+        "anger": 0.12550763936873763,
+        "disgust": 0.05304556480160378,
+        "fear": 0.11257644816929971,
+        "inspiration": 0.12790639956044797,
+        "joy": 0.08016627643035827,
+        "neutral": 0.14526027647250195,
+        "sadness": 0.13408859069895437,
+        "tenderness": 0.11235308872676168
+      },
+      "record_count": 1526
+    },
+    {
+      "cohort": "listeners",
+      "dominant_emotion_counts": {
+        "amusement": 5,
+        "anger": 82,
+        "disgust": 2,
+        "fear": 20,
+        "inspiration": 99,
+        "joy": 1,
+        "neutral": 103,
+        "sadness": 22,
+        "tenderness": 5
+      },
+      "epoch_coverage": {
+        "mean_retained_epochs_per_record": 428.6312684365782,
+        "total_rejected_epochs": 6379,
+        "total_retained_epochs": 145306
+      },
+      "low_confidence_fraction_below_0_35": 0.7404129793510325,
+      "mean_confidence": {
+        "max": 0.7825524599760646,
+        "mean": 0.31568425789235177,
+        "min": 0.2144989228784659
+      },
+      "mean_distribution": {
+        "amusement": 0.06056083565319634,
+        "anger": 0.15848542437070634,
+        "disgust": 0.05218729850917102,
+        "fear": 0.10379447453581037,
+        "inspiration": 0.14998327520973417,
+        "joy": 0.06494571317532222,
+        "neutral": 0.2162724255886642,
+        "sadness": 0.12372317734997067,
+        "tenderness": 0.07004737560742469
+      },
+      "record_count": 339
+    },
+    {
+      "cohort": "lonely",
+      "dominant_emotion_counts": {
+        "amusement": 6,
+        "anger": 10,
+        "disgust": 5,
+        "fear": 2,
+        "inspiration": 3,
+        "joy": 1,
+        "neutral": 17,
+        "sadness": 5,
+        "tenderness": 50
+      },
+      "epoch_coverage": {
+        "mean_retained_epochs_per_record": 788.8181818181819,
+        "total_rejected_epochs": 1675,
+        "total_retained_epochs": 78093
+      },
+      "low_confidence_fraction_below_0_35": 0.9090909090909091,
+      "mean_confidence": {
+        "max": 0.8261137933198647,
+        "mean": 0.277617984526318,
+        "min": 0.19570796116286907
+      },
+      "mean_distribution": {
+        "amusement": 0.09621877715684174,
+        "anger": 0.11902430294507109,
+        "disgust": 0.0775961517207671,
+        "fear": 0.08449405135758742,
+        "inspiration": 0.11508182335570612,
+        "joy": 0.08831764005088993,
+        "neutral": 0.12194029386294418,
+        "sadness": 0.11103494905061165,
+        "tenderness": 0.1862920104995808
+      },
+      "record_count": 99
+    }
+  ],
+  "diagnostic_scope": "confidence and distribution aggregates only; feature-drift and OOD diagnostics are still required before final v0.4 release",
+  "model_version": "v0.3.0"
+}
