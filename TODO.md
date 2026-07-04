@@ -97,6 +97,13 @@ Last updated: 2026-07-04
    - default output is ignored under `pipeline/corpus/out/v0.4.0/`.
 4. Real one-recording Counters smoke passed and wrote
    `pipeline/corpus/out/v0.4.0/counters-predictions.json`.
+5. Full local projection prediction batches have run:
+   - Counters: 72 records;
+   - Listeners: 339 records;
+   - Lonely: 99 records;
+   - Imaginers: 1,526 records.
+6. Committed progress report:
+   `docs/releases/v0.4.0-inference-progress.md`.
 
 ## Open blockers
 
