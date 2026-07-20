@@ -5,7 +5,8 @@
     "prebuild": "node scripts/build-corpus.mjs",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "assert-routes": "node scripts/assert-routes.mjs"
   },
   "dependencies": {
     "next": "^16",
