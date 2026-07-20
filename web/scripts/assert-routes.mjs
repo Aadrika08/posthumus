@@ -27,6 +27,24 @@ const subjects = Array.isArray(corpus.subjects) ? corpus.subjects : [];
 const edges = Array.isArray(corpus.edges) ? corpus.edges : [];
 const cohorts = Array.from(new Set(subjects.map((subject) => subject.cohort))).sort();
 
+const EMOTIONS = [
+  "amusement",
+  "inspiration",
+  "joy",
+  "tenderness",
+  "anger",
+  "fear",
+  "disgust",
+  "sadness",
+  "neutral",
+];
+const presentEmotions = EMOTIONS.filter(
+  (emotion) =>
+    subjects.filter(
+      (subject) => subject.prediction?.dominant_emotion === emotion,
+    ).length > 0,
+);
+
 const missing = [];
 
 function exists(route) {
@@ -48,6 +66,12 @@ function check(route, kind) {
 
 check("/", "home");
 check("/the-model", "the-model");
+check("/about", "about");
+check("/random", "random");
+check("/uncertain", "uncertain");
+for (const emotion of presentEmotions) {
+  check(`/emotions/${emotion}`, `emotion:${emotion}`);
+}
 
 for (const cohort of cohorts) {
   check(`/${cohort}`, `cohort:${cohort}`);
@@ -67,9 +91,11 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
+const extraCount = 4 + presentEmotions.length;
 console.log(
-  `static-export ok: 1 home + 1 /the-model + ${cohorts.length} cohort listings + ${subjects.length} subject pages + ${edges.length} edges`,
+  `static-export ok: 1 home + 1 /the-model + 1 /about + 1 /random + 1 /uncertain + ${presentEmotions.length} emotion pages + ${cohorts.length} cohort listings + ${subjects.length} subject pages + ${edges.length} edges`,
 );
+void extraCount;
 
 if (process.env.LINT_CORPUS_SIZE !== undefined) {
   const expectedBytes = Number(process.env.LINT_CORPUS_SIZE);

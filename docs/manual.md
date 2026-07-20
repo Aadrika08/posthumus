@@ -290,30 +290,28 @@ Dark background — black or near-black. Type: a contemporary serif for letters 
 
 ### What the URL structure says
 
-Routes that ship in v0.5:
+Routes that ship in v0.5 / v0.7:
 
 ```
 letters-to-the-thousand.org/
   /                              ← the constellation (v0.5: react-force-graph-2d)
-  /the-model                     ← public model card (v0.5 live; the project's confession)
+  /the-model                     ← public model card (v0.5; the project's confession)
+  /about                         ← method, ethics, limits, opt-out (v0.7)
+  /random                        ← a client-side random pick from corpus.json (v0.7)
+  /uncertain                     ← subjects whose mean confidence is below 0.35 (v0.7)
+  /emotions/<emotion>            ← subjects whose dominant emotion is the named one (v0.7; 9 pages)
   /counters                      ← cohort view + per-cohort citation
   /imaginers
   /listeners
   /lonely
-  /counters/Subject00            ← single subject + letter + kin sidebar
-  /imaginers/S001
+  /counters/Subject00            ← single subject + letter + kin sidebar + distribution
+  /imaginers/S001                ← bar chart + waveform placeholder + provenance + opt-out CTA
   /listeners/sub-01
   /lonely/sub-01
 ```
 
-Routes planned for v0.9 (not in v0.5):
-
-```
-  /emotions/tenderness           ← all subjects whose dominant prediction was tenderness
-  /uncertain                     ← all subjects with mean confidence below threshold
-  /random                        ← redirect to a random subject
-  /about                         ← method, ethics, limits, acknowledgements
-```
+Routes still planned for v0.9 (working contact form + audit log; the v0.7
+web surface documents the manual opt-out contact path instead).
 
 The `/the-model` page is critical. It is the project's confession. It says, in plain language, what the model is, what it was trained on, how well it works, and how badly it fails. Every claim made in every letter is downstream of that page. Honesty makes the séance possible.
 

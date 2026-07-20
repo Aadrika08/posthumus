@@ -33,8 +33,26 @@ export interface Subject {
     dominant_emotion: string;
     mean_confidence: number;
     distribution: Record<string, number>;
+    highest_confidence_moment: {
+      emotion: string;
+      confidence: number;
+      t_seconds: number;
+    };
+    lowest_confidence_moment: {
+      emotion: string;
+      confidence: number;
+      t_seconds: number;
+    };
+    epoch_coverage: {
+      n_epochs: number;
+      n_rejected: number;
+    };
   };
-  letter?: { status: string; curated_text: string | null };
+  letter?: {
+    status: string;
+    curated_text: string | null;
+    curator?: string | null;
+  };
   top_kin?: KinSummary[];
 }
 
