@@ -57,14 +57,26 @@ Each becomes one **volume** in the final work.
 | **The Imaginers** | PhysioNet EEG Motor Movement/Imagery | 109 | Eligible |
 | **The Lonely** | OpenNeuro ds007827 | 99 | Eligible; seven records carry recommended exclusion flags |
 | **The Listeners** | OpenNeuro ds002722–ds002725 | 21 unique IDs | Eligible |
-| **The Sleepers** | PhysioNet Sleep-EDF expanded | 100 / 197 recordings | Rejected for this model: only two bipolar EEG derivations |
-| **The Watchers** | PhysioNet RSVP | 11 | Rejected for this model: only two of fourteen target channels |
-| **The Recovered & the Well** | Original Cuban-COVID reference | Unverified | Rejected: recorded DOI/entity is unavailable |
 
 **Current eligible corpus: 265 strangers across 4 cohorts.** The title remains
 aspirational; additional volumes require the same rights, availability, and
 channel-compatibility gate. The original seven-cohort, ~620-subject estimate is
-superseded by the v0.1 inventory.
+superseded by the v0.1 inventory and is documented in the v0.4 closure report at
+`docs/releases/v0.4.0-final.md`.
+
+**Historical sketches (excluded from the corpus).** Three cohorts that appeared
+in earlier drafts of this manual are not part of the project:
+
+- **The Sleepers** (Sleep-EDF expanded). Rejected for this model: only two
+  bipolar EEG derivations, which the locked 14-channel target cannot reconstruct.
+- **The Watchers** (RSVP). Rejected for this model: only O1 and O2 overlap the
+  target channels, which would require twelve interpolations and exceed the
+  two-channel scientific ceiling.
+- **The Recovered & the Well** (Cuban-COVID reference). Rejected: the registered
+  DOI returns 404 and Synapse reports the source does not exist.
+
+Their voice descriptions in §V below are kept as historical sketches only — do
+not generate letters for them.
 
 ---
 
@@ -75,7 +87,7 @@ The project is poetic in intent but rigorous in execution. Sloppiness undermines
 ### Pipeline overview
 
 ```
-Training data (FACED, etc.)
+Training data (FACED)
         │
         ▼
    Preprocessing → Feature extraction → Model training → Honest validation
@@ -83,48 +95,59 @@ Training data (FACED, etc.)
         │                                                       ▼
         │                                              Reported accuracy
         ▼                                              + confusion matrix
-Projection data (Sleep-EDF, etc.)                              │
+Projection data (Counters, Imaginers,                              │
+                Lonely, Listeners)                                │
         │                                                       │
         ▼                                                       │
-   Same preprocessing → Same features → Inference ──────────────┘
-                                              │
-                                              ▼
-                       Per-subject prediction aggregation
-                                              │
-                                              ▼
-                       Structured prompt → LLM → Letter
+   Same preprocessing → Same features → Inference ─────────────┘
+                                               │
+                                               ▼
+                        Per-subject prediction aggregation
+                                               │
+                                               ▼
+                        Structured prompt → LLM → Letter
 ```
 
 ### Preprocessing
 
 EEG datasets are notoriously inconsistent — different channel counts, sampling rates, references, filtering. A unified pipeline is required:
 
-1. **Channel harmonization.** Reduce all datasets to a common channel subset (typically 14 channels available across most datasets: Fp1, Fp2, F3, F4, F7, F8, C3, C4, T7, T8, P3, P4, O1, O2).
+1. **Channel harmonization.** Reduce all datasets to a common channel subset (typically 14 channels available across most datasets: Fp1, Fp2, F3, F4, F7, F8, C3, C4, T7, T8, P3, P4, O1, O2). This is the locked v0.1 contract; cohorts that cannot reach these channels without more than two interpolations are scientifically rejected (Sleepers, Watchers).
 2. **Re-reference** to common average.
 3. **Bandpass filter** 0.5–45 Hz (preserves the delta band used by the DE features while dropping slow drift and line noise).
 4. **Resample** to a common rate, 128 Hz.
 5. **Epoch** into fixed-length windows (4 seconds with 50% overlap is standard for emotion work).
-6. **Artifact rejection.** Independent Component Analysis (ICA) for ocular artifacts; threshold-based rejection of high-amplitude segments.
+6. **Artifact rejection.** Independent Component Analysis (ICA) for ocular artifacts is the *ideal* pipeline, but the validated v0.2 path treats it as optional: it is run when validated EOG references exist (Lonely defers it explicitly because the dataset does not carry per-subject EOG labels in the committed sidecars). The *common* rejection mechanism is amplitude: any epoch whose peak-to-peak excursion exceeds 1000 µV is dropped.
 
 ### Feature extraction
 
-Two viable paths:
+The locked v0.3 feature set is differential entropy (DE), one feature per (channel × band) pair:
 
-- **Hand-crafted features:** Differential Entropy (DE) per band (delta, theta, alpha, beta, gamma) per channel. This is the standard for EEG emotion recognition and the most interpretable. ~70 features per epoch.
-- **Learned representations:** Train an EEGNet-style CNN end-to-end on raw windows. Better performance, less interpretable.
+- **Channels:** 14 (the locked target set above).
+- **Bands:** delta 1–4 Hz, theta 4–8 Hz, alpha 8–14 Hz, beta 14–31 Hz, gamma 31–45 Hz.
+- **Total:** 70 features per epoch.
+- **Definition:** `0.5 * log(2πe * var(filtered_epoch))` after bandpass filtering with a 4th-order Butterworth zero-phase filter (see `pipeline/model/features.py`).
 
-**Recommendation:** start with DE features and a simple classifier (SVM or shallow MLP). Honest, reproducible, and the limitations are clearly visible in the confusion matrix.
+DE is the standard for EEG emotion recognition and the most interpretable: each coefficient is tied to a physical channel and band, which keeps the model's wrongness auditable.
 
 ### Model & honest validation
 
-Train on FACED with leave-one-subject-out cross-validation. Report:
+The locked v0.3 classifier is a balanced logistic regression with fixed C=1.0 and a StandardScaler pipeline, evaluated by leave-one-subject-out across the 123 FACED subjects. SVM and shallow MLP were considered and explicitly discarded — see `docs/superpowers/specs/2026-07-01-v0.3-faced-model-design.md`.
 
-- Per-emotion classification accuracy
-- Confusion matrix (which emotions get mistaken for which)
-- Calibration curve (does 70% confidence actually mean 70% correct?)
-- Cross-dataset performance: train on FACED, test on DEAP. The drop tells the truth.
+Reported metrics from the committed v0.3 model card (`docs/releases/v0.3.0-model-card.md`, 44 664 labeled epochs, 123 LOSO folds):
 
-**Expect:** ~60–75% on intra-FACED test set for 9-class. ~30–45% on cross-dataset, which is the regime we're actually deploying in. The project must publicly report these numbers. The wrongness is part of the work, but it must be *quantified* wrongness, not hidden wrongness.
+- **Overall accuracy:** 0.1983
+- **Balanced accuracy:** 0.1959
+- **Macro F1:** 0.1884
+- **Expected calibration error:** 0.0132 (mean one-vs-rest)
+- **Sensitivity overall accuracy without sub091:** 0.1983
+- **Sensitivity balanced accuracy without sub091:** 0.1958
+
+These numbers are at or barely above the 9-class chance baseline of 0.111. The model is an honest, reproducible baseline, **not** an accuracy claim. The art object depends on the wrongness being visible. The model's release card (`docs/releases/v0.4.0-model-card-v2.md`) names the projection-domain limits, the alphabetical-to-locked class-order reconciliation, and the cohort-level confidence profile (most subjects sit below the 0.35 mean-confidence threshold on out-of-training cohorts).
+
+Cross-dataset validation is not yet established. DEAP was deferred on 2026-06-30 (`docs/releases/2026-06-30-deap-replacement-decision.md`) and SEED-V/SEED-VII remain the preferred replacement candidates pending rights and access review. Until a replacement cross-dataset source is approved, the work relies on FACED-only validation plus projection-domain diagnostics.
+
+Confusion-matrix rows, per-class precision/recall/F1, and the labelled confusion matrix itself appear in `docs/releases/v0.3.0-model-card.md`. The matrix is intentionally honest — diagonal dominance is weak and confusion is broadly distributed across classes.
 
 ### Inference on projection datasets
 
@@ -143,7 +166,7 @@ This per-subject summary is the **prediction record** that gets passed to the le
 
 ### Cross-subject emotional kinship (for the visualization)
 
-For every pair of subjects across the corpus, compute the cosine similarity of their prediction distributions (the 9-dimensional vector of how often each emotion was assigned). Pairs with similarity > 0.85 get an edge in the constellation graph. This is what creates the inter-cohort web — a Cuban patient from 2021 linked to a sleeping Dutch person from 1989 because the model believes they felt similarly.
+For every pair of subjects across the corpus, compute the cosine similarity of their prediction distributions (the 9-dimensional vector of how often each emotion was assigned). Pairs with similarity ≥ 0.85 get an edge in the constellation graph, with each subject keeping a top-3..5 kin list. The deterministic tie-handling, cross-cohort tie-break, and `edge_id` policy are recorded in `docs/releases/v0.4.0-edge-policy.md` and implemented in `pipeline/corpus/edges.py`. The resulting constellation is what creates the inter-cohort web — e.g. an Imager from 2009 linked to a Listener from 2022 because the model believes they felt similarly.
 
 ---
 
@@ -161,7 +184,8 @@ named, dialogue, or any biographical detail not in the metadata.
 You may speculate, but you must mark speculation visibly with hedging
 language ("perhaps", "the model believes", "it is impossible to know if").
 
-COHORT VOICE: {one of seven cohort voice descriptions}
+COHORT VOICE: {one of four cohort voice descriptions — Counters, Imaginers,
+               Lonely, Listeners}
 
 SUBJECT METADATA:
 - Dataset: {dataset_name}
@@ -189,16 +213,20 @@ is the work; lean into uncertainty as voice.
 
 ### Cohort voices
 
-Each volume has a distinct register:
+Each of the four projection cohorts has a distinct register:
 
-- **The Sleepers:** nocturnal, tender, weather-aware, present-tense leaning. Long sentences.
 - **The Counters:** clinical-sympathetic, occasionally funny. Acknowledges the absurdity of being scored for grief while doing arithmetic.
 - **The Imaginers:** wistful, reverent. Movement-as-metaphor.
-- **The Watchers:** reserved voice for a future replacement source that passes
-  the compatibility gate; fast cuts, vertical, image-stuttered prose.
 - **The Lonely:** the most charged voice. The participants pre-rated their own loneliness; the letter knows this and treats it with care. Slow, attentive, never pitying.
 - **The Listeners:** musical phrasing, references to whatever was playing if known.
-- **The Recovered & the Well:** historical weight, restrained, present to the pandemic year without sentimentalizing it.
+
+### Cohort voices that are no longer in scope
+
+The historical voice sketches in earlier drafts of this manual included three additional registers. They are kept here only so reviewers can see what was abandoned; **do not generate letters for these cohorts**:
+
+- **The Sleepers** (historical sketch, excluded). Sleep-EDF was rejected at v0.1 for the locked 14-channel target (see §III). The voice description (nocturnal, tender, weather-aware, present-tense leaning) is preserved as a placeholder in case a future sleep dataset passes the channel-compatibility gate.
+- **The Watchers** (historical sketch, excluded). RSVP was rejected at v0.1 for the same reason.
+- **The Recovered & the Well** (historical sketch, excluded). The Cuban-COVID reference is unresolvable (`docs/releases/v0.1.0-gate.md`, `docs/superpowers/specs/2026-06-20-letters-to-the-thousand-roadmap-design.md`).
 
 ### Quality control
 
@@ -209,7 +237,13 @@ Letters are not published unedited. After generation:
 3. **Hedge audit:** every assertion about feeling must be hedged (model believes, it is possible that, perhaps).
 
 Expected curation effort: ~15 minutes per letter. For the current 265-letter
-corpus, that's ~66 hours. Budget separately for any replacement volumes.
+corpus, that is **~66 hours** (265 × 0.25 h). This figure is consistent across
+§V and §VIII; the earlier 155-hour estimate was inherited from a 620-subject
+legacy planning number and is superseded.
+
+The QC scripts and editorial-standard checklist themselves are deferred to v0.6
+work; the prose guarantees above are part of the editorial contract even though
+the corresponding code is not yet committed.
 
 ---
 
@@ -244,7 +278,7 @@ The node expands into a panel showing:
 
 ### Aesthetics
 
-Dark background — black or near-black. Type: a contemporary serif for letters (think Plantin, Tiempos, or Source Serif) and a quiet mono for metadata. Cohort colors should be muted, not playground-bright — these are people. Movement of the graph should be slow, with gentle decay. Sound is optional but a low ambient drone tuned to the dominant emotion of whatever node is hovered could work well; better to start silent and add later.
+Dark background — black or near-black. Type: a contemporary serif for letters (think Plantin, Tiempos, or Source Serif) and a quiet mono for metadata. Cohort colors are muted, not playground-bright — these are people. The v0.5 implementation (`web/components/Constellation.tsx`) honours `prefers-reduced-motion` by setting the force simulation's `cooldownTicks` to 0 for visitors who request it; the constellation still renders but does not animate. Sound is optional but a low ambient drone tuned to the dominant emotion of whatever node is hovered could work well; better to start silent and add later.
 
 ### Tech stack recommendation
 
@@ -256,16 +290,29 @@ Dark background — black or near-black. Type: a contemporary serif for letters 
 
 ### What the URL structure says
 
+Routes that ship in v0.5:
+
 ```
 letters-to-the-thousand.org/
-  /                              ← the constellation
-  /sleepers                      ← cohort view
-  /sleepers/037                  ← single subject + letter
+  /                              ← the constellation (v0.5: react-force-graph-2d)
+  /the-model                     ← public model card (v0.5 live; the project's confession)
+  /counters                      ← cohort view + per-cohort citation
+  /imaginers
+  /listeners
+  /lonely
+  /counters/Subject00            ← single subject + letter + kin sidebar
+  /imaginers/S001
+  /listeners/sub-01
+  /lonely/sub-01
+```
+
+Routes planned for v0.9 (not in v0.5):
+
+```
   /emotions/tenderness           ← all subjects whose dominant prediction was tenderness
   /uncertain                     ← all subjects with mean confidence below threshold
-  /random                        ← redirect to random subject
+  /random                        ← redirect to a random subject
   /about                         ← method, ethics, limits, acknowledgements
-  /the-model                     ← public model card: how it was trained, its accuracy, its failure modes
 ```
 
 The `/the-model` page is critical. It is the project's confession. It says, in plain language, what the model is, what it was trained on, how well it works, and how badly it fails. Every claim made in every letter is downstream of that page. Honesty makes the séance possible.
@@ -281,7 +328,7 @@ Even though all datasets are public, anonymized, and consented to for research u
 3. **No invented biography.** The letters speculate about feeling, never about life. No fake names, no fake parents, no fake hometowns.
 4. **Hedge every emotional claim.** The model is wrong often. The text must always know this.
 5. **The model card is public.** Accuracy, training data, biases, and known failure modes are documented on the site.
-6. **Sensitivity for charged cohorts.** The Lonely (who self-reported loneliness) and The Recovered & the Well (COVID patients) require extra editorial care. These letters are read twice during curation, not once.
+6. **Sensitivity for charged cohorts.** The Lonely (who self-reported loneliness) is the only cohort that requires double-reading today; the rejected Recovered & the Well cohort is out of scope (see §III) and is preserved here only as a historical reminder that any future charged cohort will inherit this discipline.
 7. **No monetization of subjects.** If the work is sold or exhibited commercially, the strangers' identifiers remain unobscured but never commodified — no merchandise per subject, no NFTs of individual brains.
 
 ---
@@ -310,7 +357,7 @@ A realistic build, assuming part-time work:
 
 ### Phase 4 — Generation at scale (weeks 11–18)
 - Generate all 265 currently eligible letters
-- Curate (~155 hours of editorial work — this is the bottleneck)
+- Curate (~66 hours of editorial work at ~15 minutes per letter — this is the bottleneck; see §V for the same figure)
 - Final pass for tone consistency
 
 ### Phase 5 — Website build (weeks 14–20, overlapping)
@@ -331,7 +378,11 @@ A realistic build, assuming part-time work:
 
 To anchor the voice across cohorts.
 
+These three sample letters are **historical sketches**. They predate the v0.1 rights/channel gates and the locked editorial contract, and they each contain at least one claim that the v3.0 design explicitly forbids (invented biography, banned emotion labels, unhedged assertions about task accuracy). They are kept here as voice references for the *register* — the cadence, the inky knowing — but **they must not be copied or generated from**. v0.6 produces real curated letters.
+
 ---
+
+> **[HISTORICAL SKETCH — DO NOT COPY]** This letter addresses a Sleep-EDF subject from a cohort that was rejected at v0.1. The Sleep-EDF 037 sketch contains invented biography ("if you're still alive, you are old now"), an unanchored weekday ("that particular Tuesday"), and a sleep duration inferred from a summary statistic rather than from the committed recording metadata. **None of those claims belong in the project's letters.** The voice cadence is the only thing worth borrowing.
 
 **To Sleep-EDF Subject 037**, recorded somewhere in the Netherlands in 1989.
 
@@ -345,6 +396,8 @@ If you're still alive, you are old now. If you're not, this is for whoever you w
 
 ---
 
+> **[HISTORICAL SKETCH — DO NOT COPY]** This letter addresses a Counters subject using the correct subject-id format (`Subject 14`) but predicts the emotion **shame**, which is not one of the nine locked emotion classes (amusement, inspiration, joy, tenderness, anger, fear, disgust, sadness, neutral). It also references "your accuracy was within normal range", which is not in the locked subject metadata and is not a model output. v0.6 must not emit either claim.
+
 **To EEGMAT Subject 14**, recorded in Kyiv, sometime before 2017, mid-subtraction.
 
 You were trying to subtract 17 from a large number, again and again, under a clock. The model says you felt shame (0.42 confidence). The model is wrong about this — or rather, it is wrong in an interesting way. The shame it sees is almost certainly the cognitive strain of someone counting down by sevens while strangers measured their scalp. The body of a person doing math under observation looks, to this model, like the body of a person remembering something they would rather forget. There may be no difference. There may be every difference.
@@ -354,6 +407,8 @@ You probably did fine. The records show your accuracy was within normal range. W
 *— Subject 14*
 
 ---
+
+> **[HISTORICAL SKETCH — DO NOT COPY]** This letter uses a `P-019` subject-id format that does not match the actual Loneliness EEG identifier pattern (which is `sub-XX` per the OpenNeuro path, see `web/lib/corpus.ts`). The closed-tense voice ("I want it to be the second thing") violates the *do not project your hopes onto the subject* clause. The `0.58 confidence` number is plausible but not from the committed v0.4 model-card v2.
 
 **To Loneliness EEG Participant P-019**, recorded somewhere recent.
 
@@ -369,10 +424,10 @@ The model, which was trained on people who were not asked about their loneliness
 
 These are real and unresolved. Worth thinking about as you build:
 
-1. **Should the letter writer be Claude (or whichever LLM) by name, or anonymous?** Naming the model makes the séance more transparent but might puncture the spell.
+1. **Should the letter writer be Claude (or whichever LLM) by name, or anonymous?** **Deferred to v0.6** (the letter engine work). Naming the model makes the séance more transparent but might puncture the spell.
 2. **Should the model card pages live separately, or be embedded inside each letter?** A toggle ("show the math") might be the right answer.
-3. **Should kin-edges be deterministic, or stochastic each visit?** Determinism feels honest; stochasticity feels alive.
-4. **Should there be a way for living participants (some of these datasets are recent) to claim their letter and respond, or opt out?** Yes, probably yes. This needs a contact pathway built in.
+3. **Should kin-edges be deterministic, or stochastic each visit?** **Resolved at v0.4** — the policy is deterministic and recorded in `docs/releases/v0.4.0-edge-policy.md` (cosine ≥ 0.85, top 3..5 kin, `edge_id = "{low}--{high}"`, no self-edges, cross-cohort tie-break). Implemented in `pipeline/corpus/edges.py` and consumed by `web/components/Constellation.tsx`.
+4. **Should there be a way for living participants (some of these datasets are recent) to claim their letter and respond, or opt out?** Yes, probably yes. This needs a contact pathway built in. **Planned for v0.9** (per the locked roadmap: `/about` + opt-out workflow).
 5. **Should the work end at the current 265, or grow as compatible datasets are released?** A "living archive" framing vs. a "fixed corpus" framing. Different art objects.
 
 ---
