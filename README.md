@@ -43,6 +43,15 @@ uv run python -m pipeline.preprocessing.run listeners \
 uv run python -m pipeline.preprocessing.run lonely \
   --raw-root pipeline/data/raw \
   --report-root pipeline/qa_reports
+
+# Run frozen v0.3 inference on every Counters recording and emit a per-cohort artifact
+uv run python -m pipeline.inference.run counters
+
+# Aggregate per-cohort confidence / distribution diagnostics
+uv run python -m pipeline.inference.diagnostics
+
+# Assemble the schema-valid 265-subject corpus JSON (v0.4 close-out)
+uv run python -m pipeline.cli.v04_close
 ```
 
 The preprocessing commands do not persist tensors. They write ignored
@@ -54,4 +63,7 @@ See:
 - `docs/manual.md` — project manual
 - `docs/releases/v0.1.0-gate.md` — exact release status and acquisition blockers
 - `docs/releases/v0.2.0-preprocessing-qa.md` — preprocessing QA summary and flagged-recording policy
+- `docs/releases/v0.4.0-final.md` — v0.4 inference + corpus assembly closure
+- `docs/releases/v0.4.0-model-card-v2.md` — v0.4 model card with projection-domain limits
+- `docs/releases/v0.4.0-edge-policy.md` — recorded edge-determinism decision (closes roadmap Open Question #2)
 - `docs/superpowers/specs/` — version roadmap and evidence amendment

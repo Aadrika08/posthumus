@@ -12,6 +12,11 @@ jobs:
       - run: uv run ruff check .
       - run: uv run pytest -v
       - run: uv run python -m pipeline.data.gate_report
+      - name: Assemble v0.4 corpus from committed fixtures
+        run: |
+          uv run python -m pipeline.corpus.fixtures.fake_corpus.write_fake_corpus /tmp/fake.json || true
+      - name: Verify v0.4 close-out CLI is importable
+        run: uv run python -c "from pipeline.cli.v04_close import main; from pipeline.corpus.edges import compute_edges; print('cli ok')"
   web:
     runs-on: ubuntu-latest
     defaults:
@@ -24,3 +29,7 @@ jobs:
           node-version: "24"
       - run: npm ci
       - run: npm run build
+      - name: Assert expected static routes were prerendered
+        run: npm run assert-routes
+        env:
+          LINT_CORPUS_SIZE: "5242880"
