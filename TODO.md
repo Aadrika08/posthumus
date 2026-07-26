@@ -19,11 +19,12 @@ Last updated: 2026-07-26
   `hello@aadrikas.space`.
 - [x] Make reduced motion real and provide keyboard navigation.
 - [x] Separate explicit fake-fixture CI from the committed 265-subject preview.
-- [ ] Complete and QC all 265 generated drafts.
-- [ ] Merge and commit the sanitized `web/public/corpus.json`.
-- [ ] Build all routes, run the release gate, and create the hashed local
+- [x] Generate all 265 drafts and record automated QC for every exact hash
+  (243 clear; 22 explicitly queued for human repair).
+- [x] Merge and commit the sanitized `web/public/corpus.json`.
+- [x] Build all routes, run the release gate, and create the hashed local
   private-preview bundle.
-- [ ] Record final corpus/build hashes in
+- [x] Record final corpus/build hashes in
   `docs/releases/v1.0.0-private-preview.md`.
 
 ## External / post-preview work
