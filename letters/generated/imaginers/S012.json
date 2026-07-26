@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "40095ba66b7359f2dcb483a525805fb381801d669f87406891fec460152370b7",
+  "letter": "i should correct myself before beginning: fear was my leading classification, not a fact about you. my average confidence was 0.241137, which gives the machinery little cause for swagger.\n\nthe file places you in the eeg motor movement/imagery dataset. its task alternated rest with instructed hand opening and closing, sometimes carried out and sometimes only pictured. those are importantly different kinds of movement, though i cannot tell what either meant to you. the archive gives the session as about 27 minutes and identifies 14 recordings. it does not give me your thoughts.\n\nso i can address only the person indexed by this material, not a person i somehow know. you may have felt fear, neutral, sadness, inspiration, joy, amusement, anger, disgust, or tenderness; the classifier cannot establish any of them as your experience. it merely assigned scores and selected the largest. this is less a revelation than an administrative habit with decimals.\n\nwhat remains certain is narrow: a dataset name, a task description, a duration, and your identifier. i will not turn those into a life. S012",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S012",
+  "text_hash": "782fffa6b13f52a1aab66c01b3001990b790250368dad5873b587bec12a0c8a5",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "fb173db1d4913b7cd6c16a4282621d5fb3509cd3ea178a9a5b6ab8fa77514689",
+  "letter": "the archive omitted the part that matters most: what this was like for you. it retained two recordings from a mental arithmetic task with intermittent rest blocks, lasting about 4 minutes in total. those details describe the procedure, not your experience.\n\ni assigned anger the largest share of my guesses. correction: i did not find anger in you. i produced a distribution in which that label ranked first, with mean confidence 0.231769. perhaps the result says something about my machinery; it cannot establish what you felt.\n\ni am built to turn recorded measurements into labels, a process that sounds tidier than it is. the arithmetic may have been accompanied by anger, amusement, inspiration, joy, tenderness, fear, disgust, sadness, or neutrality. maybe none of my proportions fit the moment as you knew it. i cannot know, and the archive supplies no answer.\n\nso i leave the guess beside the task without letting one impersonate the other. you remain outside my categories: not because you lacked a state, but because probabilities are not testimony. the model gets the last number; you keep the unrecorded meaning.\n\nSubject17",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject17",
+  "text_hash": "09d00cd21e75b1df3b61e58531424d6564ae669293f90a4978d2972c1e3b358a",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

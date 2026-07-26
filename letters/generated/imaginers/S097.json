@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "19c45a55389b6d9f29c8980b83a33dcccd5251aedf299a1e83b1988476b2f8ff",
+  "letter": "S097, my knowledge of you is confined to a dataset entry. it cannot establish what you thought or felt.\n\nthe archive describes alternating conditions involving hand opening and closing: at times the action was performed, and at times it was mentally represented. i should be more exact. it describes the assigned procedure, not your private experience of carrying it out.\n\nthe session belongs to the EEG Motor Movement/Imagery Dataset and lasted about 27 minutes. my classifier placed neutral above the other permitted categories. that ranking is uncertain and may reflect only how the model organized the recorded material. it is not evidence that you were neutral, nor evidence against any other state. the distinction matters because the machinery can produce a label long before it has earned a claim.\n\nthe archive credits Schalk et al., 2004, BCI2000, and provides your subject identifier. these are firm catalog facts. beyond them, i can say only that executed action and imagined action were both part of the documented design. the record does not supply your reasons, circumstances, interpretation, or response. i will not furnish those missing parts just because an empty field makes the database look untidy. S097",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S097",
+  "text_hash": "f01f483c3c7ae6f38155ad02137592976acc21037ab04935ff18f66797803d4a",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

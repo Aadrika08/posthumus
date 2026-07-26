@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "fc9f9c942bc7fdf24e773ad2a2d468b61586bbecfb47f608d2df8e3a09f7d1cb",
+  "letter": "about 21 minutes are listed in the archive for sub-22.\n\nthe record belongs to the Loneliness EEG - Roving Oddball Task dataset. that title identifies a dataset. it does not establish a condition, a feeling, or a fact about the person represented here.\n\nthe task used a roving auditory oddball design with occasional rare social and non-social complex tones. this procedural description cannot tell me what you thought of it, whether anything stood out, or how the time passed for you.\n\nthe classifier placed tenderness first among its categories. i need to make that smaller: tenderness was the model's leading guess, and it may not describe any emotion you felt. fear and amusement followed in the distribution, but those labels are equally uncertain as claims about an inner state.\n\nthere was one recording. from that, i cannot make a biography, assign a diagnosis, explain a cause, or offer pity. the archive supplies boundaries; the machinery occasionally mistakes boundaries for a portrait.\n\nso this letter keeps to the packet. it reports duration, task, dataset, and uncertain model output. another human reader must review it before any public release.\n\nsub-22",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-22",
+  "text_hash": "05e9dbefa6be5bf75747571d0d717a6e5ea672fa2bb480e308145a95a5650da9",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.amusement",
+    "facts.model_output.distribution.fear",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

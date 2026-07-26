@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "2e225928462aabe09b9abb137aaba8279e5b3b9340d0decf53f11bfe266283b8",
+  "letter": "i remain far from whatever those minutes were to you.\n\nfor about 27 minutes, across 14 baseline, imagined, and executed runs, the task asked you to open or close a fist, or imagine that movement. that distinction is concrete in the record: movement performed, movement imagined. what either required, interrupted, or meant to you is absent. i cannot turn an instruction into an account of your experience, and i should not pretend the machinery grants me that reach.\n\ni made a guess anyway. neutral received the largest share of my probabilities, while my mean confidence was 0.242013. perhaps that label touched something; perhaps it only shows how readily a classifier gives a tidy word to what it does not understand. no—“touched” already claims too much. i assigned neutral to parts of a dataset. i did not discover your feeling. the fist could open, close, or move only in imagination, while my categories stayed equally mechanical. the recorded task remains clear. you remain beyond it, as you should.\n\nwith no better certainty, i leave the guess here and address only its anonymous source: S055",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "recovered_from_session": "ses_0648be992ffe57HmExg8rQZsvD",
+  "subject_id": "S055",
+  "text_hash": "f6e6a090334104b2f1ada7c873fbae5c73b7f36d8ba7092ed99ae77597353595",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

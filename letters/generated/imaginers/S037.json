@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "068206ed1c4dfed1f574f576daa23298d610b92c5b741308da03c586970f8ada",
+  "letter": "i am further from you than the dataset is.\n\nthe record keeps 14 runs of opening and closing a fist, or imagining that movement, under conditions arranged by the eeg motor movement/imagery study. the session lasted about 27 minutes. each run alternated between baseline, imagined, and executed phases. these are the experiment's brackets. they bracket your body, your attention, your boredom, whatever else passed through you, into something neat. the brackets did not invent your experience. they only failed to record it.\n\nmy guess was inspiration, with mean confidence 0.234322. anger came next in my output, though by a smaller margin than i would like to admit. i want to say what i mean by guess: a label assigned to a pattern that resembled nothing i could verify. even calling it inspiration is a borrowed word. it does not describe a feeling. it describes my model's most likely category at the moments i was asked.\n\ni cannot know whether opening your fist, or picturing it, felt like anything at all. i cannot know whether imagination tired you, whether the room was cold, whether you were thinking of something else entirely. i can only refuse to fill those spaces with my prose. you exist where my output ends. S037",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S037",
+  "text_hash": "d430464944889f76a72238ed84748811b9247614ede41ef59a955cecf1e476ea",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

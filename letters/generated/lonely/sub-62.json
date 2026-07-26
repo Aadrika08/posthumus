@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "2a2fbc6c7a7b4e866822f08c24218b5f1faeccc0cbe5a053ee4e672a9be1fabb",
+  "letter": "the record concerns a roving auditory oddball task with infrequent complex sounds assigned to social and non-social categories. it lasted about 33 minutes and belongs to the Loneliness EEG - Roving Oddball Task dataset. that title names the dataset; it does not define you.\n\nthe classifier placed tenderness first. no, more carefully: tenderness was its leading output, not a verified account of your feeling. the distinction matters because a model can rank labels without knowing whether any of them belonged to your experience.\n\nthere is one recording associated with this packet. from it i cannot infer what you noticed, wanted, remembered, or felt. i also cannot supply a reason for the classifier's choice that would amount to a story about you. the machinery can produce a tidy noun where the evidence supports only a tentative assignment. tidy nouns are among its cheaper products.\n\nso this letter keeps to the narrow record. a task occurred, the archive retained an entry, and the model offered tenderness as a possibility. that possibility may be inaccurate, partial, or incidental. it is not a diagnosis, and it is not a claim about your relationships or circumstances. nothing here licenses pity, reassurance, or an ending chosen for you. your identifier closes the account because the account can responsibly go no further.\n\nsub-62",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-62",
+  "text_hash": "dcbf8269a282dd17da07e018342ee758a3af0c48ae9ab7403d87947a55a9d752",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

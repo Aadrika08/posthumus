@@ -1,0 +1,13 @@
+{
+  "cohort": "counters",
+  "input_hash": "1383ae689b32fc85243c8923ecf3560dfbbc62124b05def8197e6786520c7fd0",
+  "letter": "the classifier first marked this as neutral. a sensible opening, perhaps, though “sensible” is not a feeling and i am not qualified to distribute medals. i revise myself: the model guessed neutral most strongly, not because i know what you felt, but because probabilities lean that way.\n\nwhat i can place on the table is narrower. you were recorded for about 4 minutes during mental arithmetic with intermittent rest blocks. there were 2 recordings. those are properties of the task and its record, not windows into your private experience.\n\nanother guess appeared beneath the leading one: sadness received a smaller share. that does not mean sadness was present, absent, hidden, or waiting for a more competent machine. it means the classifier sorted possibilities while lacking the person they supposedly describe. its confidence, 0.299636, is a measure supplied by the packet, not a verdict about you.\n\ni can name the dataset and the task. i cannot name your motive, your attention, or what any pause meant. even my correction is mechanical, a tiny administrative shrug. still, addressing you matters more than pretending the categories are complete. you remain outside my output, not as a mystery i solved, but as someone these numbers cannot recover.\n\nSubject00",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject00",
+  "text_hash": "15238be302dde1ef4a2a0638b55fbdd0f40f00f9d6b03e575a69faa25bcfc82c",
+  "unknown_used_fact_ids": [
+    "facts.cohort;facts.dataset;facts.duration;facts.model_output.dominant_emotion;facts.model_output.distribution.sadness;facts.model_output.mean_confidence;facts.recording_count;facts.subject_id;facts.task"
+  ],
+  "used_fact_ids": []
+}

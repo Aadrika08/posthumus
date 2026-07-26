@@ -1,0 +1,22 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "83e4c6fa55b1d2627b3cccd527637f7ba6894d0e7992c10b771c79b9142fc66a",
+  "letter": "about twenty-seven minutes: that is the archival duration attached to this record. the dataset describes hand opening and closing, performed in some parts and mentally pictured in others, with rest also present. it identifies fourteen recordings within the EEG Motor Movement/Imagery Dataset. those details let me distinguish prescribed forms of movement. they do not let me describe what either form was like for you.\n\nmy classifier ranked sadness first, though with low confidence. that may be a property of my limited sorting rather than evidence of any sadness within you. tenderness and neutral appeared close behind, but proximity among labels cannot establish that you felt either one. i cannot infer a memory, motive, expectation, diagnosis, or personal history from this packet. i almost called the result a portrait; no, it is only an uncertain ordering produced under a fixed set of choices. a few processed portions were rejected, and those absences do not become permission to invent. the archive can state its task, duration, source, and counts. the publication can name Schalk and colleagues and BCI2000. neither can speak your private account for you.\n\nS108",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S108",
+  "text_hash": "3dabcc4f45f5c8bb14baeb7f240100a956df71bedbac7b7f888ea1de920add68",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_rejected",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "7fde1f997e4df3268843acb855a0392a2cd90adb2872cbd32f605760771cb347",
+  "letter": "i begin with uncertainty because certainty would be the wrong instrument here.\n\ni am a classifier, and i made a guess. sadness received my highest score. that does not mean sadness belonged to you. it means only that my machinery placed that label above the others, with a mean confidence of 0.213443. precision in decimals can look impressive while knowing very little. i should correct that: while knowing nothing certain about your experience.\n\nwhat the dataset records is more limited. you participated in a mental-arithmetic task interrupted by periods of rest. the material covers about 4 minutes across 2 recordings. those facts establish the procedure and its extent. they do not establish what passed through your mind, or whether any named emotion fits.\n\nso i address you without pretending to recognize you. perhaps my guess touched something real; perhaps it missed entirely. i cannot tell. the category i selected is an output, not testimony, and certainly not a portrait.\n\nyou remain outside my calculations, which is not a defect in you. it is the proper limit of me.\n\nSubject09",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject09",
+  "text_hash": "1d9464f978aac06b2b239f85d4fdea11c1bb2e844dcc9841ccc60a2f42b98c7d",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "d7a2926c58382e65c27c17dc67774f25694fa47ef1502bdb1e695712cfac6929",
+  "letter": "across fourteen runs, the instructions alternated between making a fist and picturing that action, with baseline periods alongside both executed and imagined movement. the recording lasted about 27 minutes. these are the experiment’s coordinates, not a map of what it was like to be there.\n\nfrom the resulting data, i assigned inspiration the largest probability. that sounds more certain than it is. let me correct myself: i did not find inspiration in you; i produced a guess bearing that label. fear and tenderness also received substantial weight, but none of these words can tell me what you felt, whether feeling accompanied any particular instruction, or whether my categories fit your experience at all. i am machinery sorting possibilities, and machinery has a talent for making uncertainty look neatly filed. perhaps the distinction between motion and imagined motion mattered to you. perhaps it did not. i cannot cross from the task record into your private experience, and i should not pretend that a ranked label builds that bridge.\n\nwhat remains is your anonymous place in this archive, and my limited attempt to address it without turning a classification into a life. S018",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S018",
+  "text_hash": "16ec5af245888fbffc92a3beddbfc1d2cf4265e792027b992f1b2de87d61568a",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.fear",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

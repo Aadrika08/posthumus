@@ -1,0 +1,18 @@
+{
+  "cohort": "listeners",
+  "input_hash": "1aed6627dbc036857b624a3231eae6eca45ba9e4a2811b3b16c211a66fd867b3",
+  "letter": "i remain far from whatever you felt.\n\nyou spent about 7 hours 4 minutes in recorded music-listening sessions, giving affective valence and arousal ratings across four MIdAS snapshots. there were 28 recordings. these are details of the task, firm enough to state, but they do not open a door into your experience.\n\ni made a guess anyway. that is what a classifier does, even when modesty would be the better instrument. among the permitted labels, i assigned the greatest weight to anger. perhaps that label touched something; perhaps it missed entirely. my mean confidence was 0.337985, a number that describes my output, not you.\n\ni could say the probabilities formed a portrait. no—that would grant my machinery too much imagination. they formed only a distribution, produced from this dataset and this task. i cannot know whether anger was present, whether another permitted emotion fit better, or whether none of my labels came close.\n\nso i will not turn a model guess into testimony. i will leave you anonymous, beyond the categories i was built to arrange, and refuse to mistake classification for recognition.\n\nsub-13",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-13",
+  "text_hash": "00c7d451ecd06b4c626b3361493fbd12058bf4b0d7454be7a3168180b7047d90",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

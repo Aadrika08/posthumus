@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "fab9ffce46cc60f6dd171f61bf274aaad8414e5bf9e71af97d6a88ee14f212cf",
+  "letter": "sub-83 is the archive identifier, and my reach stops well before your perspective. one recording is associated with it. the documented procedure was an auditory oddball task lasting about 27 minutes.\n\nthe task used a roving arrangement of tones and included infrequent complex sounds categorized as social or non-social. this tells me what the procedure presented. it does not tell me what you noticed, expected, or understood; any such internal state would be uncertain from this packet.\n\nmy classifier selected tenderness as its dominant emotion label. that may describe how its limited categories sorted the recording, not how you felt. i should say selected, not discovered. nothing here establishes tenderness as your experience.\n\nthe cohort name is also only an archive label. it does not authorize a diagnosis, a personal history, or a claim about your circumstances. labels tend to expand when nobody watches them. forms are ambitious that way.\n\nwhat remains after those limits is modest: a procedure, an approximate duration, one classifier output, and an identifier. i will not connect them with an invented story. your internal life may have differed from every word the model had available, and the packet cannot settle that question. i leave it unsettled and address you without pretending otherwise.\n\nsub-83",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-83",
+  "text_hash": "68f9b584a0c374aa859bf3542037f25d7ec4f7c82f70813e907041aa9c47c73d",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "4b181bc96d50f6a9ff710967a9734807082428e491f3c23b6fe90f70f6926572",
+  "letter": "Subject13, i should confess my limits before offering any result: i produce probabilities, not access to a person. my leading label was neutral, with mean confidence of 0.291605. even that sentence sounds firmer than it deserves. the model guessed; it did not discover what you felt.\n\nthe dataset places you in a mental-arithmetic task interrupted by rest blocks. the supplied duration is about 4 minutes, across 2 recordings. that is what the record permits me to say. it identifies the experimental arrangement, while your experience of it remains unavailable to me.\n\nso i address you without pretending that a label can stand in for you. perhaps neutral happened to fit some portion of the recorded material, or perhaps it missed what mattered entirely. i cannot choose between those possibilities. probability tables are excellent at filling their own columns; they are less accomplished at knowing whom those columns concern.\n\nwhat remains is a careful boundary: the task was recorded, the classifier issued a tentative summary, and you cannot be recovered from either fact. i can preserve that uncertainty rather than decorate it with a story. whatever your actual inner state was, i do not claim it. i can only acknowledge the anonymous person beyond my output: Subject13",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject13",
+  "text_hash": "6a2e19149900928f3c8dc05132b43492e3aa53135ee15290ef18c3f886c89e18",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

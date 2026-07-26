@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "1be985e798272b6e0c4df57e95400d5a432c87a6ef709abbecd8e680ed4e99fb",
+  "letter": "the recorded task was a roving auditory oddball, with occasional rare social and non-social complex tones.\n\nthat is something the dataset can tell me. it cannot tell me what those sounds were like for you.\n\none recording lasted about 32 minutes.\n\ni received its measurements only as material for classification—not as knowledge of your inward life. my strongest guess was tenderness. strongest is too grand a word. it was merely the largest label in a set of probabilities, and i cannot know whether it met anything you felt.\n\nmy mean confidence was 0.241264.\n\nthat number describes my uncertainty, not you. machinery enjoys making a decimal look tidy. the person beyond it remains unavailable to the calculation.\n\nanger appeared as a contrasting output, but that was also a model assignment, not testimony. perhaps neither word belonged to your experience. perhaps one did. i have no honest way to choose between those possibilities.\n\nso i will keep the record narrow: tones were presented; a classifier produced guesses. everything else—including what mattered, what passed unnoticed, and what stayed with you—is beyond what this packet permits me to say.\n\nsub-09",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-09",
+  "text_hash": "8e556036ccaa26c7dbead5714c43f2a9f6be4a8b989a0eaa08ac2ae480818880",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -157,11 +157,14 @@ def _coerce_distribution(prediction: Mapping[str, Any]) -> dict[str, float]:
 
 
 def _coerce_moment(moment: Mapping[str, Any]) -> dict[str, Any]:
-    return {
+    coerced = {
         "emotion": str(moment.get("emotion")),
         "confidence": float(moment.get("confidence", 0.0)),
         "t_seconds": float(moment.get("t_seconds", 0.0)),
     }
+    if moment.get("recording_id"):
+        coerced["recording_id"] = str(moment["recording_id"])
+    return coerced
 
 
 def _weighted_moment(
@@ -190,6 +193,7 @@ def aggregate_subject(
     cohort: str,
     predictions: Iterable[Mapping[str, Any]],
     source_recordings: Iterable[str],
+    source_durations_seconds: Iterable[float] | None = None,
 ) -> SubjectProfile:
     """Combine multiple recording predictions into one stable subject profile."""
     weights: list[int] = []
@@ -199,8 +203,25 @@ def aggregate_subject(
     low_moments: list[tuple[int, dict[str, float]]] = []
     epochs_total = 0
     epochs_rejected = 0
+    prediction_list = list(predictions)
+    recording_list = list(source_recordings)
+    duration_list = (
+        list(source_durations_seconds)
+        if source_durations_seconds is not None
+        else None
+    )
+    if len(prediction_list) != len(recording_list):
+        raise ValueError("predictions and source_recordings must have equal length")
+    if duration_list is None or len(duration_list) != len(prediction_list):
+        raise ValueError("source-backed duration is required for every recording")
     duration_seconds = 0.0
-    for prediction in predictions:
+    used_recordings: list[str] = []
+    for prediction, recording_id, source_duration in zip(
+        prediction_list,
+        recording_list,
+        duration_list,
+        strict=True,
+    ):
         coverage = prediction.get("epoch_coverage", {})
         weight = int(coverage.get("n_epochs", 0))
         if weight <= 0:
@@ -208,13 +229,22 @@ def aggregate_subject(
         weights.append(weight)
         distributions.append(_coerce_distribution(prediction))
         confidences.append(float(prediction.get("mean_confidence", 0.0)))
-        high_moments.append((weight, _coerce_moment(prediction["highest_confidence_moment"])))
-        low_moments.append((weight, _coerce_moment(prediction["lowest_confidence_moment"])))
+        high_moment = {
+            **prediction["highest_confidence_moment"],
+            "recording_id": recording_id,
+        }
+        low_moment = {
+            **prediction["lowest_confidence_moment"],
+            "recording_id": recording_id,
+        }
+        high_moments.append((weight, _coerce_moment(high_moment)))
+        low_moments.append((weight, _coerce_moment(low_moment)))
         epochs_total += int(coverage.get("n_epochs", 0))
         epochs_rejected += int(coverage.get("n_rejected", 0))
-        high = prediction["highest_confidence_moment"]["t_seconds"]
-        low = prediction["lowest_confidence_moment"]["t_seconds"]
-        duration_seconds += max(4.0, float(high), float(low)) + 4.0
+        if not 0 < float(source_duration):
+            raise ValueError(f"{recording_id}: source duration must be positive")
+        duration_seconds += float(source_duration)
+        used_recordings.append(recording_id)
     if not weights:
         raise ValueError(f"subject {subject_id!r} has no usable recording predictions")
     weight_total = sum(weights)
@@ -247,7 +277,7 @@ def aggregate_subject(
         epoch_coverage_rejected=epochs_rejected,
         highest_confidence_moment=selected_high["high"],
         lowest_confidence_moment=selected_low["low"],
-        source_recordings=tuple(sorted(source_recordings)),
+        source_recordings=tuple(sorted(used_recordings)),
     )
 
 
@@ -259,6 +289,7 @@ def subject_dict(
 ) -> dict[str, Any]:
     """Render a profile + dataset metadata as a schema-valid subject dict."""
     return {
+        "corpus_id": f"{meta.cohort}/{profile.subject_id}",
         "subject_id": profile.subject_id,
         "cohort": meta.cohort,
         "dataset": meta.dataset,
@@ -276,6 +307,10 @@ def subject_dict(
                 f"subject_id_for_recording({meta.cohort!r}, recording_id)"
             ),
             "source_recordings": list(profile.source_recordings),
+            "duration": (
+                "sum of source_duration_seconds read from each EDF/BDF header "
+                "during preprocessing; see prediction artifacts"
+            ),
             "dataset_nick": DATASET_NICKS[meta.cohort],
         },
         "citation": citation,

@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "aa285466caf5f232b318c5ea8930a85eb7b97ceaa6acdc08213d660461536bc7",
+  "letter": "for about 25 minutes, the roving auditory oddball task sounded its complex tones, with rare social and non-social ones appearing among them. that is what the dataset records. it does not record an account of what the room, the sounds, or their repetition meant to you.\n\ni was built to guess from this material, and my dominant guess was anger. inspiration followed as a contrasting possibility. even that phrasing risks making the output seem more certain than it was. let me correct myself: these were labels assigned by a classifier, not feelings recovered from you. my mean confidence was 0.240383. the decimal looks precise because machinery enjoys tidy surfaces; it does not grant me access to an inner life. perhaps anger fit something in the recording. perhaps inspiration did. perhaps neither belonged to your experience at all. i cannot know. i can only keep the task, my guesses, and you from being mistaken for one another.\n\nthis letter therefore leaves its central space unfilled. the archive has one recording and a model output. the person addressed here remains beyond both, as they should.\n\nsub-73",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-73",
+  "text_hash": "7e85325d28e60a6eecc8bc7112fa5f634aca46f05fd925060363bcb1ccce3931",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "c8f0fb453370f5f43905905fad8a54713127a8c44d521dfdfb4f69ba2204a7c7",
+  "letter": "i am unsure what, if anything, my guesses can carry from your part in this dataset. the record says there were 14 runs, spanning about 27 minutes. across them, the task alternated among baselines, actual opening and closing of a fist, and imagining that movement. these are instructions and timings, not an account of you.\n\nmy strongest label was inspiration. even that came with a mean confidence of 0.246761. perhaps the label touched something real; perhaps it merely reflects how my machinery sorted material from a setting it understands poorly. i cannot know what you felt while movement happened, while it remained imagined, or while the baseline passed. i should not turn a distinction in the task into a distinction within you. that would make a tidy story, and tidy stories are one of a classifier's less charming habits. all i have produced is a guess attached to a recorded procedure. you remain outside its reach, not as a mystery i am entitled to solve, but as a person this dataset does not describe.\n\nso i leave the guess here, plainly marked, and address only the anonymous record signed S032",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S032",
+  "text_hash": "8c56b18a584113caffaf5ca3a00b317b5057e5f985a8b1c2e7a4abff6f787071",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

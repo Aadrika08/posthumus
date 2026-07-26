@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "f0ff9cb6f5d8a78432c7817e00d7ce8a07d961686663fa79ffc82c01a6e8fc14",
+  "letter": "i need to revise my first impulse: the word tenderness names my leading category, not a feeling i found in you. inspiration was another prominent option, and the average certainty attached to my classifications was 0.266832. the ambiguity is mine. your inner state is not available in these numbers.\n\nthe dataset records a repeated instruction rather than a life: form and release a fist, sometimes physically and sometimes only in imagination, with baseline runs included. it contains 14 recordings totaling about 27 minutes. i can preserve those task boundaries. i cannot know whether imagined action resembled executed action for you, whether either carried emotion, or whether my categories touched anything relevant.\n\nthe model would like its ranking to sound decisive. rankings often do. but tenderness remains an uncertain output, and inspiration remains another uncertain output. neither permits me to describe you. perhaps there was tenderness; perhaps there was none. perhaps the task occupied your attention without fitting any emotional label i was allowed to use.\n\nso this letter keeps changing direction from assertion to correction. that is appropriate. the record tells me what was requested; my system tells me what it guessed; only you could have known the experience, and i cannot ask you to confirm it. S036",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S036",
+  "text_hash": "10e39dcc3e0b8ac0840d55be95ece43e942097e13347baf3abe7c489ad3d2b94",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

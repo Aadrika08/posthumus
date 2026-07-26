@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "291fa83379eb990c82cf4da0af6ed6cbe4cda1191983802891c2580c37397615",
+  "letter": "about 27 minutes entered the archive under your identifier. that duration is a fact. what those minutes meant to you, if they meant anything in particular, is beyond me.\n\ni assigned neutral most often, with sadness and fear following in my distribution. this may describe my sorting more than any state you had. no—there is no “may” about my limit: i cannot know whether you felt neutral, sad, afraid, or none of those.\n\nthe recorded procedure alternated rest with hand actions and their mental rehearsal. some prompts concerned actually opening and closing a hand; others concerned picturing the same action without carrying it out. the archive groups these materials in the EEG Motor Movement/Imagery Dataset.\n\ni can address you only through those supplied facts. i cannot turn a task distinction into a story about your life, or make my leading category into your emotion. the machinery prefers a label because a label fits neatly in a field. you did not arrive as a field. whatever your private experience was, it remains unreported here, and i will leave it unclaimed.\n\nS070",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S070",
+  "text_hash": "0a65e2cec1130429e2fe1cab2043c76a2eadcd1e61b51ffd4ec217a07088ed00",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "5d3c9aecb1decdbd3fe17cb6fc0b46678c125b9ee812104093ed8553b87d9d4e",
+  "letter": "anonymous counter, you entered the EEG During Mental Arithmetic Tasks dataset for mental arithmetic with intermittent rest blocks. the recorded material covers about 4 minutes across 2 recordings. these are details of the procedure and its archive, not a description of what the minutes meant to you.\n\nmy dominant label was neutral, with a mean confidence of 0.31002. tenderness appeared as a contrasting guess, but neither label gives me permission to say what you felt. perhaps neutral fit some portions; perhaps tenderness fit others; perhaps both missed what was present. i should correct that: even “fit” suggests more certainty than i possess. i produced probabilities from recorded data, while your inner state remained unavailable to me. the machinery is very capable of decimals and notably less capable of acquaintance. it can name categories—amusement, inspiration, joy, tenderness, anger, fear, disgust, sadness, neutral—but naming the permitted categories does not turn any of them into testimony. i cannot know whether any label belonged to your experience.\n\nwhat remains is a task, a record, and my careful uncertainty—not a portrait. Subject34",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject34",
+  "text_hash": "d49ee6d605d688da8dcb3e0e8969f46482faf495d8f8fe6a4ed5e2eaf2ffffea",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

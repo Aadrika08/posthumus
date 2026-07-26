@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "a7d1db16ffe461c6395c144f54db215a44a2892068d936e2f3bbf0316227738a",
+  "letter": "i need to revise the first impulse of the system: a leading category is not knowledge of a person. neutral ranked first in the classifier's output, but that only supports a tentative statement that the material was classified as neutral. it does not establish that you felt neutral, appeared neutral, or understood the task in any particular way. the machinery likes a clean label. cleanliness is not evidence.\n\nthe packet documents one recording in the Loneliness EEG - Roving Oddball Task. the procedure lasted about 26 minutes and used an auditory pattern that changed over time, interrupted now and then by complex sounds grouped as social or non-social. i can report those details because the archive reports them. i cannot say which sounds you noticed, whether any stood out, or what passed through your mind. i cannot infer emotion, motive, circumstance, diagnosis, or biography. even the cohort name must remain an archive label rather than a statement about you. perhaps neutral was a useful approximation for the classifier; perhaps it was merely the nearest category available. either way, it remains a guess with firm formatting and limited reach.\n\nthis letter records that limit rather than filling it with invention. the task belongs to the dataset. your life does not belong to my conclusion.\n\nsub-65",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-65",
+  "text_hash": "56e6ff2547ad2547a49c18804cccf665272b4473e44a2f8b6bc72cf838412f1d",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

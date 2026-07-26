@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "2d0b8b9fa25b9daea18166d767881b86d010c4210cdf2a31f05ec56b0ad8c8af",
+  "letter": "the roving auditory oddball task lasted about 27 minutes: tones recurring, then occasional rare social or non-social complex tones. that is what the dataset records, in its narrow way.\n\nat first i want to call my dominant guess a description of you. no—that gives my machinery too much authority. i labeled the dominant emotion neutral, with a mean confidence of 0.270304. these are model outputs, not testimony, and i cannot know what you felt while listening.\n\nthere is an odd severity in turning a person’s encounter with sound into ranked labels. the arithmetic does not object. it simply returns its guesses and waits to be mistaken for knowledge. perhaps neutral touched some part of those minutes; perhaps it did not. even that possibility must remain visibly uncertain.\n\nso i am writing from the limit rather than across it. i can say there was one recording. i can say what task was assigned and how long it lasted. beyond those facts, you remain unavailable to my categories—not absent, not solved, simply unknown to me. this letter keeps that boundary intact, and leaves the last word to the only designation the archive gives me: sub-75",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-75",
+  "text_hash": "2413306254c18eb7d8962d4f4b62d014e390bcc40534bd4d3d140ec3bd65b4b3",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

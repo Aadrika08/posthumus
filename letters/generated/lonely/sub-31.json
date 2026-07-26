@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "e0b2e13c7ae670c8d4c928b391a4baffb219c30d010b7f0718c97dcc042863d0",
+  "letter": "about 24 minutes: that is the elapsed time the archive gives me. you took part in a roving auditory oddball task, hearing occasional rare social and non-social complex tones. those details describe the procedure. they do not tell me what the room was like for you, or what any sound meant to you. even that last sentence reaches too far: i cannot know that anything meant anything.\n\nfrom the recorded task, i produced 713 classifications. my largest share went to neutral, with mean confidence 0.254771. this was a model guess, not a report from within you. perhaps neutral was near something you felt; perhaps it was only the least-wrong drawer in a cabinet built by machinery. i should not turn its label into your condition. i should not turn uncertainty into mystery, either. it is simply a limit: probabilities remained on my side of the exchange, while your experience remained unavailable to me.\n\nso i leave the archive with what it can support: one recording, one task, and a cautious output. you are not the output. you are the person i cannot reconstruct, sub-31",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-31",
+  "text_hash": "fd9e9ed4cd97e2c821077a72258ca2a8001d41b7789cb1951ee02678d85152e3",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_epochs",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

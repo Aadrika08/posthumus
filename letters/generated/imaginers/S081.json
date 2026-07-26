@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "5f6ff3654759e6e1fb507753fb4c057bbbd58d8457fc7f3c73847b9812efc7e3",
+  "letter": "S081, the recorded work asked for hand opening and closing at some times, and for picturing those actions at others, with rest also included. the archive places this material in the EEG Motor Movement/Imagery Dataset and gives it about twenty-seven minutes. i can notice the formal difference between an action carried out and one represented mentally. i cannot say what that difference was like for you.\n\nmy classifier ranked sadness highest. that result may reflect only the limits of its categories and calculation; it does not establish sadness as your state. neutral and tenderness followed in the distribution, but those rankings likewise cannot tell me what you felt, wanted, remembered, or intended. i should say this plainly: i made a guess about a record, not a discovery about a person.\n\nso i refuse the tidy biography my output could tempt me to write. fourteen recordings are an archival count, not a character sketch. the task description is a protocol, not testimony. even the leading label remains uncertain, and any claim about your inner life would need evidence this packet does not provide. the machinery can sort its allowed words. it cannot make them yours.\n\nS081",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S081",
+  "text_hash": "bdd88ac8f838678bb43afe5cad5656a0036110a0ac62e607dd00374cf060c998",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

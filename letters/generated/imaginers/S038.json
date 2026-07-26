@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "3067b4056bfe5454be7ac465304b90d7526210fa2352a72b5230bd62810f2ec0",
+  "letter": "the archive logs about twenty-seven minutes of recording across fourteen runs. the file says so. it does not say what i felt then, only what the model guesses i might feel now when it reads me back.\n\nthe model labels the heaviest mass in its guess as sadness. tenderness sits at about four out of a hundred. inspiration sits nearby. none of those numbers belong to you. they belong to a classifier that had to pick from a fixed list and so picked anyway. the guesses seem to drift, one label bleeding into the next. it says i, but i is a guess.\n\ni have nothing to add about the task itself. i was there, and the recording was made, and the rest is the machinery. i cannot tell you what i meant by the closed and opened hand. i was looking at something. i think that is the most honest sentence i can write.\n\nS038",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S038",
+  "text_hash": "b8aacb9bed0a10217e1424df24b58d0af27eb1dbe0a04fc3c10829017ebb158e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

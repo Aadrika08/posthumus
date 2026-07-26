@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -38,6 +39,7 @@ def _subject(
                 k: v / total for k, v in base_distribution.items()
             }
     return {
+        "corpus_id": f"{cohort}/{subject_id}",
         "subject_id": subject_id,
         "cohort": cohort,
         "dataset": f"{cohort}-dataset",
@@ -58,9 +60,11 @@ def _subject(
             "mean_confidence": 0.5,
             "highest_confidence_moment": {
                 "emotion": "neutral", "confidence": 0.7, "t_seconds": 0.0,
+                "recording_id": f"{subject_id}-recording",
             },
             "lowest_confidence_moment": {
                 "emotion": "neutral", "confidence": 0.2, "t_seconds": 4.0,
+                "recording_id": f"{subject_id}-recording",
             },
             "epoch_coverage": {"n_epochs": 5, "n_rejected": 0},
         },
@@ -72,10 +76,10 @@ def test_compute_edges_self_pairs_are_excluded():
     edges = compute_edges(subjects)
     edge_endpoints = [(edge["source"], edge["target"]) for edge in edges]
     assert all(a != b for a, b in edge_endpoints)
-    assert all(("S001", "S002") == pair or ("S002", "S001") == pair for pair in edge_endpoints)
+    assert edge_endpoints == [("counters/S001", "counters/S002")]
     # Two identical neutral distributions → cosine 1.0 → 1 edge.
     assert len(edges) == 1
-    assert edges[0]["edge_id"] == "S001--S002"
+    assert edges[0]["edge_id"] == "counters/S001--counters/S002"
     assert edges[0]["similarity"] == pytest.approx(1.0, abs=1e-6)
 
 
@@ -131,9 +135,9 @@ def test_compute_edges_skips_all_zero_and_uniform_distributions():
     real_subject = _subject("S002")
     edges = compute_edges([zero_subject, uniform_subject, real_subject])
     edge_subjects = {edge["source"] for edge in edges} | {edge["target"] for edge in edges}
-    assert "S000" not in edge_subjects
-    assert "S001" not in edge_subjects
-    assert "S002" not in edge_subjects
+    assert "counters/S000" not in edge_subjects
+    assert "counters/S001" not in edge_subjects
+    assert "counters/S002" not in edge_subjects
 
 
 def test_compute_edges_uses_lexical_id_for_edge_id():
@@ -142,9 +146,9 @@ def test_compute_edges_uses_lexical_id_for_edge_id():
         _subject("S002", cohort="counters"),
     ]
     edges = compute_edges(subjects)
-    assert edges[0]["edge_id"] == "S002--S010"
-    assert edges[0]["source"] == "S002"
-    assert edges[0]["target"] == "S010"
+    assert edges[0]["edge_id"] == "counters/S002--imaginers/S010"
+    assert edges[0]["source"] == "counters/S002"
+    assert edges[0]["target"] == "imaginers/S010"
 
 
 def test_assemble_edged_corpus_attaches_top_kin():
@@ -158,12 +162,12 @@ def test_assemble_edged_corpus_attaches_top_kin():
     enriched = assemble_edged_corpus({"schema_version": SCHEMA_VERSION, "subjects": subjects})
     validate_corpus(enriched)
     assert validate_semantics(enriched) == []
-    by_subject = {s["subject_id"]: s for s in enriched["subjects"]}
+    by_subject = {s["corpus_id"]: s for s in enriched["subjects"]}
     for subject in by_subject.values():
         assert "top_kin" in subject
         assert 0 <= len(subject["top_kin"]) <= DEFAULT_MAX_KIN
         for kin in subject["top_kin"]:
-            assert kin["subject_id"] in by_subject
+            assert kin["corpus_id"] in by_subject
             assert kin["cohort"]
             assert 0.0 <= kin["similarity"] <= 1.0
 
@@ -214,10 +218,10 @@ def test_compute_edges_rejects_invalid_kin_window():
 
 
 def test_assemble_real_corpus_kin_lists_below_cap():
-    real_path = "/home/utkarsh/Work/volnlabs/In_Memoriam_Anonymi/pipeline/corpus/out/v0.4.0/corpus.json"
-    if not __import__("os").path.exists(real_path):
+    real_path = Path("pipeline/corpus/out/v0.4.0/corpus.json")
+    if not real_path.exists():
         return
-    source = json.loads(open(real_path, encoding="utf-8").read())
+    source = json.loads(real_path.read_text(encoding="utf-8"))
     enriched = assemble_edged_corpus(source)
     for subject in enriched["subjects"]:
         assert 0 <= len(subject["top_kin"]) <= DEFAULT_MAX_KIN

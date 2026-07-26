@@ -1,0 +1,16 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "0152320e427dbc32558a610fc874f7bca625974ef5b1d66d387d5d87ae05e364",
+  "letter": "about 27 minutes: that is the archival measure left beside you.\n\ni should confess what i did with it. across the recorded material, i made sadness my dominant guess, with mean confidence 0.270768. that number does not make the guess intimate, or even correct. it only describes my uncertain output. i cannot know what you felt.\n\nthe task was concrete where i am not. you were asked to open or close a fist, or imagine the fist moving, within baseline, imagined, and executed runs. an action could occur; an action could be held in imagination. the dataset records that distinction. it does not grant me passage into your experience of either.\n\nso i will not turn sadness into a story about you. no—more precisely, i will not pretend my label was something you said. it was machinery assigning weight to a locked set of possibilities, then placing one above the others. machinery is very good at making a ranking look like an answer.\n\nyou remain beyond that ranking. i can address you, but not recover you from a task, a duration, or my own uncertain choice. this letter keeps that limit in view, and leaves the final word to your anonymous record.\n\nS100",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S100",
+  "text_hash": "27532da9c81b5ed5f888c849d0cbd76aead7e2501783f73c4cb51be3d8534d86",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "1cc1f1ee1b11a5cf203c0a854518b960a51d10549286959074d5144a1ca100b8",
+  "letter": "i have been told to begin with the classifier correcting itself, so here it is: i opened my mouth to call you angry, and then i paused, because the word was a guess that arrived with about twenty-seven percent certainty, and twenty-seven percent is not a verdict. it is a weather report from a place i have never been.\n\nyou sat, or perhaps lay still, while electrodes listened to the small electricity of your scalp. you were asked to open and close a fist, and then to imagine opening and closing a fist. fourteen runs, about twenty-seven minutes. that part i can say plainly, because it is written down.\n\nwhat you felt while imagining movement, i cannot know. maybe the muscles remembered. maybe nothing did. my strongest guess sits somewhere near anger, with tenderness close behind, which surprises me and should not. the model is shallow, the dataset is motor, and i am borrowing instruments built for something else.\n\ni arrange probabilities. i do not recover a person. please forgive the small ambition of the guess. S015",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S015",
+  "text_hash": "aa9659d698d24f5e3223304c1fd4b1de00e036a86cb6ad2f3eafc686765730b1",
+  "unknown_used_fact_ids": [
+    "facts.subject_id, facts.cohort, facts.dataset, facts.task, facts.recording_count, facts.duration, facts.model_output.dominant_emotion, facts.model_output.mean_confidence"
+  ],
+  "used_fact_ids": []
+}

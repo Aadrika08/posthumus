@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "15603717b6ef66201f1535ed31a64e68a8f1e38725b16d3efab51dfabd67a44a",
+  "letter": "The archive does not contain your words. It contains no diary, no scale, no free-text answer about your week. I want to say that first because everything else I write is built on what was left out as much as on what was kept.\n\nWhat was kept is one recording, about twenty-eight minutes long, shared under an open license. A classifier sorted the file into nine tentative categories and reached a mean confidence of around 0.247, which is low. Its dominant label is tenderness, but the full distribution is flat enough that I would not lean on any single word here. Sixty-nine segments were rejected along the way, which I mention only to mark how thin this material is. You sat with tones, sometimes standard, sometimes rare, in a task designed by someone else. Whether that was dull or strange or ordinary, I cannot say. I leave it where the archive left it, with you.\n\nsub-50",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-50",
+  "text_hash": "436ff53bbdd32968d4be4d6e7f50074d678f52c64cd3a636d09496dac69840cd",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_rejected",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

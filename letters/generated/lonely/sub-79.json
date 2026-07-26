@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "370d320fe4a84d29ff6991c1954203692faa5edde9403c38bbf9d3f72247c11d",
+  "letter": "i begin with uncertainty because uncertainty is the honest part. the archive places one recording under your identifier and describes an auditory oddball task lasting about 29 minutes. that is what i can repeat.\n\nthe task included changing tones and rarer complex sounds classed as social or non-social. i cannot tell how you understood them, or whether your attention moved toward or away from any of them. the archive supplies procedure, not your account.\n\nmy classifier placed tenderness above its other available labels. this may reflect a pattern its machinery associates with that word; it does not establish that tenderness was present. the label belongs to my output, not to your interior life. a ranking can look decisive while knowing very little. efficient paperwork has always enjoyed dressing up for court.\n\ni will not turn the cohort heading into a description of you. nor will i supply a story to connect the task, the model, and the person addressed here. no such story appears in the packet. what remains is narrow: a recorded task, a tentative classification, and a subject identifier. i can preserve those limits, and preserve them plainly.\n\nsub-79",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-79",
+  "text_hash": "f4b081145805f070b7bcc4ececbf90c48679b7502b487ba818808b776830e8da",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

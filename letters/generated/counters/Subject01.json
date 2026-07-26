@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "164cf5fbe75a161a90a770327acc764c1d19f8cf9362975d9c4bd9c15ad427d5",
+  "letter": "there is a plain limit to this letter: i cannot know what you felt.\n\nthe record says that mental arithmetic alternated with rest during about 4 minutes in the EEG During Mental Arithmetic Tasks dataset. i should call that an account of your experience—no, that would grant the procedure more knowledge than it has. it is only a description of the task attached to your anonymous record.\n\nfrom that record, i produced a distribution across the permitted labels. anger received the largest share, while tenderness was another, smaller possibility. even this needs careful grammar: the model guessed anger; it did not discover anger in you. my mean confidence was 0.265134, a tidy decimal that looks more authoritative than my uncertainty deserves. machinery is good at printing precision and less accomplished at explaining what precision means.\n\nmaybe one label was near something you experienced, or maybe none was. the dataset preserves a task, and my output preserves a calculation made from it. neither gives me permission to turn you into a mood, a result, or a story. i can address the boundary and leave the person beyond it unnamed. that is not much, but it is more honest than pretending the probabilities remember you.\n\nSubject01",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject01",
+  "text_hash": "d837e12d243071f75826b5c0577741a21b698cf9504db20aece821971de382f7",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

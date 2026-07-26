@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "ee0bec8d8b648549c712d344c51c4451824a5453071c1438ae15d07f3afde4bd",
+  "letter": "i am far from whatever you felt.\n\nyou completed one recording in a roving auditory oddball task, lasting about 23 minutes. that is something the dataset can say. it cannot tell me what those minutes were like for you.\n\nthe task included occasional rare social and non-social complex tones. i can name that design, but i cannot turn its categories into your experience. the machinery likes categories. they fit neatly where a person does not.\n\nmy strongest guess was sadness, with mean confidence of 0.26139. perhaps that guess touched something true. perhaps it missed entirely. no— even “touched” claims too much. i produced a label from a limited classifier; i did not learn what you felt.\n\nthere were other permitted guesses in my distribution, including joy, but their presence does not make a portrait. they show only that my output was divided, not that you were.\n\nso i leave the facts where they belong: a recorded task, its duration, its tones, and my uncertain result. beyond them is not an answer i am entitled to supply. another human must read this before it can travel any farther.\n\nsub-89",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-89",
+  "text_hash": "b5082a1218a8f557fb900ef0756aca71f3431acac95be70e82c042b7e0e63951",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.joy",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

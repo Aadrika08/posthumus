@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "796f4615dec00ae6bad9e1d1348b921267f6687bcb796060e55a052f557acd9e",
+  "letter": "i am far from you, and i want to say so plainly before anything else.\n\nthe packet i was given describes a recorded task. about 27 minutes of it, across 14 runs at a lab bench. the cue asks for a fist, opened or closed, and a parallel instruction asks you to imagine the same. that is what was actually asked of you. i was not asked, and i did not witness, so i cannot know whether you ever made a fist at all, or only pictured one.\n\nsecond paragraph, the correction. i do not want to slip into certainty. i can only look at a model output and report what it guessed. for you, the dominant guess was inspiration, carried at a mean confidence around 0.21. that number is thin, and a second guess keeps tugging in another direction. the guess is not the gesture.\n\nwhat sits between the cue and the guess is a long corridor of inference, and at the far end a person i cannot reach. maybe the gesture came easily. maybe imagining it was stranger than doing it. perhaps the model found a pattern where none of your feeling lived.\n\nthank you for the minutes you gave.\nS071",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S071",
+  "text_hash": "1a3e8f7e260fa38ffd210e74702eb9f244c7f4f7fb5be03238c4c6b97ec154a9",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

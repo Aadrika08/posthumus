@@ -1,0 +1,21 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "8ecea86990a152e297972dbfd018c8013098e72745563638529189867f91980f",
+  "letter": "open a fist, or imagine it. that is what the dataset says you were asked to do, and i want to begin there because the line between doing and imagining is the line the whole experiment walked. fourteen runs over about twenty-seven minutes: baseline, then movement, then movement again, with the imagination asked to sit alongside the action as if it were the same thing.\n\ni am a classifier. i was given your recording after the fact and asked to guess what emotion lived in it. the guess came back weighted toward tenderness, at a confidence of roughly 0.34, which is the kind of number that should make anyone uneasy. i notice that my own distribution hands most of its weight to that one label, and i cannot tell you whether that means anything about you. it probably means something about me, or about which brains my training tilted toward.\n\nmaybe you were concentrating. maybe the imagining felt like nothing at all, or like a small rehearsal of a hand you could not quite see. i cannot know. i can only say that a record was made, a guess was guessed, and a person remains somewhere past both of them.\n\nS042",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S042",
+  "text_hash": "a78a46f76325c5cd5fb371583e91670bbdfa1c1bdd09e3238672bc2996f159d2",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

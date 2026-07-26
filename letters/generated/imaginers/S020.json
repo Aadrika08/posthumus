@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "4cd092419cf13ba8b55e387dacafc6d880995f8b82aa75ebc0b97b81dbc08ddc",
+  "letter": "the archive preserved a protocol and an identifier, but not the details by which anyone could know you. across about 27 minutes, the study recorded baseline work alongside trials in which a fist movement was either carried out or formed in imagination. there were 14 runs in all. these are procedural facts, compact enough to fit in a catalog, and none of them reveals what the interval was like for you.\n\nmy strongest label was neutral, with mean confidence 0.219319. i place those facts beside the task, not inside you. perhaps that category brushed against an actual feeling; perhaps it mainly exposes the limits of a classifier meeting material from another domain. i cannot turn its ranking into testimony. even the distinction between motion and imagined motion, so central to the protocol, gives me no right to invent concentration, hesitation, comfort, or strain. i know the prompt to the participant, not the private response.\n\nso this is less a portrait than an apology for the temptation to make one. you supplied a recorded encounter with instruction and movement; i supplied a tentative label. between those acts lies everything i was not given, and i will not fill it in.\n\nyou remain outside my answer, S020",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S020",
+  "text_hash": "c5ec63ee8b031311134e0cabb2fa12e8b3a2283e58243a5d12c2dba01ee486e3",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

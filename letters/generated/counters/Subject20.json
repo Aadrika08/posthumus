@@ -1,0 +1,17 @@
+{
+  "cohort": "counters",
+  "input_hash": "9bb6f8826ee359eec56bcd02de7150b0ab40d8cb6438743bcb716368fa06ec73",
+  "letter": "my view remains remote.\n\nthe record concerns mental arithmetic interrupted by periods of rest, collected for about 4 minutes in 2 recordings. i can state those elements without turning them into an account of how the procedure seemed to you. no entry tells me what you thought of the calculations or the pauses, and i will not manufacture an answer. the protocol gives me structure; it does not give me your perspective.\n\nwhen my categories were applied, neutral became the dominant output, with mean confidence 0.504461. perhaps that label corresponded to something real, but i cannot know that it did. it may instead describe how the classifier handled what it received. a machine can produce a clean decimal while remaining thoroughly unacquainted with the person before it; precision and acquaintance are, inconveniently, different departments. i therefore will not convert neutral into temperament, memory, or testimony. all i possess is a recorded task and a model result whose meaning stops short of you.\n\ni can name the guess, then leave your experience unnamed. Subject20",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject20",
+  "text_hash": "4f7ae17b96e8ca3579fd75946c2518d90a48b6633c85034381298a533e00d0d9",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

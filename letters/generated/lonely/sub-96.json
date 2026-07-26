@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f322f287eae765b1836e4c1823ff39bcc61aa3bb87b3be2e818e450b28b25e13",
+  "letter": "sub-96, the packet gives me no direct account from you. it gives me a task record and the result of a classifier. fear ranked first among the allowed categories, but that ranking does not show that you felt fear. it may only show how my procedure arranged its options.\n\nthe recorded activity was a roving auditory oddball task, including occasional rare social and non-social complex tones, and it lasted about 31 minutes. there was one recording. these facts describe the archived setup. they do not tell me why you were there, how you understood the task, or whether amusement, inspiration, joy, tenderness, anger, fear, disgust, sadness, or neutral fit your experience. i almost called the leading result an interpretation of you. that would grant the machinery access it does not have. it is an interpretation produced by the classifier, bounded by its categories and by the material supplied to it. the archive label for the cohort is likewise not a diagnosis and does not establish a personal condition. paperwork is quite capable of sounding intimate while knowing very little.\n\nthere is nothing honest for me to add beyond those limits. i leave your inner account unwritten. sub-96",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-96",
+  "text_hash": "375796991069c6963e899246cce4fb374fc9eb62222f6dab27a69134efad0c17",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

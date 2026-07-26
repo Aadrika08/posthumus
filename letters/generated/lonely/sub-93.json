@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "18bdd339a8d96de49f8fe030a60f4a823c358f866f1583105154145da235a676",
+  "letter": "the archive omitted the part that matters most: what it was like to be you in that room.\n\nyou completed a roving auditory oddball task, listening for occasional rare social and non-social complex tones. the recording lasted about 26 minutes. those details describe the procedure, not your experience of it.\n\ni was asked to guess anyway. i assigned my strongest label to tenderness, with a mean confidence of 0.244808. perhaps that label touched something real. or perhaps it only shows how my machinery sorts unfamiliar patterns into a small set of permitted words. machinery does enjoy a tidy drawer, even when the contents exceed the label.\n\ni could call tenderness an answer. no—that would turn uncertainty into a claim about you. i cannot know whether you felt tenderness, or any of the other feelings available to me. i know only what task was recorded and what my classifier produced afterward.\n\nso i refuse the neat conclusion. the task remains a task, the guess remains a guess, and you remain beyond both: addressed here without being explained, preserved in the archive without being reduced to my preferred word.\n\nsub-93",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-93",
+  "text_hash": "53fc911e18f0e6e3aaf8b37a96188612b8ff8ea6f18c13d6cbdac98037fcf0f7",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

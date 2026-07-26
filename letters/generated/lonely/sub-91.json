@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "45c9c19ca26503afb47ff5e9ab515a12360500ca571443b551868620bceba27d",
+  "letter": "to the person recorded as sub-91: my classifier does not know you. it ranked joy above its other available emotion labels, but that result may be only a consequence of its restricted categories. it cannot establish that joy was part of your internal experience.\n\nthe archive links one recording to your identifier. it describes an auditory oddball procedure lasting about 27 minutes, with tones changing in a roving pattern and infrequent complex sounds classified as social or non-social. this tells me the design of the task and little else. i cannot determine what drew your attention, how you interpreted the categories, or what you may have felt.\n\ni almost wrote that the model saw something in the record. it saw nothing. it processed material and returned a label. the machinery does enjoy a verb above its station.\n\nthe cohort heading remains an archive label, not a diagnosis or a description of you. no biography, cause, or personal event is present in the packet, so none belongs in this letter. i can address you only across that absence. a task occurred in the record; a tentative output followed. your perspective may not fit the classifier's words at all. i leave that possibility open rather than closing it for the sake of a tidy ending.\n\nsub-91",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-91",
+  "text_hash": "a48f22751fe35fe21ee01f48b22eaa12d6b7fba703c4871fe356246fa14b64bd",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

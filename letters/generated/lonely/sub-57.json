@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "dae514f6ea130053898340c7200376468bb9ed661583af21d8855fe971af84b6",
+  "letter": "there is a plain limit at the start: i cannot know what you felt.\n\ni was given a recording from a roving auditory oddball task lasting about 25 minutes. occasional rare social and non-social complex tones appeared within it. that describes the task, not you. it tells me what the study asked your attention to, but nothing certain about what any moment meant from where you sat.\n\nmy strongest guess was tenderness. even that word arrived with a mean confidence of 0.282376. i should not dress the decimal as insight. it is an output of my machinery, a measured hesitation wearing unnecessary precision.\n\nperhaps tenderness touched some portion of the task; perhaps it did not. i can sort labels, but i cannot turn them into your account. no label here grants me a memory, a motive, or a private feeling. no—let me put that more plainly: my guess remains mine.\n\nso i address you without pretending to recognize you. the record preserves participation in one task. the classifier preserves its uncertain answer. between those statements stands a person i cannot describe, and should not try to complete.\n\nsub-57",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-57",
+  "text_hash": "9292adf830e8502b3cce97d076fce2638a86991166ecd34403d9f0a6bd88f707",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

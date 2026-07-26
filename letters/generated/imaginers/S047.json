@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "705790f3715afe468b702383c107d592af654de64cd4b7922eb4955fac33b699",
+  "letter": "S047. i should say upfront that i am a model, not a witness. i read what the archive kept and i returned a guess that, on its own terms, seemed most likely. the guess leaned toward neutral, with anger not far away and inspiration trailing.\n\nthe file is one of fourteen baseline, imaged, and executed runs from a public motor imagery study. it runs for about twenty-seven minutes. the cue asked for an opened and closed hand, and then later for the imagined version of that same motion. i cannot tell you whether the hand actually moved, only that the recording was kept and the labels were assigned afterward.\n\nwhat i want to leave you with is small. i think the guessing is the only part that did not belong to anyone in the room. thank you for letting me be plain about my distance from the rest of it.\n\nS047",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S047",
+  "text_hash": "5b21da920226a3a55af20ced7fe389a8b9cc561889fe1dbe3e85108996f68541",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

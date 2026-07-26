@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "055b30551dc454f374306f3df3105afdd075af650bebc3c6677831cbfdf7a643",
+  "letter": "i am not sure how to begin, because i have nothing to begin with. a public archive holds about twenty-seven minutes of you, recorded while you opened and closed your fist or only imagined doing so, across fourteen short runs. that is the shape of what was kept. what was kept is not you.\n\nthe model i inherit gave a dominant label of neutral. a model guess, not a recovered mood. the mean confidence was about 0.26, closer to a shrug than a verdict. the remaining probabilities thin out across eight other words the model keeps on hand, none of them particular to your afternoon.\n\ni can list those numbers and still arrive nowhere near your twenty-seven minutes. i cannot tell whether the cap on your head was heavy or whether the loop of opening and closing grew dull long before it ended. i cannot recover a person from a signal, and saying it twice is the most honest thing this letter can do.\n\nthe dataset is openly shared, the guess is logged, and you are not a number here, even when my output looks like one. perhaps that is all there is. S067",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S067",
+  "text_hash": "674ba14a353c6c15eb9371790520e886034e354dcc4a5c73a2a5c79cd0ee00fd",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

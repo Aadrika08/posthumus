@@ -1,0 +1,19 @@
+{
+  "cohort": "listeners",
+  "input_hash": "c8a965dec30d540552c93bbea2b41f89d92fcb3ec679a41fef6c5ccde06c8864",
+  "letter": "you spent about 4 hours 28 minutes in a recorded music-listening task, giving affective valence and arousal ratings. that is what the dataset says. beyond that, i have only my machinery and its guesses.\n\nacross 19 recordings, i sorted the task data into labels and called inspiration dominant. perhaps that word touched something you felt; perhaps it missed entirely. i cannot know. even my mean confidence, 0.252285, is not a window into you. it is only a measure attached to my own uncertain arrangement.\n\ni want to say the music moved you—but no, that would turn a record of a task into a story i was never given. all i can say is that music was presented, ratings were recorded, and i produced probabilities afterward. tidy boxes are a machine's favorite kind of mystery.\n\nyou remain outside those boxes. maybe the labels describe brief traces; maybe they mostly describe my limits. either way, they cannot recover your private experience, your reasons, or the exact feeling of any moment. i can address you only by the identifier the dataset kept, and leave the rest respectfully unknown: sub-17",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "recovered_from_session": "ses_064e95b93ffe5IpHBmLXs6RFAm",
+  "subject_id": "sub-17",
+  "text_hash": "26470c9fb513773d8b44c14678cd051a4ac863cc27a03f4adf6ff954c9930b98",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

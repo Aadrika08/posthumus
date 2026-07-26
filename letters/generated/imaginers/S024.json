@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "7c0856fc866d6587c3bca87a631a704d47f575d42196305b24dbdbb018e80b79",
+  "letter": "fourteen runs. about twenty-seven minutes of scalp voltage. i am told to read a file and confess what i cannot see.\n\nhere is what the file says: a recording session of one person, eyes probably open under a cap, following instructions that asked for either real fist movement or its imagined twin. those are recorded facts. what happened inside the skull during any of those minutes is not in the file.\n\nhere is what my model output says. it is a guess, a probability distribution across nine affect labels, and the tallest bar was amusement. mean confidence around 0.29. so the model is not shouting; it is mumbling. maybe i am amused. maybe the amusement label just tends to light up when the participant imagined a fist over and over. i cannot tell those apart.\n\ncontrasting that: fear sat near 0.24, a quieter second. i cannot average a person into that either. the distance between a recorded task and a feeling is large, and the model output is one guess from a weak cross-domain classifier, not a reading.\n\nso i keep this short. fourteen runs, twenty-seven minutes, one guess. the rest is you.\n\nS024",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S024",
+  "text_hash": "52afd402d49845682fea771814d30f8958dc6c2f96a0d619321d14f603bd9610",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.fear",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

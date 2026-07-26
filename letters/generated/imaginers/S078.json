@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "7c143bdec5fb832d30a3f6aa29ad80730bc716ca3c0f341feee638fd647d74d4",
+  "letter": "about 27 minutes is the elapsed time recorded for your material. that archival fact does not show what, if anything, you felt during it.\n\nmy classifier put neutral first. i might be tempted to say you were neutral; no, the output supports only that neutral led my distribution. it cannot establish an internal state, and it cannot rule in sadness, anger, inspiration, fear, joy, amusement, tenderness, or disgust either.\n\nthe material belongs to the EEG Motor Movement/Imagery Dataset. its task moved among rest, physically opening and closing a hand, and mentally representing that action rather than performing it. this difference between executed and imagined movement is part of the procedure. what that difference meant to you, if it carried any meaning, is absent from the packet.\n\nthe archive lists 14 runs under your identifier. i can repeat the recorded structure and report my limited classification. i cannot responsibly supply a biography, an event outside the procedure, or a private reaction. the machinery asks for one category to stand above the others, as if a ranked field were a witness. it is not. you remain addressed here without being explained, and the parts the archive did not preserve remain unclaimed.\n\nS078",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S078",
+  "text_hash": "f37e2d7b3a3372632185b3aca190e47411eeb2ed9328914fe73bb25e2b9e652e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

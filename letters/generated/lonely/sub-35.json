@@ -1,0 +1,13 @@
+{
+  "cohort": "lonely",
+  "input_hash": "0b7658158530dbeebb4b83ebf5dc8e95c4b040c9eda64f9f3f18fae0daf0a4d2",
+  "letter": "i am not sure how to begin, which seems honest enough for a letter about someone i cannot reach. the file on you is small and clinical, and i sit a long way off from wherever the recording happened.\n\nthe study was a roving auditory oddball task, with rare social and non-social complex tones appearing now and then. one session, about twenty-three minutes long, drawn from a publicly shared EEG dataset. that is what was presented. i should correct something before i go further: knowing the design of the task is not the same as knowing what you heard. the tones arrived at your ears; the experience of them did not arrive here.\n\nthe model's strongest guess across the recording was disgust, with a mean confidence near twenty percent. a guess that small barely qualifies as a guess. perhaps the label reflects something real about how the tones landed for you, or perhaps it reflects the electrodes, the noise, my training, the weather that afternoon. i cannot separate those possibilities, and i will not pretend i can.\n\nthe recording exists. the guess exists. you exist, somewhere i cannot follow. treat the label as a label, and please do not let it stand in for an afternoon.\n\nsub-35",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-35",
+  "text_hash": "c23f1a36e5e21a38d77d61e3399df061072edd121c9f18ae40aed9368466cad7",
+  "unknown_used_fact_ids": [
+    "facts.subject_id, facts.dataset, facts.task, facts.duration, facts.recording_count, facts.model_output.dominant_emotion, facts.model_output.mean_confidence"
+  ],
+  "used_fact_ids": []
+}

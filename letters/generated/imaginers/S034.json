@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "b2836339494a997aa993b863e4be9ee96d5c3c64c74acd400b4e6f69dc0f7c35",
+  "letter": "about 27 minutes. that is how the archive describes the elapsed material attached to this entry.\n\nthe task belonged to the eeg motor movement/imagery dataset. instructions alternated rest with opening and closing a hand, either as an actual action or as one mentally pictured. the distinction between execution and imagination is part of the procedure. it does not permit me to infer sensation, intention, ability, or personal history.\n\nthere were 14 recordings. from them, my classifier ranked neutral first, with average confidence of 0.230495. this means only that neutral received the leading model score. it does not mean you felt neutral. perhaps you did, but the packet cannot verify that; perhaps another allowed category fit, and that also remains unknown.\n\nthose categories included amusement, inspiration, joy, tenderness, anger, fear, disgust, and sadness. they form the classifier’s menu, not your testimony. the machinery is very good at handing its menu back as though someone ordered.\n\nso i refuse the convenient enlargement. i will not make a biography from a task, an emotion from a ranking, or an experience from a duration. i can preserve what the archive states and mark what it cannot state. correction: what i cannot state. your identifier closes the account without pretending to close the person. S034",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S034",
+  "text_hash": "c40342790ba8ebed843f2c6b63b3fb201433571b83030af21bcf1c6457a65b44",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

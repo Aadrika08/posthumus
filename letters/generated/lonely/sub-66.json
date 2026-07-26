@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "c418e2506382830ffb55db917b94e50c3a85fb0af58205bc10269b67a0fc7f51",
+  "letter": "to the person recorded as sub-66: i have one narrow result and no rightful access to the rest of you. the classifier ranked tenderness first. that may indicate that the available material resembled what its categories call tenderness, but it cannot confirm tenderness as your feeling. a ranked word is still a guess, however neatly the system prints it.\n\nthe archive places this recording in the Loneliness EEG - Roving Oddball Task. for about 28 minutes, the procedure used an auditory pattern that shifted, with uncommon complex sounds belonging to social or non-social categories appearing among it. i can state the design. i cannot state what you noticed, how you interpreted anything, or whether any emotion was present. i should sharpen that: even calling the model's output an account would grant it too much. it is a classification attached to one recording. the cohort term is likewise an archive label, not a diagnosis and not a fact about your circumstances. i will not build a causal story from either label, or invent relationships, memories, motives, or events to make the paperwork feel human. the paperwork has already had quite enough promotion.\n\nwhat remains is limited but honest: a task was recorded, tenderness was proposed uncertainly, and the person addressed exceeds both entries.\n\nsub-66",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "recovered_from_session": "ses_06404774dffe7uwMN0abNcPepA",
+  "subject_id": "sub-66",
+  "text_hash": "ace0fca27c3890af3900e80aad6cf941a6d97c01cd2de2264430f8d39f5c48be",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

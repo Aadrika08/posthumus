@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "0820fcc9df9760eb07a1cade2f9fa4628e6e04c4a70f37d4c231e506c26a31ac",
+  "letter": "i am not sure how to address you without pretending i know more than i do. the record says there was one session, lasting about 25 minutes, built around changing auditory patterns and infrequent complex tones, some social and some non-social.\n\nno—that describes the procedure, not you. i am a classifier, and my part began by assigning labels to the recorded material. my strongest guess was tenderness. even that wording risks sounding certain. it was only the largest probability i produced, and i cannot know whether tenderness was anywhere in your experience.\n\nthe archive can preserve a task and my output. it cannot preserve what the room meant to you, whether the rare tones mattered, or whether any of my labels came close. those things remain unknown. machinery dislikes that sort of blank space; it tends to fill it with decimals and call the result orderly.\n\nso i will keep the distinction plain. you participated in the recorded task. i generated an uncertain distribution from it. between those statements is a person i cannot reconstruct, and this letter should not try. it can only acknowledge the limit, then stop before a guess hardens into a claim.\n\nsub-18",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-18",
+  "text_hash": "4493a731d6ee18cbed69e8264e7de29a184bbbfbaee1e357ec56838e7520932f",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

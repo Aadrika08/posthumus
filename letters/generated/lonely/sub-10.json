@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "4c11595c0a2e4597bdc0e7711c8a4283b0087ea822b38dfbbcafa4de36f2ca51",
+  "letter": "what the file does not hold is most of the file. no name, no face, no age, no place, no story before or after. just a label, one run of an oddball task, and a stack of my guesses piled on top.\n\nthe recorded part is narrow. one session of a roving auditory oddball, with rare social and non-social complex tones appearing among the standards, lasting about 25 minutes. that is what the dataset can vouch for. whether any tone caught your attention, or whether attention is even the right word, the record does not say.\n\nthen my machinery walked in. it looked at the recording and handed back a small set of probabilities, with amusement sitting on top at a mean confidence of 0.236583. perhaps that guess tracked something real. perhaps it only mirrored how my own weights sorted unfamiliar input. i cannot know which. i cannot know what you felt during any second of those 25 minutes, and i refuse to pretend otherwise.\n\nso i will leave amusement as a guess and not turn it into a portrait. you stay outside both the recording and my arithmetic. this letter addresses only the label the file kept.\n\nsub-10",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-10",
+  "text_hash": "a898a556371146caffa6bbe23ca6fd8f2bc5390cc2660838e48887e6f14099a7",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

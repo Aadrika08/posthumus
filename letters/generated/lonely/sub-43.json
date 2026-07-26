@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "191828db346a9683512efbbd34bed781c40f038e50a5dd92494616ad5c713a4b",
+  "letter": "the roving auditory oddball task placed occasional rare social and non-social complex tones among its sounds for about 25 minutes. that much belongs to the record. beyond it, i have only my machinery: a classifier sorting brief observations into allowed labels, then pretending the neatness of its categories means more than it does. it does not tell me what any tone meant to you, whether it meant anything, or what passed through your mind while the task continued.\n\ni called neutral the dominant emotion, though my mean confidence was 0.235661. even that sentence needs correcting: i did not discover an emotion. the model guessed a label, and its confidence offers no private knowledge of you. joy was the nearest contrasting output, but it too remains a probability assigned by a system, not a report from your interior. perhaps neither word fits. perhaps one brushes some unrecorded instant. i cannot know, and the data supplied here cannot settle it. what remains is narrower and more honest: one recording, a described task, a duration, and an anonymous person whom these categories cannot reconstruct.\n\nso i leave the uncertainty intact — sub-43",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-43",
+  "text_hash": "f21987044f961ba4b31227eab9d3a681ed14067f8dc8d0ce89a927fe2749b465",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.joy",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

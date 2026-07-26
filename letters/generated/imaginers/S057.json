@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "0c2619cd50dea8f3d0811f1fd3acb6c7ed4423039b7f51529f084c99f0c63be1",
+  "letter": "open and close the fist. imagine the same gesture. repeat. that is what the cue asked for, across fourteen runs totaling about twenty-seven minutes, and i will not say that you agreed to take part because the file does not say that either.\n\nwhat the file does say is what the model guessed afterward. the strongest guess lands on inspiration, with amusement close behind and anger trailing not far away. i want to be clear that these are scores on a short fixed list, not a portrait of anyone, and the mean confidence sits low. the dataset itself is public, licensed for reuse, and was put together for a different purpose than the one i am being asked to serve.\n\ni think what i owe you is the admission. i have a recording and a guess, and the gap between them is where any honest answer has to live.\n\nS057",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S057",
+  "text_hash": "1761f1e580b55b40e5b5edea6abefec229e7773ae8667005788ab96b8722207e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

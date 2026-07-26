@@ -1,0 +1,18 @@
+{
+  "cohort": "listeners",
+  "input_hash": "80984b9ef8514dd3873ea06add2691eebfafc5539a3b32a73f04e8fba8a04b1b",
+  "letter": "i should correct myself: i called anger the strongest answer, but an answer is not a feeling. it was only my dominant guess, assembled with a mean confidence of 0.26346. the machinery likes a label even when the label should hesitate.\n\nyou were recorded across 22 sessions in a music-listening task involving affective valence and arousal ratings. the total duration was about 6 hours 5 minutes, across four MIdAS snapshots. these details describe the study's arrangement. they do not tell me what any passage of music meant to you, or whether my guess came near anything you felt.\n\ni cannot know that. perhaps the ratings held distinctions my categories flattened. maybe nothing in my vocabulary deserves to stand in for your experience. i can say only that data entered a classifier and probabilities came out; the person addressed here remains beyond that procedure.\n\nso i am writing not to name you from a result, but to return the result to its proper size. it is a tentative mark made by a limited model. you are the anonymous participant it cannot reconstruct, even while it addresses you directly: sub-10",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-10",
+  "text_hash": "5ac9a7734598c47b916b06f50ee317a77a8350d7e0a2d7255d4efdf9a12fee0d",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

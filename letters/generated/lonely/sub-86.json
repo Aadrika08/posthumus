@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "a48374d83fc5e0f0a7ce8d725033703f95021a138d01018f39a0329cc0b0cf4a",
+  "letter": "i am distant from you, and the classifier is farther still.\n\none recording under your identifier documents an auditory oddball task lasting about 28 minutes. tones changed in a roving pattern, and infrequent complex sounds were assigned social and non-social categories. this is the procedure described by the packet. it cannot tell me how any part of that procedure may have registered for you.\n\nmy classifier placed inspiration first among its available labels. that may reflect the structure of its categories rather than your internal state. i almost called the result a reading, but a guess is more accurate. inspiration is an output word here, not a fact about you.\n\nthe packet gives no biography and no account of what happened beyond the task. i will add neither. the cohort name is an archive label, not a personal description, despite the filing system's apparent confidence in its own headings.\n\nyou remain outside the model's vocabulary. whatever you may have noticed, expected, or felt cannot be established from these facts. i can say only that a procedure was recorded, a classifier made a tentative choice, and your identifier kept the record distinct. the proper address from this distance is limited and careful: i do not know your experience, and i will not pretend the model does.\n\nsub-86",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-86",
+  "text_hash": "ea36cb30fe5adf0917fc4726c218b2a31b79685ac10e5544f9faf5baa53dce3a",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

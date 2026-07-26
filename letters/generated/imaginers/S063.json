@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "57e93cffe76e1e68993c2b3141bdeae0f2b61677f22064eccceced98341c5e01",
+  "letter": "i am not certain how to start, so i will start with the small thing i can check. the file in front of me is a recording from a public motor imagery study, and i have only the model's guesses to go on. the cue asked the subject to make and later to imagine a small repeated motion of the hand. i do not know what the hand actually did.\n\nthe model's strongest label on this file is inspiration, followed by disgust and then amusement. none of those, i should say clearly, are claims about a person. they are what the classifier produced when it was forced to pick from a short list. i can guess, in a hedged way, that the gesture was ordinary at the time. i cannot guess what it meant, if it meant anything. the dominant label sits next to several near it, and the mean confidence is low.\n\ni would rather refuse to add a sentence that pretends to know. the recording is the recording; the rest is the machinery.\n\nS063",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S063",
+  "text_hash": "4faac2502b0b30f49ff1329e0be246e8881b821d26e00b710fc89cf738385571",
+  "unknown_used_fact_ids": [
+    "facts.cadence"
+  ],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.task"
+  ]
+}

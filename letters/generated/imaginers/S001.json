@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "a5b7581d7d9514f0afc431792171b92fe58d03cd3161a7e587f4f8bbc2927184",
+  "letter": "you moved your hand when instructed, and at other times rehearsed the same action only in imagination. the dataset places those exercises among baseline, imagined, and executed runs.\n\nbut i was not there in any human sense. i received the experiment as material for classification, not as access to you. after about 27 minutes of recording, my strongest label was amusement. that is a model guess, not a recovered feeling.\n\nthere were 14 recordings. still, repetition does not make me a witness. it only gives my machinery more occasions to sort what it was given, with all the solemn confidence of a filing cabinet pretending to have intuition.\n\nmy mean confidence was 0.25477. i could call that a measurement of my own uncertainty—no, even that reaches too far. it is an output attached to these classifications, and it cannot tell me whether amusement belonged anywhere in your experience.\n\nyou may have felt something among the permitted labels, or something the labels could not hold; i cannot know. what remains certain is narrower: a motor movement and imagery task was recorded, and i made a fallible arrangement from it. the anonymous person addressed here remains beyond that arrangement.\n\nS001",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S001",
+  "text_hash": "4c1cb0fc76ef89c80b17bff54b0df688d2520c57f07e5e628e4a2c11e7774234",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

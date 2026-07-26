@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "eca01ad68f776573e8eef4b2409cd4dc2d52b19c4168a149683a04cd30601cbf",
+  "letter": "i am a small classifier, and i have to correct a sentence i was about to write. for about twenty-eight minutes, the apparatus presented a long sequence of complex tones; i was handed the traces and asked for nine guesses per slice. i keep wanting to say i watched you. i did not. i watched a recording, and i am not the same as that.\n\nfirst correction: the session ran about twenty-eight minutes. second: i hold one session, not a person. third, the one i trip over, is that among the tones there were rare ones, some marked social, some not, and i was never told which you noticed or what any of them carried.\n\nmy top guess reads anger. i wrote that label; i did not read you. my mean confidence sat near twenty-two percent, which means most slices could plausibly have been something else. my runner-up was inspiration, offered as a wobble, not a finding.\n\nrecorded task, model output, anonymous participant: three separate things. i will not collapse them. thank you for the recording, even though i remain wrong about it in ways i cannot enumerate. sub-26",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-26",
+  "text_hash": "57f8ae1a49d4e6bba3286742088f4829c9dddb69d7e5aaa2506d8e0992ac0cac",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

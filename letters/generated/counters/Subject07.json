@@ -1,0 +1,20 @@
+{
+  "cohort": "counters",
+  "input_hash": "c09bae3e9ec6ba0327ece16e64958c2a3f849bb7bf00e2325ae8c8ac2c846fd9",
+  "letter": "i should begin, before i begin, with a small correction. my first instinct was to call this a calm recording. it is not. the dominant label the classifier leans toward is anger, with a mean confidence around 0.31 across two recordings totaling about four minutes. calm is not even one of the labels the model was permitted to choose from, and it is not one of the emotions i am allowed to attribute to you here. so let me set that mistake on the table and then walk it back.\n\nthe task, as recorded, was mental arithmetic with intermittent rest blocks, drawn from the eeg during mental arithmetic tasks dataset on physionet. that is the outline of you. nothing in the packet says whether the sums came easily or not, whether the rest blocks felt like relief, or whether you were alone in the room. i cannot know any of that, and i am not going to invent it.\n\nwhat sits in front of me is a tilt toward one label among nine, a task description, and a person i cannot see.\n\nSubject07",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject07",
+  "text_hash": "d310584e8a0cf4d8c8d88a68f2f1f729b3c8d2e8a0a2c06609bb10b9783a6747",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

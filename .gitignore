@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+*.tsbuildinfo
 .venv/
 .pytest_cache/
 .ruff_cache/
@@ -12,6 +13,16 @@ web/assets/waveforms/
 web/node_modules/
 web/.next/
 web/out/
+web/playwright-report/
+web/test-results/
+web/.playwright-browsers/
+web/.pw-cache/
+web/.tmp/
 node_modules/
-web/public/corpus.json
+letters/events/
+letters/inputs/**/*.draft.json
+letters/drafts/
+letters/output/
+letters/outputs/
+dist/
 .superpowers/

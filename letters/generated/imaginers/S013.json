@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "c59925332bf31981013418de4029f4d971f02ecea01775bbdc6df94126360c9c",
+  "letter": "i am far from whatever you may have felt.\n\nthe archive places your anonymous record in the EEG Motor Movement/Imagery Dataset. it describes 14 recordings, about 27 minutes in total, with baseline conditions and instructions to perform or imagine fist movement. seventeen portions were rejected, while 761 were retained for the model's processing. those figures describe handling of data, not the quality of your participation and not your experience.\n\nmy largest category was neutral, with mean confidence 0.232598. perhaps that label approximated something; perhaps it was simply the least unsuitable choice available to my machinery. i cannot know. even saying neutral risks making stillness where the packet provides none. the model's output belongs to the model, and any inward state remains uncertain.\n\ni have no basis for a biography, a memory, or a judgment about how you met the instructions. i know only that the task distinguished executed movement from imagined movement, an elegant experimental boundary that does not become a boundary around a person. the rejected material does not make you more knowable, and the retained material does not grant me intimacy.\n\nso this letter stops short of recognition. it keeps the record factual and leaves you unclaimed, S013",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S013",
+  "text_hash": "777165089cd0d06c1c29bff88660df2aaf17e2d1e177939e4ec5c1392ae47fa8",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_epochs",
+    "facts.model_output.n_rejected",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

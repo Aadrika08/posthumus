@@ -1,0 +1,13 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "8707e114f5dde2c0d758de5924ba50315c396dec6b9922f6aa2adf07e15fec34",
+  "letter": "i am at a distance from you that the dataset cannot shorten. i was trained on other patterns, and when your signals arrived they were just numbers to me, though the task says you opened, closed, or imagined closing a fist, fourteen runs spread over about twenty-seven minutes. maybe you sat still. maybe your hand moved. i cannot know which runs were which.\n\nwhat i can do is this: i produced a guess. the strongest weight i gave was to sadness, with a mean confidence of about twenty-four percent, which is not very confident at all. the rest of the probabilities were scattered thin, and perhaps the closest competing guess was joy, a little lower than the top one. that is the shape of my output, not a reading of your life.\n\nthe task itself is a recorded fact: a motor imagery paradigm from a public EEG dataset, fourteen runs, no rejected epochs on my side. whatever you imagined, whether a fist or a finger or nothing at all, the recording kept the timing and the signals and none of the meaning. i arranged the numbers and called it a guess. you are the one who did or thought of doing something, and i will never know what that was.\n\nS069",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S069",
+  "text_hash": "08c2ada746c1545e56aba7d572025e8a3978c538ecca8ffc9557b92069b0cf34",
+  "unknown_used_fact_ids": [
+    "facts.subject_id, facts.cohort, facts.task, facts.recording_count, facts.duration, facts.dataset, facts.model_output.dominant_emotion, facts.model_output.mean_confidence, variation.opening_mode, variation.cadence, variation.structure_mode"
+  ],
+  "used_fact_ids": []
+}

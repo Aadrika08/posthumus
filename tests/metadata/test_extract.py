@@ -128,6 +128,7 @@ def test_aggregate_subject_combines_distributions_by_epoch_weight():
         cohort="counters",
         predictions=[pred_a, pred_b],
         source_recordings=["Subject00_1", "Subject00_2"],
+        source_durations_seconds=[60.0, 60.0],
     )
     assert profile.recording_count == 2
     assert profile.epoch_coverage_total == 30
@@ -149,6 +150,8 @@ def test_aggregate_subject_combines_distributions_by_epoch_weight():
     assert abs(sum(profile.distribution.values()) - 1.0) < 1e-6
     assert profile.dominant_emotion() == "joy"
     assert profile.source_recordings == ("Subject00_1", "Subject00_2")
+    assert profile.duration_seconds == 120.0
+    assert profile.highest_confidence_moment["recording_id"] == "Subject00_1"
 
 
 def test_aggregate_subject_skips_recordings_with_no_retained_epochs():
@@ -159,9 +162,10 @@ def test_aggregate_subject_skips_recordings_with_no_retained_epochs():
         cohort="imaginers",
         predictions=[pred_empty, pred_good],
         source_recordings=["S001R10", "S001R11"],
+        source_durations_seconds=[60.0, 60.0],
     )
     assert profile.recording_count == 1
-    assert profile.source_recordings == ("S001R10", "S001R11")
+    assert profile.source_recordings == ("S001R11",)
 
 
 def test_aggregate_subject_raises_when_no_usable_recording():
@@ -170,7 +174,8 @@ def test_aggregate_subject_raises_when_no_usable_recording():
             subject_id="x",
             cohort="listeners",
             predictions=[_prediction(epochs=0)],
-            source_recordings=[],
+            source_recordings=["run-1"],
+            source_durations_seconds=[60.0],
         )
 
 
@@ -206,11 +211,13 @@ def test_subject_dict_renders_schema_valid_subject():
             "emotion": "neutral",
             "confidence": 0.8,
             "t_seconds": 12.0,
+            "recording_id": "ds002722/sub-01/eeg/sub-01_task-run1_eeg",
         },
         lowest_confidence_moment={
             "emotion": "fear",
             "confidence": 0.11,
             "t_seconds": 300.0,
+            "recording_id": "ds002722/sub-01/eeg/sub-01_task-run1_eeg",
         },
         source_recordings=("ds002722/sub-01/eeg/sub-01_task-run1_eeg",),
     )
@@ -219,7 +226,7 @@ def test_subject_dict_renders_schema_valid_subject():
     )
     from pipeline.corpus.validator import validate_corpus, validate_semantics
 
-    document = {"schema_version": "1.0.0", "subjects": [subject], "edges": []}
+    document = {"schema_version": "1.1.0", "subjects": [subject], "edges": []}
     validate_corpus(document)
     assert validate_semantics(document) == []
     assert subject["provenance"]["source_recordings"][0].startswith("ds002722/")

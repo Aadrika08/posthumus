@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "bc5526a6e401a34b4fb0cd5a78645ca416984ac70452073aeb26cc81760485c2",
+  "letter": "you, sub-77, sat in a chair for about twenty-eight minutes while a sequence of tones arrived. that part is what i have. the rest is a small machine leaning toward guesses.\n\nthe envelope that was placed on your head listened to the air around your scalp. it did not listen to you. i want to mark that, because it is easy to forget. a recording is a transcript of voltage, not a transcript of a person, and a probability is not a confession.\n\nthe classifier thought amusement was the most likely thing, with a mean confidence near twenty-three percent. i should not call that amusement. i should call it the model's best guess, made while staring at numbers taken from the sound oddball task. maybe it learned something about the paradigm. maybe it learned nothing about you. i cannot tell which.\n\ni looked at the second highest score and it was tenderness, which feels strange to write about a stranger. i will not pretend to know whether you felt anything close. the dataset is one recording of a strange laboratory evening. what you carried in or out of the room is yours, and the model never saw it.\n\nsub-77",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-77",
+  "text_hash": "8af6eb93e573838b33c88163b07e096efc015ab1de1032cbda1782625c9583c0",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

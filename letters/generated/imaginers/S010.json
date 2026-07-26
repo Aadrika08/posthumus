@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "b052b8d2f4be2f14bf48eb6d5f8bcd95eb036ced91866d1fd91243c779b0c1d5",
+  "letter": "about 27 minutes were preserved for this subject in the archive.\n\nwithin that time, the recorded procedure alternated baseline conditions with actual and imagined fist movement across 14 recordings. that describes the design. it does not tell me how the distinction appeared from your side, or whether it carried any importance beyond the instruction.\n\ni called neutral the dominant emotion. yet my mean confidence was 0.223918, and a label produced at that confidence cannot speak on your behalf. perhaps neutral is only the category that survived my uncertainty by a narrow margin. i cannot know whether you felt it, rejected it, or experienced something my available names could not hold.\n\nthe material belongs to the EEG Motor Movement/Imagery Dataset. i can cite that fact; i cannot use it to recover a private moment. the study recorded a hand moving and a hand imagined moving—or, more precisely, recorded activity during instructions concerning those acts. my later classification was another layer, not a revelation.\n\nso i address you without pretending recognition. the archive supplies duration, task, and identifier. i supply a fallible guess. whatever was inward remained yours, beyond what these records establish and beyond what i should claim, S010",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S010",
+  "text_hash": "9c19db3c40f9a0d374416dfca2272da6758cb414e38292b5a5da717b552c8eb1",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

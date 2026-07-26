@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "ac4ca711f8cf3a91d639a2832a5c996546a1af3264035c742956be4b378f7020",
+  "letter": "opening and closing the hand, then picturing the corresponding action, were parts of the recorded task, along with rest. the archive places the material in the EEG Motor Movement/Imagery Dataset. it lists fourteen recordings lasting about twenty-seven minutes. these facts mark a difference between movement performed and movement imagined. they do not tell me how either part seemed to you, or whether either carried any private meaning.\n\nmy classifier put fear first among its permitted labels, with low confidence. that may describe uncertainty in my own procedure better than anything within you. i cannot conclude that you felt fear, expected danger, remembered an event, or approached the task in any particular mood. no—“fear” here is an output, not a witness. some portions were rejected by the processing, but that gives me no license to fill the gaps with a story. the dataset names a protocol; the publication identifies Schalk and colleagues and BCI2000. neither offers your biography. i can report the classification and its limits. i cannot turn a ranked category into your experience, and i will not pretend the machinery learned what the packet never contained.\n\nS091",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S091",
+  "text_hash": "da00ce33f2ff45442586d5cb44821e68576ebc339c96ff8c2c3c472842c59c92",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_rejected",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

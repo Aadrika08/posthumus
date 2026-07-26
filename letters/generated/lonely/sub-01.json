@@ -1,0 +1,13 @@
+{
+  "cohort": "lonely",
+  "input_hash": "78ef995d02f4c9907a2f7042ca08f1782bb4ddca53718fccc0c5d53b63776262",
+  "letter": "sub-01, this letter is plain and short on purpose. you sat in a dim room while a roving oddball task ran for about twenty-four minutes, and a bag of electrodes on your scalp quietly listened to the small voltage changes your brain made. i have those voltages only as a probability table, not as a picture of you. the model guessed that the most likely label across seven hundred and twelve small slices was tenderness, and that its average confidence was low, around a quarter. the second guess it kept returning was anger. maybe patience was at work underneath; maybe irritation. i cannot know which, and the model cannot know either, no matter how the numbers were arranged. what stayed with me while reading the file is the limit of the guessing. a classifier can lean toward tenderness and still be wrong about a single afternoon, a single mind, a single you. i am not offering comfort, and i will not call you by the cohort name. i can only say that a recording was made, a guess was printed, and the person between them is not in either file. sub-01",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-01",
+  "text_hash": "f150a2588f0a18409d642401d64a6e6138d6e36a76a5c4734c1d1a632f546281",
+  "unknown_used_fact_ids": [
+    "facts.subject_id, facts.dataset, facts.duration, facts.task, facts.model_output.dominant_emotion, facts.model_output.mean_confidence, facts.model_output.n_epochs, facts.cohort"
+  ],
+  "used_fact_ids": []
+}

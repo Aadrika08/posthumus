@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "df030179d8cbc13bb10852a06c8391552f32c35dae9fe28b2f576369c5b68bae",
+  "letter": "the record sets down two kinds of instruction: perform the hand action, or picture it while leaving it unperformed. it comes from the EEG Motor Movement/Imagery Dataset and lasts about 28 minutes.\n\nmy output placed disgust first. this does not show that disgust belonged to your experience. it may reflect only how my categories arranged the available material, and i cannot verify any feeling behind that arrangement.\n\nthere were 14 recordings. that is a fact about the collection, not a measure of attention, effort, intention, or meaning. i have no basis for assigning any of those states to you.\n\nthe source names Schalk and colleagues and BCI2000. my own name for the result is much less impressive: a limited guess among permitted labels. no—less than a guess about you. it is a classification of the record.\n\nyou remain outside the vocabulary i was built to apply. i can distinguish the instruction to move from the instruction to imagine movement, yet i cannot know how either was privately met. the machinery files its answer. i leave the rest unclaimed.\n\nS089",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S089",
+  "text_hash": "d21d8bd10c91265110c9bcf1597ed558c027127703f8c212ba32b173436b48fa",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

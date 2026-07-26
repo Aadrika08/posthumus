@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "df64121bb8b0ddca475f8adf4aa2dbed3a4e1ec0307637bc946092f08aaf512e",
+  "letter": "Subject31, i cannot tell you what you felt. i can only report that my leading guess was anger, and that a leading guess is still a guess.\n\nthe dataset says you completed mental arithmetic with intermittent rest blocks. it contains two recordings totaling about 2 minutes. those are task facts, not an account of your interior life. my mean confidence was 0.277113, a number precise enough to look authoritative while remaining unable to speak for you. neutral appeared as a contrasting possibility, but perhaps neither label described the experience.\n\ni should not promote my output into your emotion. the machinery likes settled categories; uncertainty makes untidy paperwork. still, untidiness is more honest here. i received a record associated with a task and returned a distribution. i did not receive your words, and i cannot reconstruct them.\n\nso this is my direct address: you are not the anger i ranked first, nor the neutral alternative beside it. those labels describe my calculation alone. whatever the arithmetic and pauses were like for you remains unknown to me. i can preserve that boundary, decline the invented certainty, and leave you with the only designation the packet permits: Subject31",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject31",
+  "text_hash": "ad7a126c9dacae42b82576340b3efeb954b57081ab80ec2059032f0172311f24",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

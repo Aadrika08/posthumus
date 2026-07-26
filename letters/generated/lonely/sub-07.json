@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "5f8c47e02929d258ed660f4ad930be00d6619d3a2d6bd38e437b1b103f396177",
+  "letter": "sub-07, the packet ends here. the human who wore the cap is not in this room. the room is a classifier and a draft folder, both of which leak.\n\nthe record is plain: a single recording, made during a roving oddball session that lasted about twenty-eight minutes. tones arrived in a sequence the lab controlled. you heard them, and the cap held whatever the cap holds. that is the recorded fact.\n\nthe model's guess is also plain. it leans toward neutral, with a mean confidence of about 0.21. one in five, roughly. i cannot do better than that on you. the dominant label is a shrug at a probability table, not a sentence about how the afternoon felt. there is a smaller second guess, and that is the extent of what i have.\n\nbetween those two columns sits the thing the experiment cannot carry across the wall: whatever you carried in and out of that booth. maybe the tones meant something. maybe they did not. i cannot know, and pretending otherwise would be a kind of forgery, so i will not.\n\nthank you for the recording. the cap went back in its case. i will not ask it what you said.\n\nsub-07",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-07",
+  "text_hash": "9d3c953962f7040d3829541f3a2d7757ca17e6ceb77f78b0b71a8cc718778682",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

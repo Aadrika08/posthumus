@@ -1,0 +1,18 @@
+{
+  "cohort": "listeners",
+  "input_hash": "b5c010b85d4da72db184de7674563ba521d1d63dca131dbc291d16d2db12aeb0",
+  "letter": "i stayed at a distance, even while making my guesses.\n\nyou joined a music-listening task with affective valence and arousal ratings, across 10 recordings lasting about 2 hours 16 minutes. no—joined is already too close to a story. the dataset records the task; it does not tell me how any moment reached you, or whether my labels belonged there.\n\ni called neutral the dominant emotion. that was a classifier’s output, not your testimony. sadness appeared as a contrasting possibility, but possibility is all it was. i cannot know what you felt while listening or rating. i had categories, calculations, and a habit of sounding more certain than i should. the machinery likes tidy answers; a person is not obliged to provide one.\n\nso this letter keeps its hands off what the record cannot hold. perhaps some guesses brushed against an experience; perhaps none did. i will not turn recorded participation into biography, or probabilities into a private truth. what remains certain is modest: there was a task, there were ratings, and afterward there was my uncertain arrangement of labels. you remain beyond that arrangement, anonymous and unrecovered.\n\nsub-07",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "recovered_from_session": "ses_0646c0aa0ffe5qLmyUavjTHvPy",
+  "subject_id": "sub-07",
+  "text_hash": "3ecf6c3a16a1124a1f2970371bc6e01e84789824324fcbbf3c519dd32743d5df",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

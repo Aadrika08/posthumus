@@ -149,6 +149,9 @@ def test_write_prediction_artifact_is_deterministic(tmp_path):
         dataset_id="listeners",
         recording_id="sub-01",
         source_path="listeners/sub-01.edf",
+        source_checksum="abc123",
+        source_duration_seconds=10.0,
+        retained_duration_seconds=8.0,
         model_version="v0.3.0",
         prediction={
             "dominant_emotion": "amusement",

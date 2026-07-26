@@ -1,0 +1,65 @@
+{
+  "contract": {
+    "allowed_emotions": [
+      "amusement",
+      "inspiration",
+      "joy",
+      "tenderness",
+      "anger",
+      "fear",
+      "disgust",
+      "sadness",
+      "neutral"
+    ],
+    "output": {
+      "required_keys": [
+        "subject_id",
+        "letter",
+        "used_fact_ids"
+      ],
+      "type": "json"
+    },
+    "prompt_version": "v1",
+    "voice_version": "v1",
+    "word_count": {
+      "maximum": 220,
+      "minimum": 150
+    }
+  },
+  "facts": {
+    "citation": {
+      "dataset_url": "https://openneuro.org/datasets/ds007827/versions/1.0.0",
+      "license": "CC BY 4.0",
+      "publication": "Bathelt et al., Loneliness EEG — OpenNeuro ds007827"
+    },
+    "cohort": "lonely",
+    "dataset": "Loneliness EEG - Roving Oddball Task",
+    "duration": "about 32 minutes",
+    "model_output": {
+      "distribution": {
+        "amusement": 0.081594,
+        "anger": 0.082823,
+        "disgust": 0.090343,
+        "fear": 0.094166,
+        "inspiration": 0.121367,
+        "joy": 0.081886,
+        "neutral": 0.10638,
+        "sadness": 0.115754,
+        "tenderness": 0.225687
+      },
+      "dominant_emotion": "tenderness",
+      "mean_confidence": 0.274842,
+      "n_epochs": 942,
+      "n_rejected": 6
+    },
+    "recording_count": 1,
+    "subject_id": "sub-29",
+    "task": "roving auditory oddball with occasional rare social/non-social complex tones (OpenNeuro ds007827)"
+  },
+  "input_hash": "9732457b8e52872801c99cc9feea930be2814dc71604780d071327a934780264",
+  "variation": {
+    "cadence": "flowing",
+    "opening_mode": "begin with a direct address that is not 'dear participant' or 'dear listener'",
+    "structure_mode": "four short paragraphs; correction in the second"
+  }
+}

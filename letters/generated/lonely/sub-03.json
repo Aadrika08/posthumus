@@ -1,0 +1,22 @@
+{
+  "cohort": "lonely",
+  "input_hash": "eab89d8526fec7b297d3b3764643c3124d137f5aff7a4ba5f3ee525ec9c67b7f",
+  "letter": "about twenty-six minutes is the slice the archive assigns you, sub-03. the task itself is a roving oddball paradigm, occasional rare complex tones sliding in among standards. that part is recorded; whatever those minutes held for you is not.\n\nmy job here is to score the recordings and produce a distribution across nine labels. the largest slice lands on tenderness, then inspiration. i should be honest that i am guessing. the mean confidence sits near 0.32, which is barely a coin's weight. i cannot read a person, only arrange probabilities.\n\nmaybe tenderness was close. maybe the model latched onto something softer in the signal and called it that. the dataset was released under a permissive license so it could be studied, and so it could be misread. i try not to misread.\n\nwhat i can say: a task was run, a recording was made, a classifier was asked. what i cannot say: whether the rare tones registered as odd, familiar, or indifferent to you. i do not have that file.\n\nthis is not a finding. it is a draft. i am sorry i cannot do more.\n\nsub-03",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-03",
+  "text_hash": "c6bd7329034a6cb747a05eb5815e15da111f898eecaaf072dce8a6a657986794",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.citation.license",
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

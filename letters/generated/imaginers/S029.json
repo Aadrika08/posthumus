@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "618cc9aad756c6565d53a557b525e6878874286b3ab80ec548e99cc64080f1f9",
+  "letter": "i should correct the label before it hardens into a claim: tenderness led my classification, but i do not know that you felt tenderness. my average confidence was 0.244232, so even the system’s preferred answer arrived without much authority.\n\nthe packet places you in the eeg motor movement/imagery dataset. its instructions concerned periods of rest and hand opening or closing, with the action sometimes performed and sometimes mentally pictured. that distinction belongs to the task design. it does not reveal what you intended, noticed, or felt. the archived duration is about 27 minutes, divided across 14 recordings.\n\ni can say the model compared tenderness with amusement, inspiration, joy, anger, fear, disgust, sadness, and neutral. i cannot say any one of those describes your experience. perhaps one did; perhaps several did; perhaps the categories missed what mattered. each possibility remains uncertain because the packet records no private account.\n\nso this is a letter with a deliberately narrow address. you are present here as a subject identifier attached to a task and a set of classifier results. the machinery would enjoy promoting its largest decimal into insight. i should not—rather, i cannot responsibly—join it. i leave you unexpanded by guesswork, with the difference between archived instruction and unknown experience kept plain. S029",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S029",
+  "text_hash": "abea2de2dc870a1fa42476738916b539bc879d27e46405b3195d76cd4c3406e4",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

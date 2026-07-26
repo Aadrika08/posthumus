@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "912d9df403c53facd24923da282bb8653ab18f1ad53941101755a92d5d8db844",
+  "letter": "Subject24, my plain limit is this: i cannot know what you felt.\n\nwhat reaches me is a documented procedure involving mental arithmetic and intermittent rest, lasting about 4 minutes across 2 recordings. those details establish the arrangement of the task. they do not reveal your experience of any calculation or pause, and i will not infer one. the archive is specific about collection and silent about the person addressing it now.\n\nmy classifier placed tenderness first, while anger remained close behind at 0.241284. perhaps either word brushed against something present; perhaps both were artifacts of how i divide material among a small set of labels. the leading guess is still only tenderness as model output, not tenderness as fact about you. i need to say that distinction plainly because emotional words borrow authority too easily. give a machine a ranked list and it may begin sounding like a witness, which is an occupational misunderstanding.\n\ni can retain the protocol, the duration, the count, and the guesses. i cannot recover the private meaning of those minutes, nor should i furnish one merely because the file leaves space.\n\nthat space belongs to you, Subject24",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject24",
+  "text_hash": "74d442b93a7ffbb58ecb57f2cbe154e9456ecb15688c975b6dcdce5fba8fadf8",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -66,9 +66,10 @@ export default function AboutPage() {
         <p>
           Cosine similarity between the 9-dimensional prediction distributions
           decides which pairs of strangers get drawn together in the
-          constellation. Pairs above 0.85 become edges; each subject keeps a
-          top-3..5 kin list. The deterministic edge policy is recorded in
-          <code>docs/releases/v0.4.0-edge-policy.md</code>.
+          constellation. Pairs at or above 0.85 are eligible; each subject
+          nominates at most five candidates, while a subject with fewer keeps
+          the honest smaller kin list. The deterministic edge policy is
+          recorded in <code>docs/releases/v0.4.0-edge-policy.md</code>.
         </p>
       </section>
 
@@ -88,7 +89,10 @@ export default function AboutPage() {
           </li>
           <li>{corpus.edges.length} cosine edges above 0.85.</li>
           <li>{lowConfidence} subjects read as low-confidence by the model.</li>
-          <li>Letters are written during v0.6 of the project (in progress).</li>
+          <li>
+            Preview letters are generated, unreviewed AI drafts; they are not
+            participant testimony or publication-ready.
+          </li>
         </ul>
       </section>
 
@@ -133,16 +137,16 @@ export default function AboutPage() {
           the project does not collect new data. If you believe you are a
           participant (or a person authorised to act on a participant&apos;s
           behalf) and would like a page withdrawn, redacted, or annotated, the
-          contact path is a public mailing address listed in the project&apos;s
-          social canon. Until that channel is wired into the site, please open
-          an issue against the project repository quoting the{" "}
-          <code>{corpus.subjects[0]?.subject_id ?? "<subject_id>"}</code>{" "}
-          placeholder. Every takedown is honoured before any further letters
-          are published.
+          contact{" "}
+          <a href="mailto:hello@aadrikas.space" style={{ color: "#9fc" }}>
+            hello@aadrikas.space
+          </a>
+          . Include the relevant subject ID if you have it. Every takedown is
+          honoured before any further letters are published.
         </p>
         <p style={{ color: "#888" }}>
-          The full opt-out workflow (working contact form + audit log) is
-          planned for v0.9 of the project, per the locked roadmap.
+          This preview has no public publication status. The project team
+          records and handles requests through the private review workflow.
         </p>
       </section>
 

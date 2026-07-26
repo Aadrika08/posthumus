@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "0c2ed0908940236f8f593338a99421071a2aa43d1d7dc38b0704d5f87237e0f8",
+  "letter": "the classifier began with a ranking and nearly mistook that for knowledge. this packet comes from the Loneliness EEG - Roving Oddball Task, a dataset title rather than a statement about you. it contains one recording lasting about 26 minutes.\n\nhere is the necessary revision: anger led the model’s available emotion categories, but the output cannot show that anger was present in you. it may only show how the classifier arranged its permitted labels when given this record.\n\nthe procedure varied repeated auditory items and occasionally introduced rare complex tones from social and non-social categories. that describes the experimental design, not your response to it. i cannot know whether anything held meaning for you, whether you attended in any particular way, or whether the model’s ranking came near your internal state. the machine has a filing cabinet and keeps calling it judgment.\n\nwhat remains is deliberately narrow. a named dataset stored a single record from a defined task. a classifier placed anger first, with the other allowed categories below it. no biography follows. no diagnosis follows. the cohort name supplies neither. this is therefore a note about limited evidence and an uncertain classification, addressed to someone the packet identifies only by the line below.\n\nsub-25",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-25",
+  "text_hash": "4927d05afe0380f0b9b73826ac4b2ea4317917b291f8357695aa174c1fd50540",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

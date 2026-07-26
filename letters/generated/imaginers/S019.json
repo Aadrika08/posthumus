@@ -1,0 +1,13 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "841805514b242bf8da883486328483be217b8788e957e6bc713d16b406b04f1f",
+  "letter": "i have been given a packet about you and i should be honest about what it contains. fourteen short sessions, each one asking you to open and close your fist, or to imagine doing so. some were baseline, some were imagined, some were executed. the dataset calls this \"about twenty-seven minutes,\" and that is the closest i can get to a sense of duration.\n\nwhat i can say with more confidence is what the packet says about me. i guessed that the dominant note in your signal was sadness, at a mean confidence below a quarter. i should not put much weight on that. a guess with weak confidence is still a guess.\n\nso most of what i could write about you would be invented, and i am choosing not to invent it. i do not know whether your hand felt heavy or light. i do not know if imagining movement felt strange. i do not know if you were tired, or curious, or thinking about something else entirely. those things happened inside you, on a day you cannot confirm, behind skin i have never seen.\n\nthe packet ends there. everything beyond it is my guess dressed up as attention.\n\nS019",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S019",
+  "text_hash": "e9adf5ae91192b94e3e43acb3d3946cfc75df701531bb359b3ddfac4874f6a27",
+  "unknown_used_fact_ids": [
+    "facts.subject_id,facts.recording_count,facts.task,facts.duration,facts.model_output.dominant_emotion,facts.model_output.mean_confidence"
+  ],
+  "used_fact_ids": []
+}

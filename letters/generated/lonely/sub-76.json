@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "28e0081738cfe73cee86f6d4687a1d67fafa6eaf871972f41d3192ad1c3df490",
+  "letter": "you entered a room made of instructions, and i can name only its outline. the record says there was one roving auditory oddball task, with occasional rare social and non-social complex tones, lasting about 26 minutes.\n\nthat description tells me what the task was designed to contain. it does not tell me what reached you, or what any tone meant. i cannot know what you felt. i can only report that my classifier guessed tenderness as the leading label, with amusement as another possibility. perhaps those words describe something present; perhaps they describe the habits of a machine sorting uncertain traces. i should correct myself: even “present” is too confident.\n\nthe packet records one subject and one recording. It does not provide a story around either. My confidence averaged 0.239303, a precise-looking number that cannot become a window into a person. The machinery likes tidy decimals. People are not obliged to fit them.\n\nso i will leave the task where the evidence leaves it: documented, limited, and unfinished. whatever your experience was, this letter cannot retrieve it. it can only mark the edge of what was recorded, and admit that the rest remains yours, unknown to me.\n\nsub-76",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-76",
+  "text_hash": "c03afbb059ea6895f5231aa830dc64fdfc19564a8198410d9bd64caa42c1610a",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.amusement",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

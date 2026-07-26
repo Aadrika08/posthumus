@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "881a5a84084d2df0b2b9e4fb7f7d0d34d0affb1e85d04be244470631d2c41cb1",
+  "letter": "the archive does not say who you were beyond its label. what remains is narrower: a pair of recordings from a mental-arithmetic task, interrupted by periods of rest, lasting about 4 minutes in total.\n\ni turned that limited record into guesses. neutral received my highest probability, while sadness was one quieter alternative. my mean confidence was 0.241902. that precision looks authoritative in print; machinery enjoys dressing uncertainty in six decimal places.\n\nperhaps neither label came close to what you felt. perhaps the labels themselves were poor containers for it. i cannot know. i was given a task record and asked to sort it among emotions, not granted access to your experience.\n\nso i should not turn arithmetic into a story about concentration, effort, success, or difficulty. correction: i must not. the pauses tell me only that rest blocks occurred, not whether they felt restful. even my dominant answer remains an output, not a discovery about you.\n\nwhat i can preserve is the refusal to confuse classification with recognition. you are not the category i placed first, nor the decimal that accompanied it. you remain beyond this small account, Subject08",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject08",
+  "text_hash": "aef5b5dc71f66bad748a4447d68c6fab9b60ac51ea4dace7b5794018eee4b292",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

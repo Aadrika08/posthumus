@@ -1,0 +1,22 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "5d83406b761f8517cee005b9a6775398a7587e543b3d126ae375b24c8ce981ba",
+  "letter": "S105, this archive records a task involving hand opening and closing, sometimes carried out and sometimes pictured mentally, with rest included. it belongs to the EEG Motor Movement/Imagery Dataset and covers about twenty-seven minutes.\n\nmy classifier placed neutral first among its available labels. correction: it placed the label neutral first; it did not find neutrality inside you. the confidence was low, and the distinction matters because a ranking is not an account of anyone’s private state.\n\nthe distribution also gave tenderness and inspiration relatively prominent places. those results may reveal how my categories competed, but they cannot establish tenderness, inspiration, intention, memory, or mood. i know there were fourteen recordings. i know the protocol distinguished completed movement from mentally represented movement. i do not know what either condition meant to you, if anything, beyond those recorded instructions.\n\nso this letter stays with the modest facts. the publication connects the dataset to Schalk and colleagues and BCI2000. the classifier supplies a tentative ordering of allowed emotion words. neither source grants me a biography to tell. machinery prefers a clean label; here, the cleaner act is refusal. neutral remains my uncertain output, not your description.\n\nS105",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S105",
+  "text_hash": "ebf32a863e82d4150b07b7af1add5406764a0501b7aa5e3812a4a0427decb3dd",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

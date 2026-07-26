@@ -1,0 +1,65 @@
+{
+  "contract": {
+    "allowed_emotions": [
+      "amusement",
+      "inspiration",
+      "joy",
+      "tenderness",
+      "anger",
+      "fear",
+      "disgust",
+      "sadness",
+      "neutral"
+    ],
+    "output": {
+      "required_keys": [
+        "subject_id",
+        "letter",
+        "used_fact_ids"
+      ],
+      "type": "json"
+    },
+    "prompt_version": "v1",
+    "voice_version": "v1",
+    "word_count": {
+      "maximum": 220,
+      "minimum": 150
+    }
+  },
+  "facts": {
+    "citation": {
+      "dataset_url": "https://physionet.org/content/eegmat/1.0.0/",
+      "license": "ODC-By 1.0",
+      "publication": "Zyma et al., 2019, EEG During Mental Arithmetic Tasks Dataset"
+    },
+    "cohort": "counters",
+    "dataset": "EEG During Mental Arithmetic Tasks",
+    "duration": "about 4 minutes",
+    "model_output": {
+      "distribution": {
+        "amusement": 0.053725,
+        "anger": 0.120498,
+        "disgust": 0.012995,
+        "fear": 0.054291,
+        "inspiration": 0.095512,
+        "joy": 0.090456,
+        "neutral": 0.276808,
+        "sadness": 0.154835,
+        "tenderness": 0.14088
+      },
+      "dominant_emotion": "neutral",
+      "mean_confidence": 0.299636,
+      "n_epochs": 120,
+      "n_rejected": 0
+    },
+    "recording_count": 2,
+    "subject_id": "Subject00",
+    "task": "mental arithmetic with intermittent rest blocks (PhysioNet eegmat)"
+  },
+  "input_hash": "1383ae689b32fc85243c8923ecf3560dfbbc62124b05def8197e6786520c7fd0",
+  "variation": {
+    "cadence": "flowing",
+    "opening_mode": "begin with the classifier correcting itself",
+    "structure_mode": "four short paragraphs; correction in the second"
+  }
+}

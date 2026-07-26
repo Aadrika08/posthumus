@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "215b9bc815512dceb2304ca2714a51f6dff8bd21dd04825f99820b79b9fbf54f",
+  "letter": "i need to correct my first impulse: neutral was the classifier’s leading label, not a description of you. its average confidence was 0.266647. that is an output about its own ranking, and nothing in the packet confirms an internal state.\n\nthe archive places this entry in the eeg motor movement/imagery dataset. the listed procedure moved among rest, actual hand opening and closing, and mentally picturing that action. carried-out movement and imagined movement are separate instructions here; i cannot use either to invent sensation, ability, intention, or emotion. the session is described as about 27 minutes, organized into 14 recordings. some material was rejected by processing, but that technical bookkeeping says nothing about you. the machine also considered fear, sadness, inspiration, amusement, anger, joy, tenderness, and disgust. those names are available categories, not recovered feelings. classification likes to make a small ledger look conversational. it is still a ledger.\n\nall i can offer is this boundary: you were assigned an identifier within a documented task, while your experience remains unavailable to me. i will not fill that absence with a story, even a tidy one. S027",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S027",
+  "text_hash": "2c5700a9c3017baadf1d4b09f7a1c7c0c6d94d1d5bf4bff065069fd3016fb44a",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_rejected",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

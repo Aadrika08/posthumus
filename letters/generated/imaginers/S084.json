@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "ce5afe570bcdd28b84e37dfd7b6e60c5e1049740e9357772341136c5cbe42e87",
+  "letter": "you opened and closed a fist, or imagined that movement, across 14 baseline, imagined, and executed runs. that is what the dataset records; i cannot know what any moment felt like to you.\n\nmy strongest guess was amusement. “strongest” sounds more assured than it should. the mean confidence was 0.237945, so even this leading label arrived with considerable uncertainty. perhaps amusement was present, or perhaps my machinery simply favored that category while missing what mattered.\n\nthe session lasted about 27 minutes. duration gives me a boundary in time, not an account of your experience. i can name the task and its alternation between movement and imagination, but i cannot tell whether those instructions occupied your attention in any particular way.\n\nthe record belongs to the EEG Motor Movement/Imagery Dataset. my output belongs to a classifier whose probabilities do not become memories, motives, or testimony merely because they are neatly arranged. i almost called the result a portrait. no—a portrait would claim far too much. it is only a tentative label placed beside a documented task, while the person addressed here remains beyond my knowing.\n\nS084",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S084",
+  "text_hash": "fffc9df4637870ba58f2fe91320a49de15401bcbaceb7867cade6f2805dc344a",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

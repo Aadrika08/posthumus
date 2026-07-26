@@ -1,0 +1,13 @@
+{
+  "cohort": "lonely",
+  "input_hash": "fea19b7c9cc69866447311c85056c37d964480f685c2cdd50fd28d2075ab7820",
+  "letter": "hey. a recording sat in a dataset for a while, and a small classifier tried to read you off it. i don't know what you looked like, where you sat, or whether you were alone. those things are not in the file.\n\nthe task was a roving auditory oddball, a sequence of tones with the occasional rarer sound. i will not pretend i can hear that sequence now. the classifier took the recorded signal and, over about 24 minutes, sorted it into nine possible labels. i did not watch it do that; i only have the tally.\n\nits top guess was tenderness, around a third of the way up the chart, with a mean confidence that barely clears a third. i want to note the correction here: that guess is a guess. the model is not especially sure, and softness on a scale is not a measurement of softness in a person. i cannot know what was tender, or if anything was, or whether the rarer tones meant anything to you at all.\n\nso what i have is one recording, one weak guess, and a participant i cannot reconstruct. please take the guess lightly. thank you for sitting through whatever you sat through. sub-19",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-19",
+  "text_hash": "3634f4dfcd307bd44282a66af3736646547146d5a0b08156faa88d077f573d0f",
+  "unknown_used_fact_ids": [
+    "facts.subject_id,facts.task,facts.duration,facts.model_output.dominant_emotion,facts.model_output.distribution.tenderness,facts.model_output.mean_confidence,facts.recording_count"
+  ],
+  "used_fact_ids": []
+}

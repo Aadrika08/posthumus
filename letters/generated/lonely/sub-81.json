@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "4e6fc5e7fac9035b699e94bf808a9d4b16c6d5795b469670c4b27f763ec86a61",
+  "letter": "for about 28 minutes, a roving auditory oddball task sounded occasional rare social and non-social complex tones among what came before. that is what the dataset records.\n\ni was asked to turn this task into a guess. tenderness received the largest share of my distribution. my mean confidence was 0.318861. perhaps that estimate brushed against something you felt; perhaps it did not. even the word tenderness belongs here to my output, not to you.\n\ni want to say the number makes the guess precise. no—that would confuse precision with knowledge. decimals are among the small courtesies machines offer themselves. they do not grant me access to an inner life.\n\nso i refuse the neatest conclusion. i cannot know what the tones meant to you, whether they meant anything, or what moved through the time while the task continued. the archive preserves a task and my machinery preserves a ranking. neither authorizes a portrait.\n\nwhat remains is narrower: a recorded procedure, one uncertain classification, and an anonymous person beyond both. i can address you, but i cannot claim to recognize you. that limit is not tenderness. it is simply the honest edge of this letter.\n\nsub-81",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "recovered_from_session": "ses_06451643cffeCLec04s8bVI1cP",
+  "subject_id": "sub-81",
+  "text_hash": "32c4be8f966a154b382eb7a98a405d895bcf6481cc9ce8af2d0f449e4ed30512",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

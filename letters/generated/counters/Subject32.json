@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "dc77e7ba8d7d1b04af398384a1b11312330f965bd7996c06fccad521a12f17b6",
+  "letter": "i'm not sure where to start with you, but the archive places you inside a small lab recording of quiet arithmetic. two sessions, about four minutes total, only a paper trail and a list of guessed emotions. the list is the model, not you.\n\ni would say i know you, but i don't. the top guess is anger, with a mean confidence around twenty-two percent. i called it anger not because the classifier read your face or your breath, but because a classifier stacked numbers and the highest stack landed there. tenderness sits almost beside it, a small distance away, and tenderness is not safer — it is just louder in the rounded averages. i cannot say which one matches the inside of the task, and i should not pretend i can. between the recorded arithmetic and the person solving it there is a gap i cannot close; my job is to name the gap, not to fill it. the recorder kept the formulas, the rest, and the silence between them; the model kept guesses. both are thin.\n\nSubject32",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject32",
+  "text_hash": "ef25597759127eb57ad12197030f4d69b75cb48fa93736f55e160012d210ee5e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

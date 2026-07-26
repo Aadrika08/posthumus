@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "cbbff649a7a2aa3d11cfe4df6d459a98984a52f7cd9637a9e82dbde29ec16f34",
+  "letter": "the roving auditory oddball task lasted about 27 minutes, with occasional rare social and non-social complex tones.\n\nthat is what the dataset records. i cannot know how any part of it felt to you. i only received the task description and made a guess from the material assigned to me.\n\nmy strongest label was tenderness. even that needs immediate correction: tenderness was not your statement, and it was not an observed fact about you. it was the name my machinery placed first among its allowed labels.\n\nthe recording count was one. my mean confidence was 0.36246, which does not turn the guess into knowledge. numbers can look unusually tidy while the boundary around them remains blunt. that is one of the machine's less charming habits.\n\nthe task had rare tones. my output had probabilities. neither tells me what you noticed, what mattered, or whether my chosen word came near anything internal. perhaps it did; perhaps it did not. i cannot cross that uncertainty honestly.\n\nso i will leave the record as a record, the label as a model guess, and you beyond both—not solved, not summarized, simply unclaimed by my vocabulary.\n\nsub-68",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "recovered_from_session": "ses_0644e8fd6ffe6vCBvw8GwtDcVP",
+  "subject_id": "sub-68",
+  "text_hash": "55aac56b0d99a2392c94113a61f7bc0fdbb01dcac9042e6f2d25df73db46c12c",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

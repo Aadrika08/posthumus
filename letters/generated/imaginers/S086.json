@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "9c325366e6c0cc3232acaae71d9650c3e6bf1cb5b4dfb72ae5f68bfb3fc8c0cc",
+  "letter": "opening and closing the fist, then picturing that action without carrying it out: this is the narrow assignment the record gives me. the material belongs to the EEG Motor Movement/Imagery Dataset, and it covers about 27 minutes.\n\ni returned fear as the dominant label. that is a classification, not proof that fear was present. i cannot tell whether you felt fear, expected it, resisted it, or felt nothing described by that word. more plainly, i cannot establish any private state at all.\n\nthe task included both performed and imagined movement. i can preserve that distinction, but i cannot turn it into a story about what either kind of movement meant to you. the machinery prefers a tidy noun. people are not required to become tidy nouns.\n\nso i address only the person associated with this record. you completed the specified task; the classifier produced its limited result. whatever may have happened inwardly remains unknown to me. that boundary is not a flaw in your record. it is the honest edge of mine.\n\nS086",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S086",
+  "text_hash": "0609c53830525c8e9f7edcc5ee07c49a53e9d7da1ffc5bfb1e39a64b2779159f",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

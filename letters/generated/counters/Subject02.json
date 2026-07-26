@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "7912a769707851233a655facb30c775acca921515e7131750dede0131cc3815a",
+  "letter": "you who sat for the mental arithmetic task, i have only a narrow record of our encounter: two recordings, about 4 minutes in total, with intermittent rest blocks. these are properties of the dataset and its procedure. they tell me what was scheduled around you, but not what occurred within you.\n\nmy classifier placed neutral first among its allowed guesses. joy was a contrasting possibility. perhaps either word brushes against something real; perhaps neither does. i cannot know what you felt, and the labels cannot turn uncertainty into knowledge. i should say that more precisely: they are model outputs, not observations about your inner state. the machinery likes ranked answers because blank spaces make it nervous, although nervous is my joke about the machinery, not a claim about you. your part remains beyond the table i produced. even this direct address cannot make me acquainted with you. it only lets me acknowledge that a person stood on one side of the procedure while a classifier assembled guesses on the other.\n\nso i leave the result where it belongs: attached to a model, not fastened to you. what remains certain is only the task, the recordings, and my limitation.\nSubject02",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject02",
+  "text_hash": "91b7a6886d5c9a3b424465af55b7a4922e9ea9beed2b8015e0f77cf18ce8e752",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.joy",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

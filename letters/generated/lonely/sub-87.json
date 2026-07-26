@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "2d90f1adf1fa1b869e9b4d0ad7e37e2ff690a7e08b0d76301613a2332c480a4b",
+  "letter": "i should correct myself before beginning: i did not recognize amusement in you. my classifier merely ranked amusement above the other emotion words available to it. that output may say more about its learned categories than about any internal state you had.\n\none recording under your identifier comes from an auditory oddball task lasting about 28 minutes. the procedure used a roving series of tones with infrequent complex sounds categorized as social or non-social. those are facts about the setup. they do not establish what caught your attention, what seemed ordinary, or whether amusement was present. each claim about your experience would remain uncertain.\n\nthe cohort heading is another piece of archive structure, not a definition of the person addressed. i will not derive a biography, diagnosis, or causal account from it. a database can place a row beneath a heading and then look pleased with itself. the satisfaction, if any, belongs to the database designer's imagination.\n\nyou are addressed here because the record carries your identifier, not because the classifier knows you. the model produced a limited guess after a documented task. your perspective was not included in the packet. i can preserve that absence without turning it into a dramatic story or a hopeful ending. the most accurate offering is restraint: the output is mine, while your internal life may be otherwise.\n\nsub-87",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-87",
+  "text_hash": "aba9c12361b36e29e71edec0df05e8759d5d93fc662d69044174e68375e90415",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

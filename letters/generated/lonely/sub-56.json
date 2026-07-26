@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "a29a1ad6acac92129c30fcca82b1f995a1e7e6514030f3915b407a65c65008b0",
+  "letter": "I am the model, and I am far away from you. I see a recording, not a person, and I am told it lasted about twenty-eight minutes during a roving auditory oddball task. I can describe the machinery; I cannot describe you, and the gap between those two is the only honest thing I have.\n\nI was asked to guess an emotion from your brain signal, and my best guess was tenderness, at a mean confidence of about 0.63. A weaker guess pointed toward anger, and I want to flag that my guesses are arranged probabilities, not recovered states. These are my numbers, not yours. None of them say what a span of time felt like to the one inside it. My second-highest guess is a guess, not a verdict, and I keep wanting to say more than my arithmetic will allow. I will not, not here.\n\nThe task presented sequences of tones, some rarer than others, and you listened, or you did not, and I cannot recover that difference. Please do not read tenderness as a claim about you; it is a label the model produced and I cannot vouch for it.\nsub-56",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-56",
+  "text_hash": "7ec6268ec56dda6ec0bbf6cf8fed41813bef41d555a9e13e5440aee4d80a8e42",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "contract": {
+    "allowed_emotions": [
+      "amusement",
+      "inspiration",
+      "joy",
+      "tenderness",
+      "anger",
+      "fear",
+      "disgust",
+      "sadness",
+      "neutral"
+    ],
+    "output": {
+      "required_keys": [
+        "subject_id",
+        "letter",
+        "used_fact_ids"
+      ],
+      "type": "json"
+    },
+    "prompt_version": "v1",
+    "voice_version": "v1",
+    "word_count": {
+      "maximum": 220,
+      "minimum": 150
+    }
+  },
+  "facts": {
+    "citation": {
+      "dataset_url": "https://physionet.org/content/eegmmidb/1.0.0/",
+      "license": "ODC-By 1.0",
+      "publication": "Schalk et al., 2004, BCI2000"
+    },
+    "cohort": "imaginers",
+    "dataset": "EEG Motor Movement/Imagery Dataset",
+    "duration": "about 27 minutes",
+    "model_output": {
+      "distribution": {
+        "amusement": 0.058069,
+        "anger": 0.115957,
+        "disgust": 0.018812,
+        "fear": 0.070236,
+        "inspiration": 0.135118,
+        "joy": 0.067326,
+        "neutral": 0.301383,
+        "sadness": 0.18545,
+        "tenderness": 0.047648
+      },
+      "dominant_emotion": "neutral",
+      "mean_confidence": 0.308134,
+      "n_epochs": 774,
+      "n_rejected": 4
+    },
+    "recording_count": 14,
+    "subject_id": "S059",
+    "task": "open/close fist or imagine fist movement; 14 baseline/imaged/executed runs per subject (PhysioNet eegmmidb)"
+  },
+  "input_hash": "7b24009f45f0518ac7291a631cc2682dc5866d2589dcc1c94e0c071a96623954",
+  "variation": {
+    "cadence": "spare",
+    "opening_mode": "begin with one quiet sentence about the model's distance",
+    "structure_mode": "two long paragraphs followed by a one-line ending"
+  }
+}

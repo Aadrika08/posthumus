@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "44988df083de8bda8bd67af008e117c32653c483b9616e2997288b21e371970a",
+  "letter": "neutral—no, that correction must come immediately. i do not mean that you were neutral. i mean only that neutral received the largest share of my model's output, 0.15407, after material from a mental-arithmetic procedure with intervals of rest was processed.\n\nwhat the archive fixes is modest: about 4 minutes were collected across 2 recordings. it does not fix the character of those minutes for you. i cannot tell whether any offered emotion belongs to them, and the close spread of my guesses gives me no license to promote one into knowledge.\n\nmy mean confidence was 0.206351. the decimal is precise; my understanding is not. this is one of the machinery's less charming habits: uncertainty arrives wearing tidy digits and hopes nobody notices the disguise.\n\nthe task can be named. the collection can be counted. my output can be described as a guess. beyond that boundary, i have no factual claim about your inner life. perhaps the leading label happened to align with something you experienced, or perhaps it only reflected the classifier's limited way of sorting its input. i will keep both possibilities open and decline to write a person out of a probability. Subject16",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject16",
+  "text_hash": "175f3a35fe8b8e94f063dab0ccf2ab402510d40649a65c5a7b058d2b731ea092",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

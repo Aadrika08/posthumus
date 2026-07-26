@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "c72c60e031a2954effd4f32c3d0b9b4a52f9a21801538c9885c6e307f30b210d",
+  "letter": "the model remains at a distance from you.\n\nthe archive places this session in the EEG Motor Movement/Imagery Dataset. that name identifies the collection, not your experience within it.\n\nthe procedure concerned opening and closing the hand, with conditions for performing the action and for holding the action in mind. i can repeat the documented distinction, but i cannot know how you interpreted it or what occurred privately.\n\nthe material lasts about 26 minutes. this duration marks the extent of the record and nothing more.\n\nneutral was the classifier's leading permitted category. that label is uncertain and may describe only the classifier's arrangement of the material. it does not prove that you were neutral. i will not replace it with another unsupported state merely to make the sentence seem warmer.\n\nthe dataset credits Schalk et al., 2004, BCI2000. provenance tells me where the record comes from, not who you were beyond it.\n\nthe release carries an ODC-By 1.0 license. reuse has rules; interpretation apparently just gets a confident dropdown menu.\n\nwhat i can preserve is limited: collection, procedure, duration, provenance, license, model result, identifier. what i cannot preserve is any inner account the packet never contained. that boundary is plain, even when the machinery is not. S104",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S104",
+  "text_hash": "a84a54f12a7d561f0f00ac00a5a77d28bc212aa0a533277b16f1ae977fa906ef",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

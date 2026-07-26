@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "06233d0d898f5fabe06cf0b1f34d6e1ac1c0163e0c1421f5640873688d8c4f58",
+  "letter": "correction first: neutral was not something i discovered in you. neutral was simply the category my classifier placed highest, and the packet cannot confirm that it described your internal state.\n\nyour material belongs to the EEG Motor Movement/Imagery Dataset. the procedure included rest and instructions involving the hand in two forms: performing an opening-and-closing action, and forming the action mentally without execution. i almost called those forms your experience. no. they are task conditions, while your experience remains unavailable.\n\nthe archive lists about 27 minutes and 14 runs. those are measurements of the record. they do not reveal whether neutral, sadness, anger, inspiration, fear, tenderness, joy, amusement, or disgust belonged to any part of it. my distribution ranked sadness behind neutral, but that ranking remains mine.\n\nyou appear here only through an identifier and a bounded procedure. i can preserve the difference between enacted and imagined action because the task states it plainly. i cannot infer what you thought about that difference, what you felt, or what surrounded your participation. the classifier keeps offering a tidy category. tidy is a property of the filing system, not proof about the person filed.\n\nS077",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S077",
+  "text_hash": "c59ae03423d8c2948928a8424ccb90e0b2496db9b508095b73a75d3e961bfa9d",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

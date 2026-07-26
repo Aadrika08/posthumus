@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "7269211f07a9c83eceda9750fb2160cdf673390e96dd55cdd7c23f02e77cbe65",
+  "letter": "to whoever sat with this file: I have been given a packet and a strict margin around it. I want to begin there, because the margin matters.\n\nYou took part once in a recording built from repeating sounds and a small number of uncommon ones. The packet says roughly thirty-two minutes, under an open license. A model attempted to read the file and reached a mean confidence of about 0.237, low enough that I treat its output as a sketch. The largest share sits in the neutral category at 0.174, but the distribution is flat enough that I would not pin you to that label. I will not attach it, and I will not attach any of the others.\n\nWhat the tones sounded like to you, or what the room felt like, I cannot recover.\n\nsub-52",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-52",
+  "text_hash": "06a320dea3d37d534b478b0fbe7bdc5bf45c6711468c67a884b596225da2b240",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.duration",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.mean_confidence",
+    "facts.task"
+  ]
+}

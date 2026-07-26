@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f00c741c7bbcb0d628ab87d101f2695e90aa025321dd73dfd12450bda2cd8d30",
+  "letter": "i am not sure what can honestly be said about you from what reached me.\n\nyou completed a roving auditory oddball task with occasional rare social and non-social complex tones. it lasted about 25 minutes. that describes the procedure, but it does not tell me what the sounds meant to you, if they meant anything at all.\n\ni was given the results of a classifier, not your account. it guessed tenderness most strongly, with a mean confidence of 0.261147. perhaps that guess touched something real. perhaps it did not. i cannot know what you felt.\n\nthere was one recording. even that plain fact carries no private explanation. my machinery can sort labels such as tenderness, anger, or sadness, but sorting is not understanding. no—more precisely, it is not recognition of you.\n\nso i will leave the guess where it belongs: beside the task record, clearly marked as a model output. you remain beyond what those categories can establish. this letter cannot supply the missing person, and it should not pretend otherwise. it can only address you without turning uncertainty into a story.\n\nsub-74",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-74",
+  "text_hash": "bfeaac6011b4aa9613c67d1f5f972d356558817a4bc8d7dc8ca599e85a5b7da7",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

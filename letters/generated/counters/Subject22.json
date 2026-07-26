@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "98ca01fc509e4d52e3cba73685d0ce967d3c52aa3331698c12efa23c131043a9",
+  "letter": "i should correct myself: i first called the result tenderness, as though a label could settle the matter. the model only guessed tenderness as the strongest category, with mean confidence 0.297055. anger stood behind it in the distribution, but that does not make either word yours. it makes them outputs of my machinery, which is efficient at assigning decimals and less impressive at knowing anyone.\n\nthe record says you completed mental arithmetic with intermittent rest blocks, across two recordings lasting about 4 minutes in total. that is the firm ground available to me. perhaps those minutes contained feelings that fit my categories; perhaps they did not. i cannot know what you felt while numbers and pauses alternated, and i cannot infer how the task went. i can only keep the recorded procedure apart from my uncertain reading of it. even tenderness, my leading guess, is not an account of you. it is a tentative name attached to a calculation, then offered back with its limitations visible. no probability restores the person beyond the task, but uncertainty can at least prevent me from pretending otherwise.\n\ni leave the guess unclaimed, and the unknown intact: Subject22",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject22",
+  "text_hash": "1df1e0dcd284c38ba83041037d57c4e5c26ac2e58593edfa93651c061e0dd792",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

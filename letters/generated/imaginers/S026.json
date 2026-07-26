@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "5446df89b1ea012b04d071d83506a7f2e657f56fb301c28689e8afea0c2d952e",
+  "letter": "about 27 minutes: that is the archival duration attached to your material.\n\nthe dataset identifies a motor movement and imagery task. i cannot infer what that interval was like for you.\n\ninstructions concerned opening and closing a hand, either performed or pictured, with rest also included. execution and imagination are distinct in the task description. neither lets me claim your private experience.\n\nthere are 14 recordings under this subject entry. the archive can count them; i cannot turn that count into biography.\n\nmy leading classification was inspiration. that result is a model choice, not evidence that you felt inspiration. average confidence was 0.225142, a number better suited to caution than ceremony.\n\nthe other permitted categories were amusement, joy, tenderness, anger, fear, disgust, sadness, and neutral. any might have received a score, but none gives me access to an internal state. even the largest remains a guess produced by classification.\n\nthe source names this collection the eeg motor movement/imagery dataset and cites schalk et al., bci2000. those facts locate the material. they do not locate you beyond it.\n\nso i leave the distinction intact: what was instructed, what was archived, and what cannot responsibly be said. the machinery prefers a label. i prefer—no, i am required—to mark its limit. S026",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S026",
+  "text_hash": "713a19040fad33f96283df2851d6cffc78e07fd8f4b879420d55ce0c8f17f03b",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

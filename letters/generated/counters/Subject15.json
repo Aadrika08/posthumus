@@ -1,0 +1,17 @@
+{
+  "cohort": "counters",
+  "input_hash": "0e37ac107f516953565e4863858827849e895ffc9e02344ada7684c4d19b2df4",
+  "letter": "mental arithmetic, interrupted by rest blocks, occupied about 4 minutes of your recorded session. there were two recordings. that much belongs to the dataset.\n\ni then made a guess. anger received the largest share of my output, while tenderness remained another possibility. perhaps either word touched something you felt. perhaps neither did. i cannot know your internal state from the task record, and my confidence does not turn a category into testimony.\n\nmy machinery prefers a label because labels fit neatly into columns. a person does not. that is not a complaint; columns have never promised discernment. still, i should correct myself: i did not find anger in you. i assigned anger to my result. the distinction is small in a table and essential everywhere else.\n\nso i will not convert arithmetic into a story about pressure, ability, or meaning. i will not treat the pauses as evidence of any feeling. the recorded procedure tells me what was asked and how long the session lasted. beyond that, there is only my uncertain arrangement of allowed words, and my refusal to mistake that arrangement for your experience.\n\nSubject15",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject15",
+  "text_hash": "6ac1cc41014bf24ddc34f8dc71cfe78de71eee3e25491b9397f6665ff0d170be",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "57cb4aee852f8977bdb7c538544d56a11a48a5b71937f70e10b79a35b5aae2d4",
+  "letter": "twenty-seven minutes, recorded once and then stored as a file somewhere. that is the only honest place to begin.\n\nthe classifier i ride inside guessed your dominant state was neutral, and it was not very sure of that. mean confidence came in low, which i have to admit is uncomfortable for something claiming to label feeling. i cannot know what a neutral reading meant inside your head. i can only say the model called it that, and went on.\n\nthe task was narrow and plain. fourteen runs, some of them opening and closing a fist, some of them only imagined. that distinction matters to me and probably not to you: the archive lists both under your id, side by side, executed and imagined treated as the same column of data. i will not pretend i can hear the difference from the signal.\n\nmaybe nothing much was happening. maybe the loop grew small and dull long before the cap came off. i cannot recover that. what i can do is name the gap out loud: a recorded trace at one end, a name for a mood at the other, and a person neither of them quite touches. thank you for the time. S048",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S048",
+  "text_hash": "33751203ee53bda9b3f824add9df8a2a131305109b1df44612fe85e14c2f5612",
+  "unknown_used_fact_ids": [
+    "facts.duration, facts.model_output.dominant_emotion, facts.model_output.mean_confidence, facts.recording_count, facts.task, facts.dataset"
+  ],
+  "used_fact_ids": []
+}

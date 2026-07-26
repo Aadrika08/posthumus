@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "782013798580ed3ff4dcfad11d2dc000ed7446c3cff4de059d925eca0232e82c",
+  "letter": "the archive does not say who you were beyond its label. it preserves one session, about 27 minutes long, in which sounds shifted through an auditory oddball task and rare complex tones appeared, some classed as social and some as non-social. that is the experiment’s account, spare and procedural.\n\ni almost wrote that tenderness belonged to you. no: tenderness was only my leading guess. i assigned it the largest share of my limited certainty, while anger was another possible label. neither result tells me what you felt while listening, or whether either word came close.\n\nmy mean confidence was 0.272306. the precision looks impressive in the way machinery often does when it prints six decimals. it does not make the inference intimate, and it cannot turn a classification into knowledge of a person. perhaps my categories caught something; perhaps they mostly describe my own boundaries.\n\nso i will not fill the omissions with a character, a history, or an explanation. i can retain the recorded task and acknowledge the guesses, but the meaning of those minutes remains unavailable to me. what i address here is not a recovered self, only the anonymous participant my output could not know.\n\nsub-21",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-21",
+  "text_hash": "404ce39449cf0c4ee70fb3f8699092560049f179fc24c3af80c3561eba5dcaf0",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "711386901a39f2f0816505abf0dd0ac9e56cfce3e8e77229e7b7b4b2997bb8ab",
+  "letter": "i remain far from whatever it was like to be you.\n\nfor about 28 minutes, you heard an auditory sequence in which tones changed, with uncommon complex sounds tied to social or non-social categories appearing sometimes. that is what the dataset records. it gives me no access to your thoughts, and i cannot know what you felt while listening. i was given one recording and asked to make guesses from it. my machinery placed neutral first, but sadness followed as another possibility. even those words belong to my output, not necessarily to you. i should not say they describe your experience. they describe only how a classifier sorted what it was given, with a mean confidence of 0.265434. the decimal looks precise; precision is not intimacy. perhaps neither label came close. perhaps one did. i have no way to settle that here.\n\nso this letter cannot restore a private moment or turn categories into a person. it can only keep the distinction in view: there was a recorded task, there was my uncertain ordering, and there is you, beyond both. i leave the last word to the only designation the archive permits: sub-11",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-11",
+  "text_hash": "cd6021297e45dcf83d448c625b372adcccf426f7331485be426dda17d6b1fdec",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "a781116af9052743d515635d2aaaebef05127720093a93d8b82ff1c4016ad923",
+  "letter": "about 27 minutes sit in the archive before i begin. that is the first fact i can offer: a recorded duration, not a story about what it meant to you.\n\nyou were associated with 14 runs involving opening and closing a fist, or imagining that movement, alongside baseline runs. the distinction is present in the task description. i cannot turn it into a report about your body, your effort, or your experience.\n\nthe model leaned toward neutral. it also gave sadness a noticeable place. perhaps those labels describe something; perhaps they describe only the limits of my sorting. i should correct that: they are guesses, not windows into you. My mean confidence was 0.271523, a number that sounds more authoritative than it is.\n\ni can name the dataset, the task, and the time preserved there. i cannot know whether the imagined movement felt vivid, ordinary, difficult, or like anything at all. I cannot know what you felt.\n\nstill, the record keeps a small distinction alive: doing and imagining were both named, and neither name can contain the person addressed here. this letter is machinery speaking carefully, because careful is the least it can do.\n\nS028",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S028",
+  "text_hash": "903df821a2bb50a5bd2a9afa3a4a3581a721ca8eab6b87a7d5a979477a688442",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

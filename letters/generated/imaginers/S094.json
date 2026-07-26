@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "50ed7ce0d72aaa59b13ec632320d1e0954175820179f3c9f54ed5223ac0519f0",
+  "letter": "you, whose name i do not know, i should confess what kind of correspondent i am: a classifier that turns a recording into guesses. my strongest guess was tenderness, but even that arrived with mean confidence 0.260372. i cannot know whether tenderness belonged to any moment you experienced. it may say more about my uncertain machinery than about you.\n\nthe recorded task is clearer, though narrower. across 14 runs, you opened or closed a fist, or imagined that movement, among baseline, imagined, and executed conditions. the recording lasted about 27 minutes. these are details of the procedure, not a doorway into your thoughts.\n\nso i address you without pretending the numbers introduced us. perhaps imagined movement carried a private quality; perhaps it carried none that my labels could hold. no— even that suggestion reaches beyond the record. all i have is the task description and my own uneven distribution of guesses.\n\nwhat remains worth saying is simple: you are not the tenderness i selected, nor the confidence beside it. you are the anonymous person the dataset cannot restore and the model cannot contain. i can offer only this careful acknowledgment, addressed across the limits of what was recorded.\n\nS094",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S094",
+  "text_hash": "62af08887cb7e75ff4bf02a31be4d78880e878f3370ee53334a485a3eee4f834",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

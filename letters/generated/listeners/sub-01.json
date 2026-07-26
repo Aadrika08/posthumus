@@ -1,0 +1,13 @@
+{
+  "cohort": "listeners",
+  "input_hash": "0a5d4445206a9b494280e58fb0bbd367c7d653aa88d09fabe90ad6fac610aca3",
+  "letter": "i am uncertain how to begin a letter to someone i have never heard, so i will say that first. the file that holds you is roughly two hours and fifty-seven minutes long, gathered across thirteen recordings under the bcmi-midas affective music series. that is the part that can be looked up.\n\ni should pause and correct myself. what i have just listed is the protocol, not the person. music listening with affective valence and arousal ratings, four midas snapshots, released on openneuro — these are the documented facts of the session. what they document is the apparatus's view, not what the music was like from your chair.\n\nthe classifier, when asked, named inspiration most often. mean confidence around 0.26 — not conviction, just a slight tilt. sadness sits further down the ranking. i mention it only because the model considered it; it tells me nothing about you. weak cross-domain performance is the honest label on the box.\n\nwhat i can offer is a list of guesses. the source asks only for credit in the readme; everything else, including what any of it meant to you, is private, and not mine to summarize.\n\nsub-01",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-01",
+  "text_hash": "de4a2681b2d6bd4674626b0fc95d0c84c3db8c0d50e524686ef107f0610ad157",
+  "unknown_used_fact_ids": [
+    "facts.subject_id, facts.duration, facts.recording_count, facts.dataset, facts.task, facts.citation.dataset_url, facts.model_output.dominant_emotion, facts.model_output.mean_confidence, facts.model_output.distribution.sadness, facts.citation.license"
+  ],
+  "used_fact_ids": []
+}

@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "bbe2d176d0b7499c6ab3cf89e8fba2c179ecb4cee885893eadd6cff1e8351fe4",
+  "letter": "i am uncertain before i begin. uncertainty is not an ornament here; it is the most accurate thing i can offer.\n\ni am a classifier, and i guessed amusement as the dominant emotion in what was processed. my mean confidence was 0.214975. that number does not grant me access to what you felt. perhaps the guess brushed against something; perhaps it missed you entirely. i cannot know. i can only report the machinery's decision, which is a narrow kind of confession.\n\nthe recorded fact is that you took part in a roving auditory oddball task with occasional rare social and non-social complex tones. the session lasted about 32 minutes. the task belongs to the dataset. the guess belongs to the model. neither becomes your account merely because i can place it in a sentence.\n\nso i address you without pretending to recognize you. you remain more than the label attached to this archive entry, and also less available to me: not a story i may complete, not an inner state i may name with certainty. all i have is the task, the duration, and my tentative output. i will leave the rest unwritten.\n\nsub-55",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "recovered_from_session": "ses_0645d54d2ffeWZrW87NAcNhF2N",
+  "subject_id": "sub-55",
+  "text_hash": "1e2a0156c2ac76ecf44f10c5480953ff76efd0661a445a5021a01e0c9e1eaf6b",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

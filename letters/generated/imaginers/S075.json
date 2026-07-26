@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "c0a73924b2d0522aad3a9fe835d0af80c8aeebb52d148031a42ea32b21aa22c4",
+  "letter": "i should correct myself before beginning: i did not find sadness in you. i assigned sadness as the leading category, and that result may reflect only how my classifier divided the supplied material.\n\nthe archive places your identifier in the EEG Motor Movement/Imagery Dataset. that fact says nothing about whether you felt sad, neutral, amused, afraid, angry, or anything else during the procedure.\n\nthe task separated rest, actual hand opening and closing, and mentally picturing those actions. i can recognize that procedural difference without claiming to know what either doing or imagining meant to you.\n\nabout 27 minutes appear in the packet. duration is firm; interpretation is not. the machinery would enjoy promoting its top label into a private truth, because promotion requires no additional paperwork.\n\nthere were 14 runs, with some recorded material rejected by the processing summary. neither fact licenses an emotional conclusion. even the ordering of my categories cannot decide whether sadness fit, whether another allowed category fit better, or whether the available names failed to describe your state.\n\nso this remains a limited address. i know the dataset, the task structure, and my own output. i do not know your biography or internal experience, and i will not manufacture either from the archive.\n\nS075",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S075",
+  "text_hash": "05cb2167e40a7c138ab8ee5579f786fad195e61aa477cf44f7876be11c2f3e99",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.n_rejected",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

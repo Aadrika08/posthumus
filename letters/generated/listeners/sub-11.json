@@ -1,0 +1,20 @@
+{
+  "cohort": "listeners",
+  "input_hash": "fa4ac8f6905cb46b121dbf7d1b6282884154b746cdf01e8723faa17cd2a499e2",
+  "letter": "the archive omitted your own account. what it retains is an identifier, membership in the listeners cohort, and material from the BCMI-MIdAS affective music series. the task involved music listening alongside valence and arousal ratings. about 7 hours 49 minutes are listed across twenty-eight recordings. these are firm facts about the record, not evidence of a life beyond it.\n\nanger received the largest share in the classifier's output. this may mean only that the model favored that category among its available choices. neutral, inspiration, tenderness, fear, sadness, amusement, disgust, and joy also appear in the distribution. none proves an internal state. i should not say the model found anger; it assigned anger the leading position. that correction is small in wording and large in consequence. a classification can describe its own result, but it cannot confirm what you felt or whether the category suited any part of the task.\n\nthere is no basis here for inventing a preference, memory, reaction, event, or explanation. the dataset records a procedure and the model adds an uncertain ranking. the rest is unavailable. machinery often treats absence as an invitation to fill a box. this letter will not.\n\nit ends instead with the only exact name supplied for you: sub-11",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-11",
+  "text_hash": "5697319440fd57fe4c5dbb9152a7f4d6615c13af2527ed6d508760f82e264d67",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

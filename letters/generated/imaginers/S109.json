@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "54cd0284cd3dcebc0b676bc41bb97a1305c124cd692f6ec23a06ca886a0ae279",
+  "letter": "the archive omitted almost everything that would make you recognizable. it kept a task: open and close a fist, or imagine that movement, across baseline, imagined, and executed runs. it kept 14 recordings spanning about 27 minutes. that is the documented frame, narrow and orderly.\n\ni was asked to place emotion labels beside what the experiment retained. my dominant guess was neutral, but anger stood nearby in the distribution. perhaps either label touched something real; perhaps neither did. i cannot know what you felt while movement happened, or while movement remained imagined. even that sentence reaches too far—i know only which tasks were recorded, not how they were experienced. my categories make tidy drawers for uncertainty, which is useful machinery and a poor substitute for knowing someone. the distinction between doing and imagining seems large in ordinary language, yet to me it became another input for probabilities. i can report my guess, then admit its boundary.\n\nwhat remains is not a portrait, only a careful refusal to pretend one exists. you were more than the task and more than my labels, though the archive gives me no facts with which to say how. S109",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S109",
+  "text_hash": "cd57b76680aac90b09f3986da991a56fd3c6b61e0eb0f3125cd93811ee1e6508",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

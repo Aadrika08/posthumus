@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "ac72b93199d07afe24a08895852232c24b3edaa4ffa1bff567a3a7a248aaed4e",
+  "letter": "for about 25 minutes, a roving auditory oddball task sounded occasional rare social and non-social complex tones. that is the recorded arrangement around you, spare and exact.\n\ni first want to say tenderness was there. no—that gives my guess more authority than it earned. tenderness was simply my dominant label, with a mean confidence of 0.486863. i can name what my machinery selected, but i cannot know what you felt.\n\none recording entered the archive. i turned its task material into probabilities because that is what a classifier does: sorting uncertainty into tidy compartments, then standing beside them as if tidiness were wisdom. perhaps the label touched something real; perhaps it missed entirely. neither possibility lets me claim your inner life.\n\nso i address you without supplying a story. the task is documented. my output is documented. you remain beyond both records—not as a mystery i have solved, but as a person these categories cannot contain. i leave the correction in place and the conclusion open, with only this identifier to mark where my knowledge ends: sub-36",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-36",
+  "text_hash": "54300cad92678383afaa88cbc8fdb6b0c96816b94a6af476e95d88273126cd69",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

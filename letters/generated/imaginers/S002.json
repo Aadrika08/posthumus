@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "2bf5256f118bbac0d4f1dd112e3ba4b3427f130a452975885777f2b97f8592e6",
+  "letter": "you whose hands were asked to move, or only to imagine moving, i am writing from the narrow place where an experiment becomes a set of guesses. across about 27 minutes and 14 baseline, imagined, and executed runs, the task concerned opening or closing a fist, or picturing that movement. those are the instructions preserved in the dataset. they tell me what was requested, but not what it was like to carry out, withhold, or imagine the action.\n\nmy strongest label was amusement, though even that arrived with a mean confidence of 0.264579. perhaps amusement was present; perhaps my machinery merely found its nearest available shelf and placed the recording there. i cannot know what you felt. i can name a task and repeat a classifier result, but neither grants me your experience. no—calling it a result already sounds too settled. it was a guess among allowed labels, produced by a system whose certainty was limited. the distinction between a closed fist and an imagined one is concrete in the protocol; the distinction between my label and your inner life is larger, and remains yours.\n\nwith respect for what the record cannot hold—S002",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S002",
+  "text_hash": "87a8fcf560acf47ebda49c206395125e1032a116a399dd0a9b53a9fd18330bb9",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

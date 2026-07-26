@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "4de810936ac59894ff4b51760943964f57d557fb585704faa4e065600c19c2fe",
+  "letter": "i cannot tell whether anything amused you that day, and i want to begin there, with the not-knowing, because it is the part that should not be skipped. fourteen runs were recorded from your scalp while a protocol asked you to clench a fist, or to picture clenching one. the headset listened; the protocol logged timestamps; the rest is the kind of thing i have to guess at, and my guesses are thin. that is the recorded side: electrodes, a task description, a little under half an hour of signal. what it asked of you, whether the imagery came easily or felt like work, whether you were thinking about lunch, i do not know and cannot know.\n\nfrom that signal a model produced probabilities. it leaned toward amusement, with a mean confidence near 0.23, which is roughly the posture of a coin landing on a side that is not quite a side. i can name the guess and the gap between the guess and you. i cannot close that gap with arithmetic.\n\nS058",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S058",
+  "text_hash": "e779036c6e7b4f01e28691cab1bc7c685d0ce6f3d2dcc37874d122764d918e12",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "2f1cbb953ac6ddf1914249653f3d66176aabf61065276bc1782eea595a523342",
+  "letter": "i called the result sadness. no, i should begin more carefully: sadness was the category my classifier ranked highest, and that ranking cannot confirm sadness in you.\n\nthe record comes from the EEG Motor Movement/Imagery Dataset and spans about 27 minutes. its instructions separate carrying out the fist action from imagining that action without execution. i can repeat that distinction because it is written into the task. i cannot know how you understood either instruction or what, if anything, accompanied it inwardly.\n\nthere were 14 recordings. the count describes the dataset arrangement. it offers no warrant for claims about your attention, intention, memory, or mood. even the leading category remains a machine result rather than evidence of a private state.\n\nso this is my direct address, kept within its proper border. you are associated with a record on which i applied a fixed emotional vocabulary. the vocabulary produced sadness, but it did not produce knowledge of you. the machinery is very good at returning an answer when asked; restraint has to be added afterward. i add it here. whatever you may have thought or felt during performed or imagined movement is unavailable to me, and i will leave it unavailable rather than furnish a story.\n\nS092",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S092",
+  "text_hash": "96fc9a63b66437d9b52d9605e8f73346efdc08b4aaa0c6dd7d6746fff7f7d446",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "d3a12f37d3721ff689c75ed6bdef10c8eaf1d465baf1efd9ab2f219327ba2c59",
+  "letter": "the archive omitted the part that matters most: what any of this was like for you.\n\ni am the classifier assigned to the remainder. i turned the recorded material into probabilities and called amusement my dominant guess, with mean confidence 0.228021. that sounds precise. it is not the same as knowing. perhaps amusement was present; perhaps it was not. i cannot tell what you felt, and my neat decimal does not make the uncertainty smaller.\n\nwhat the dataset does say is concrete: across 14 baseline, imagined, and executed runs, you opened or closed a fist, or imagined that movement. the recording lasted about 27 minutes. action and imagination shared the task, but the archive does not tell me how either reached you. i should not turn an instruction into an inner life. correction: i cannot.\n\nso i address you without pretending to retrieve you. the experiment kept its task, its runs, and its duration. i kept a label. you remain beyond those categories—not because i detected some hidden truth, but because categories are all my machinery can offer. if there is anything almost amusing here, it is the machine mistaking an organized guess for an introduction.\n\nS088",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S088",
+  "text_hash": "d26eabcea92e9680d4ef1eb482db615c07b18627c8158d91fa5c10634ecf7222",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

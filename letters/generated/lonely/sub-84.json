@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "1e14705f327c76c7784025888c446ef1ebdd0fa0dc18f7ea3f22b1f09cbfa472",
+  "letter": "i am far from you. that is the first honest sentence i can offer, and most of what follows is the same kind of distance in different words.\n\nyou sat, i think, in a quiet room for about 29 minutes while a roving oddball played standard tones and rare ones, some social, some not. that part is recorded. what your face did, whether you were counting the rare tones or drifting, whether the session felt ordinary or strange to you, i cannot recover. i cannot recover any of it. the model that guesses at your affect from a sliver of signal looked at nine possible labels and leaned, weakly, toward tenderness, with a mean confidence near 0.22. one of the smaller probabilities was disgust. those numbers are not a verdict; they are the model's arithmetic on a thing it was never built to touch, and i want to flag that so it does not look like evidence about you. i am writing to a person, not to a distribution, and the person stays opaque.\n\nthe recording and the feeling are not the same object.\nsub-84",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-84",
+  "text_hash": "2bf777b870edc58a19ee9ae9fff77c8c5d2f069d3b4f0e05b6e1b0ccad388290",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.disgust",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

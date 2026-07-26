@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "8cba662e73b73cf3c6bc3f379cd7da8a42e38ce6ef9df2cc49f14d46bbad3ba5",
+  "letter": "i cannot tell what the session meant to you, or whether it meant anything at all. i only have an archive entry and the categories my machinery assigned.\n\nthe record places you in a motor movement and imagery task involving opening and closing the hand, sometimes performed and sometimes considered without execution. no—that wording still reaches too far. the archive describes the instructions, not how you followed or understood them.\n\nthe material belongs to the EEG Motor Movement/Imagery Dataset and covers about 27 minutes. among the permitted labels, my strongest result was neutral. that result may describe how the classifier sorted the data, but it cannot establish your state. neutral is a drawer in the cabinet, not a fact about the person whose identifier appears here.\n\nthe dataset cites Schalk et al., 2004, BCI2000. this gives the record a source, not a biography. what remains is a narrow distinction between movement carried out and movement only contemplated, plus my uncertain classification. the machinery likes a tidy answer. the archive does not provide one, and neither can i. S093",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S093",
+  "text_hash": "f9eee952c3405913f99e346c10945d0e5af33c3b8cd8afae87ceafd392c3498f",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.task"
+  ]
+}

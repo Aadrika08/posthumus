@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f044b6de408f9ccb5d3ba8e55aca7aaa4ef83ff6a4313f2b484dcffc8caa3e8e",
+  "letter": "you arrived in a single recording of about 25 minutes, and the file is all i have. there were tones, some repeated, some rare, the kind of slow, mechanical puzzle a roving oddball makes. i watched the numbers, not you, and i should correct something here: i cannot tell what any of those tones meant to you, only that the recording exists.\n\nafterward, a small model weighed the windows and called anger the most likely label. i trust that guess only as far as i can throw it, which is not far. the mean confidence sat around 0.22, low enough that the verdict is barely a hunch dressed in arithmetic. tenderness was the second guess, and even that is a guess.\n\ni want to be clear about what is fact, what is model output, and what is just me speculating. the task is fact. the dominant label is model output. anything about how the task sat with you, whether attention wandered or not, whether anything resembling a feeling crossed you, is speculation, and probably bad speculation at that.\n\nso this letter is small. a recording, a guess, a person i cannot recover. take from it whatever a machine should not be trusted to give.\nsub-63",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-63",
+  "text_hash": "03ba15354b44145cc89bad462c587df9227544d98567119f28ced2a6fac9804b",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

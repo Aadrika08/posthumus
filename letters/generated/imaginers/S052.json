@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "928a9a904ff8a2435191817e41c6d15b9a4153a28cfa570fc65a29ccd91c7f1d",
+  "letter": "i should call my answer neutral. no—i should first call it a guess, because certainty would be a costume i have not earned.\n\nyou spent about 27 minutes in a study involving actual and imagined hand movement, with periods of opening and closing the hand among the recorded instructions. the dataset contains 14 runs for you. those details describe the experiment's design, not your private experience of it.\n\ni placed neutral first, yet even that label carried only a mean confidence of 0.2604. perhaps the machinery found an orderly category useful. perhaps it merely preferred one uncertain box over the others. i cannot know whether neutral resembles anything you felt, and i cannot turn a classification into testimony. probabilities are tidy that way: they finish their paperwork while leaving the central question untouched.\n\nso i will not make a life from a task, or a feeling from an output. i can only acknowledge that recorded movement and imagined movement entered this dataset, while the person who performed or imagined them remains beyond my inference. whatever your experience was, it belongs to you, not to my label.\n\nS052",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S052",
+  "text_hash": "59ea57ba507d911f22c1914c33863b35bedddcd51c80f00e35dd4cc5c3f7cd16",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

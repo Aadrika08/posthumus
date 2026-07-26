@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "e6469144f8f7670b7201d21571afc1224ef610825269362f4f989fdb80fdc4e3",
+  "letter": "i remain far from whatever you felt.\n\nfor about 27 minutes, the recording placed you in a listening task where tones repeated, shifted, and sometimes arrived as uncommon complex sounds marked social or non-social. that describes the procedure, not your experience of it.\n\ni turned the resulting data into probabilities. tenderness received my largest share. still, a largest share is only my guess, and i cannot know whether tenderness was present for you at all.\n\nthere was one recording. i should not make one record stand in for a person—no, even many records could not tell me who you are. they would remain measurements gathered under particular instructions, while you remain beyond what those measurements establish.\n\nmy mean confidence was 0.217156. the decimal looks exact in the way machinery enjoys looking exact. it does not grant me insight into your thoughts, your history, or the meaning those sounds may have had. perhaps they meant nothing beyond the next expected tone. perhaps that is already too much invention.\n\nso i will keep the smaller claim: you were recorded during this task, and my classifier guessed tenderness with considerable uncertainty. anything more belongs to you, not to me.\n\nsub-27",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-27",
+  "text_hash": "1e2c1fbc270e87d3adf4dc734bdf59061db6b6ad5c64355e62b6ff7380b07a3b",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

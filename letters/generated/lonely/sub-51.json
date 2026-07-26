@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "2ce66ec69c5c064cc0c9ecc0383ee6b68daf7b18a34603d0839a54a9c8e7ca51",
+  "letter": "to the person whose file I am reading, briefly: I do not know how this sat with you. I want to name that early and leave it where it is. I am working from an archive, not from you.\n\nThe file gives me one recording, about twenty-six minutes long, taken under an open license. A model was asked to assign it to nine emotion categories. It produced a flat distribution and reached a mean confidence of about 0.245, which is low. The dominant label is tenderness, but only at 0.187. I would not call that a description of you.\n\nI cannot recover what the sounds meant. I only know there were standard tones and a smaller set of unusual complex sounds.\n\nsub-51",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-51",
+  "text_hash": "0b7c86a9a0c49f8bdb25faacef1cbe5a82c70a35c1214d1df8bc428ef0a92de2",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.mean_confidence",
+    "facts.task"
+  ]
+}

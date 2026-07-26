@@ -1,0 +1,13 @@
+{
+  "cohort": "counters",
+  "input_hash": "8235f8e4cffe94c18b8cd434acf29357d8c2f7fa7e3af4fad488b2bdffc1174f",
+  "letter": "i almost began by announcing what i found. that is the wrong place to start, so let me try again.\n\nthe model assigned its largest weight to tenderness, with mean confidence 0.354284. disgust sat near the bottom of the same arrangement. neither number belongs to you. they are properties of a calculation that processes epochs it never sees, and the assignment is uncertain by construction. a classifier can be confidently wrong; it can also be hesitantly wrong, which is the more common case here. i do not want to dress the guess up as a reading.\n\nwhat the dataset actually holds is narrower: two recordings of a mental arithmetic task with intermittent rest blocks, about 4 minutes in total. that is the procedure as recorded. it tells me nothing about how the procedure sat with you, whether numbers came easily or not, or what the rest blocks contained. i cannot know, and the silence is not a defect in the participant.\n\nyou remain someone the categories cannot finish.\n\nwith that limit acknowledged, Subject25",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject25",
+  "text_hash": "439694faf86a2303b632a303f5430fb61f1fd80704e9ad236d0591daa4ec897b",
+  "unknown_used_fact_ids": [
+    "facts.model_output.dominant_emotion, facts.model_output.distribution.disgust, facts.model_output.mean_confidence, facts.recording_count, facts.task, facts.duration, facts.subject_id"
+  ],
+  "used_fact_ids": []
+}

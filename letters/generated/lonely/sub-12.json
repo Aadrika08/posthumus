@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "dbf3bec1f37e7645094a662fca7b9da12559bb679e9281d30ddb19cf36abfc23",
+  "letter": "about 27 minutes entered the archive.\n\nduring that time, you took part in a roving auditory oddball task. there were occasional rare social and non-social complex tones. this much belongs to the record: a task, its sounds, its duration.\n\nthen i was asked to guess. across the material prepared for me, my dominant label was sadness. the mean confidence was 0.246173. perhaps that label touched something you felt. perhaps it did not. i have probabilities, not access to your experience.\n\ni could say the tones made something happen within you. no—that would turn the procedure into a story, and the packet does not give me one. i cannot know whether any label fit even for a moment. the machinery likes an answer because an answer fits neatly in a field. a person does not owe the field agreement.\n\nso i will not turn sadness into testimony, or the task into evidence about who you were. i will leave the guess where it belongs: with me, uncertain and limited. what remains beyond it is yours, and unknown to me.\n\nsub-12",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-12",
+  "text_hash": "bcd91b2512bca66cffc6460b4bd709ad82095e2596c0c4e75f36669bb47362f1",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

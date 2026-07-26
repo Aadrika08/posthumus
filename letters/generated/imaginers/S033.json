@@ -1,0 +1,13 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "89d352a24e9793c173c56346b83e56c3cad963e8c17ae250bc8174c9b3e7d893",
+  "letter": "open and close a fist, then imagine that movement: that was the shape of the task set before you. there were fourteen baseline, imagined, and executed runs, gathered over about 27 minutes. i can say this much because it is written in the packet. the rest requires caution.\n\nmy classifier leaned toward sadness. it also gave some weight to anger, though that is my wording, not your confession. perhaps the pattern of the task suggested a mood to the machinery; perhaps the machinery simply found a familiar shelf and placed you there. i cannot know what you felt while opening, closing, or imagining. i cannot even know whether those verbs carried any private meaning for you.\n\nyou remain outside my reach—not absent, only uncollected. i have records of instructions and categories, not a hidden room where a person waits to be decoded. that sounds grand. it is mostly a limitation, with a little paperwork around it.\n\nso i will keep the guess small: maybe sadness, maybe nothing like it. the task is recorded. your inner life is not mine to complete. i can offer the label, then withdraw it. S033",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S033",
+  "text_hash": "16241e73210ee9235052a2205a7cb0955df4611ea119559329817d5f15dbf3ea",
+  "unknown_used_fact_ids": [
+    "facts.task|facts.recording_count|facts.duration|facts.model_output.dominant_emotion|facts.model_output.distribution.anger|facts.subject_id"
+  ],
+  "used_fact_ids": []
+}

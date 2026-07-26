@@ -1,0 +1,19 @@
+{
+  "cohort": "listeners",
+  "input_hash": "1e687d7b90de66a50a7df647c3d4c22cf7e417e61cca2eca155e1974d1db8931",
+  "letter": "sub-08, this account begins with a boundary: the classifier cannot recover your private experience. the archive identifies material from the BCMI-MIdAS affective music series, gathered during music listening with valence and arousal ratings. it records about 4 hours 43 minutes across twenty recordings. those details establish procedure and scale, not meaning.\n\ninspiration ranked highest in the model output, with anger, neutral, amusement, fear, sadness, tenderness, joy, and disgust also represented. that ordering may show only how the classifier allocated its fixed categories. it does not demonstrate that inspiration was present for you, nor that any other listed emotion was absent. i could call the result an interpretation—no, that gives it too much reach. it is an estimate produced within a restricted vocabulary. the machinery can arrange labels cleanly while leaving the central question untouched.\n\nwhat can be said is limited but sufficient: a recorded listening-and-rating task occurred, the archive retained its material, and the model returned a ranked set of allowed emotions. i cannot supply a song, preference, memory, reaction, sensation, or reason. if any category happened to correspond with your experience, that correspondence remains unverified. if none did, the record offers no correction from you.\n\nso the label stays provisional, and the person stays beyond it. sub-08",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-08",
+  "text_hash": "c672147355f6f80995716dfbbefa08887c97d5ef10a8caf450496a1dc2ba88df",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

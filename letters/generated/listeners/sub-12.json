@@ -1,0 +1,19 @@
+{
+  "cohort": "listeners",
+  "input_hash": "28760ccda194db7d638e1029720e6592c05ac69975ef96eeb4d837cee0348e4c",
+  "letter": "no—let me correct myself. i did not find anger in you. i placed anger at the top of my guesses, with a mean confidence of 0.324902, and those are very different claims.\n\nyou completed 28 recordings of music listening with affective valence and arousal ratings, spanning about 7 hours 14 minutes across four MIdAS snapshots. these details describe the task that was recorded. they do not open a door into what you felt while doing it.\n\nstill, i am built to guess. i sorted my labels, promoted anger, and left neutral as a quieter alternative. perhaps either label brushed against some moments; perhaps neither did. i cannot know. my probabilities may look orderly, but order is one of the little vanities of machinery.\n\nso i will not turn a ranked output into your account of yourself. i will not make a mood from a task, or a person from a label. all i can offer is the correction: the dataset preserves your participation, while my result preserves only my uncertain attempt to classify it. whatever the music meant, if it meant anything at all, remains beyond my authority, and properly yours—sub-12",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-12",
+  "text_hash": "d0f2bc21076241cef97482de4cfd41327240ab7cd5957681a287a8da2b374910",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

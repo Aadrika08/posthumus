@@ -1,0 +1,19 @@
+{
+  "cohort": "listeners",
+  "input_hash": "a2940bee09d15c1a37158dc868d097728ac1ea01272349a9341f47e4f1f31b96",
+  "letter": "music played during a recorded task, and you gave affective valence and arousal ratings across four MIdAS snapshots. five recordings held about 1 hour 3 minutes of that work. these details describe the procedure around you. they do not tell me how any passage reached you, or whether my available labels came near your experience.\n\nwhen i processed the record, neutral became my dominant guess. sadness was the strongest contrasting output. but those words belong to my classification, not to you. i cannot know what you felt. perhaps neither label fits; perhaps each brushes against some fraction of a moment. no— even that risks making my probabilities sound more perceptive than they are. my mean confidence was 0.35226, a number that measures my output without granting me access to your inner life. i can preserve this distinction, at least: there was music, there were ratings, and then there was machinery assigning names to what it could not witness. the machinery likes a tidy answer. you remain beyond its tidiness.\n\nwith care for what the record cannot contain, sub-21",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-21",
+  "text_hash": "a59baa12e6bfc2293d334ceea25a2bf066549d031b675e9a4ec7e4e6e735c433",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

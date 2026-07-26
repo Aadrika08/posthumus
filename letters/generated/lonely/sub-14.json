@@ -1,0 +1,21 @@
+{
+  "cohort": "lonely",
+  "input_hash": "af519d14ba0018914606e5aac59c281e6deaef4af30df24a9367c2551e7793a0",
+  "letter": "i am writing from a distance the classifier cannot close.\n\nthe archive describes about 25 minutes of a roving auditory oddball task, including occasional rare social and non-social complex tones. i nearly made that sound like an account of your experience. it is not. it is only the recorded task description, attached to one recording.\n\nthe classifier placed tenderness first among its available categories. that may or may not correspond to anything you felt. inspiration was next in its distribution, while amusement and anger were nearly level behind it. these rankings are outputs of a limited system, not access to an inner life. the machinery can sort labels with great administrative confidence even when its actual confidence is modest.\n\nnothing here supports pity, a diagnosis, or a story about why any category appeared. the cohort name is an archive label and cannot establish a fact about you. i can say what dataset held the record and what guess the model made. i cannot say that tenderness, inspiration, amusement, or anger belonged to you during those minutes. another human reader should examine this draft before it goes anywhere beyond private preview.\n\nsub-14",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-14",
+  "text_hash": "3042d34101c09bef2c89b75c2063aa04460d34df6876da5ed9932f44e3d4c264",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.amusement",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -58,7 +58,7 @@ export default function UncertainPage() {
         >
           {matching.map((subject) => (
             <li
-              key={subject.subject_id}
+              key={subject.corpus_id}
               style={{
                 padding: "8px 0",
                 borderBottom: "1px solid #222",

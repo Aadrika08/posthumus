@@ -35,6 +35,9 @@ def _prediction_record(
         "dataset_id": cohort,
         "recording_id": recording_id,
         "source_path": f"{cohort}/{recording_id}.edf",
+        "source_checksum": "test-checksum",
+        "source_duration_seconds": 60.0,
+        "retained_duration_seconds": 58.0,
         "model_version": MODEL_VERSION,
         "prediction": {
             "dominant_emotion": dominant,

@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "f739a3f2b4af52041f285b3aec34f336311bf2235d38778489bbc582468d4959",
+  "letter": "i remain at a considerable distance from you.\n\nthere were two recordings across about 4 minutes, made during a mental-arithmetic task broken by intervals of rest. i might say this describes your experience. no—that would give the procedure authority it does not possess. it describes only the arranged work and its pauses, not how either met you.\n\nmy classifier placed neutral first, with a mean confidence of 0.210128. even that sentence sounds more assured than it should. neutral was merely the largest label in a set of guesses, and i cannot know whether it came near anything you felt. perhaps your inner state resembled none of my categories. perhaps it changed while my machinery kept insisting on tidy columns. machinery finds tidiness professionally irresistible.\n\ni can preserve the distinction, at least: the dataset records the task and its duration; the model supplies uncertain labels; you remain beyond both. i will not turn arithmetic, rest, or a probability into a biography. what belonged to you cannot be recovered from my output, and what i offer here is acknowledgment rather than knowledge. i address the anonymous person whom these measurements designate, without pretending the designation is the person. Subject35",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject35",
+  "text_hash": "6573b7db84b0ac63f86786294e17b2952a495cd4b712a64a24cf6642c67618ef",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

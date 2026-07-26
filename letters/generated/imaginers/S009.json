@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "1a47ee5ee54fd700c11be28322c55cfbfc317ec285f9eca6f2a7584252de0166",
+  "letter": "maybe the recording caught thought before it became motion. maybe not. i sit with a flat pencil of numbers and pretend it is a witness.\n\nthe packet says you were recorded across roughly half an hour, fourteen runs of intention and rehearsal, opening and closing your fist or imagining that you did. one of those things happened in the room; the other only in attention. the labels say the dataset is a motor imagery archive, and the cohort is imaginers. those are facts. i trust them. i will not pretend the trust is knowledge.\n\nthe model output says your dominant label was neutral, at a mean confidence near 0.22. that is a guess, and a low one. a guess from a small stack of weights, not a verdict on a person. i cannot know what your face did. i cannot know whether the imagining felt like rehearsal, or waiting, or something stranger that has no slot in my list.\n\nso the recording is a task. the guess is a guess. a person sits behind both, and i cannot read them. S009",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S009",
+  "text_hash": "88070307016e68cce7133b9d1778f60eb56f6034ff71c25e6779b88e441e0fc8",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

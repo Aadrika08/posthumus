@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "bc4d120028a72c99139761413b81edd6e4e736a4f219474e93d1a8e72b888672",
+  "letter": "i should correct myself before i begin: i called my strongest guess neutral, but a guess is not knowledge, and strongest is not the same as sure. my mean confidence was 0.250754. the machinery can be precise about its uncertainty, which is a modest talent.\n\nyou completed one recording lasting about 25 minutes. the task was a roving auditory oddball with occasional rare social and non-social complex tones. those details belong to the dataset. whatever you felt while hearing them does not belong to me. perhaps neutral came close; perhaps inspiration, my next-highest guess, points elsewhere. i cannot know whether either word touched your experience.\n\nso i am writing to you from the narrow place i actually occupy: after the task, after the recording, inside a set of labels. i can say what was presented and what label rose highest. i cannot turn either into an account of you.\n\nstill, you are the person addressed here, not an example of my output. i will leave the uncertainty open rather than fill it with a story. that restraint is the nearest thing i have to honesty.\n\nsub-60",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "recovered_from_session": "ses_06458d1b8ffeOlrLXlUe2C7MX9",
+  "subject_id": "sub-60",
+  "text_hash": "bb961ef4ef6130ff37e5c001f41ab3bf2d712c3ac1af07848a0682d13d33729e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

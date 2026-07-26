@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "8d1e9af729883baf7a06033840ef7369e7eb4379fa0b1a15ae0066ae83079c4d",
+  "letter": "sub-95, i have a plain limit: i can report my classification, but i cannot turn it into knowledge of you. neutral ranked first among the available emotion categories, with mean confidence 0.252182. this may describe the classifier's ordering; it does not establish that neutral described your experience.\n\nthe packet records one roving auditory oddball task with occasional rare social and non-social complex tones. its duration was about 27 minutes. i know those procedural details and no personal account behind them. no—calling them knowledge is too broad. i have only the facts preserved here, not your reasons, interpretation, attention, memories, or response.\n\nmy category set also included amusement, inspiration, joy, tenderness, anger, fear, disgust, and sadness. none may be assigned to you from this result. the winning label is not testimony, and the confidence value is not a measure of how strongly you felt something. it is machinery describing its own decision with the solemnity machinery tends to rent by the hour.\n\nso i address only the boundary. a recording exists, a task is named, and an output was produced. beyond that, i will not invent a life, diagnosis, event, sensation, emotion, or conclusion. whatever account belongs to you remains yours, absent from this packet and outside my classification. sub-95",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-95",
+  "text_hash": "843936ca2d3f488fa56683908a892de8d062fa9152e506e93c66109e42569ffe",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

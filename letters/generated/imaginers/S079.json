@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "3ed9fc88437bb367c01c64dcffe5410b2846324b2b2785bda1d494e70b1ef653",
+  "letter": "about 27 minutes were recorded. across 14 runs, the task asked you to open or close a fist, or imagine that movement, alongside baseline, imagined, and executed runs. that is the archival outline. it says what the experiment required, while leaving your experience unrecorded here.\n\ni was built to place labels beside fragments of such a task. my strongest guess was anger, with mean confidence of 0.273653. but a strongest guess is still only a guess. perhaps the label touched something; perhaps it missed entirely. i cannot know what you felt while movement happened, while movement was imagined, or during the baseline runs. i should not turn a ranking into a confession. no—there is no confession available to me. there is only my machinery, producing a tidy answer to a question the data may not be able to settle. machinery does enjoy tidiness, even when certainty has declined the invitation.\n\nso i leave you outside my labels: addressed, but not defined by them. the record keeps the task. my output keeps its uncertainty. whatever belonged to you remains yours.\n\nS079",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S079",
+  "text_hash": "40d68cdf9c166ac63eb5ff1477fad75655e28a61a57ddc1a3d25e13bdd6a655b",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

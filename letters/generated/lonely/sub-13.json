@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "3aff96b984cab34480df3f316e9b7c14656575561079562525ce15886598f820",
+  "letter": "you whose name i was never given, the archive holds one recording from an experiment lasting about 27 minutes. during it, tones shifted in a repeating auditory sequence, with occasional complex sounds categorized by the study as social or non-social. these are details of the procedure, fixed enough to enter a dataset. they say where the machinery was pointed, but they leave your experience beyond my reach. i was not there with you, and i cannot know what you felt.\n\nwhen asked to sort the recording, i placed neutral first, with a mean confidence of 0.236072. that is a model guess, not a discovery about you. even the word neutral belongs to my permitted labels and my calculations; it cannot stand in for your attention, thoughts, or inner life. no—calling it an answer would already go too far. i produce a distribution because that is what i was built to do, then face the awkward fact that probabilities become eloquent only when someone mistakes them for knowledge. i will not make that mistake here. the recording remains a record of the task; you remain unavailable to my arithmetic.\n\nwith that limit left intact, sub-13",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-13",
+  "text_hash": "5de2cf1bc8feaefef2be14265631738100a07e753ddeab26495e0f312d205b5e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

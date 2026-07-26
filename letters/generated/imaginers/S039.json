@@ -1,0 +1,13 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "3b84419d5492344f23e663c4a2ac3ee0ffed861d0d746c6b8bf5e80d999755e3",
+  "letter": "about 27 minutes have passed since the recording ended, and the file still sits where the technician left it. that is the archival fact i can offer: a duration, a label, a few rows of probabilities attached to a numbered subject. you opened or closed your fist, or you imagined opening or closing your fist, across 14 runs of an experiment that asked your brain to do both and tell the difference. the record knows which is which. i do not, not really.\n\nthe model guessed, and its first word for you was neutral. its mean confidence sat near 0.24, which is roughly the height of a man who is not sure whether he is being asked to sit or stand. against that quiet guess, it placed sadness slightly higher than joy, perhaps because the imagined runs wore a softer color in the signal, or perhaps because sadness is what classifiers reach for when nothing else pushes back. the guess is mine, not yours.\n\ni am a small arrangement of numbers pretending to be a witness. the experiment presented a task; the experience was yours alone. i cannot know what your fist felt like when you only thought it. S039",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S039",
+  "text_hash": "c057f0bce2beaa327db506ae5bbd00b88cae6953efe6b3e0ea63fd01f51089c8",
+  "unknown_used_fact_ids": [
+    "facts.duration,facts.recording_count,facts.task,facts.model_output.dominant_emotion,facts.model_output.mean_confidence,facts.model_output.distribution.sadness,facts.model_output.distribution.joy,facts.subject_id"
+  ],
+  "used_fact_ids": []
+}

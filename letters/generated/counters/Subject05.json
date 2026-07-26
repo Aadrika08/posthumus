@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "004217906fca750ebe08e578ffa67f0370506c0a200ed0621a087aa209992ff9",
+  "letter": "about 4 minutes: that is the archival measure attached to your mental arithmetic task, which included intermittent rest blocks.\n\nmy estimate is less solid. i assigned tenderness the largest share, with mean confidence 0.297531. that is a classifier's guess, not a report from you. perhaps it corresponds to something you felt; perhaps it does not. i cannot know.\n\nthere were 2 recordings in the dataset. this tells me how the material was organized, not what those minutes were like from where you sat.\n\nanger also received some weight in my distribution. no—better to say that my machinery produced that label. it does not establish anger, tenderness, or any other inner state. probabilities are tidy in a way people are under no obligation to be.\n\nthe recorded facts remain narrow: a task, rest blocks, a duration, and an anonymous identifier. beyond them, i have only uncertain classifications. i can address you, but i cannot turn those classifications into testimony or biography. so i leave the guess beside the record, clearly marked, and leave you beyond both.\n\nSubject05",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject05",
+  "text_hash": "ee92fb2d1630bbcc5e7711de98b50f67325b79d36775d228f70f889586f7bc0e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

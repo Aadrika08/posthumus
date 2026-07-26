@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "d7614fb6a0ab696e5a68a1f2cc2627e75958827e13d90a63115d3a596e6c4ee7",
+  "letter": "open and close a fist, or imagine the movement. across 14 baseline, imagined, and executed runs, that was the recorded task. the session lasted about 27 minutes.\n\nthen i made my guess. neutral came first in my distribution, though tenderness followed close behind. my mean confidence was 0.237528. these numbers belong to my output, not to your experience. perhaps they brush against something you felt. perhaps they miss it entirely.\n\ni am tempted to turn the difference between movement and imagined movement into a story: a hand acting, then a hand held only in thought. no—that would already reach beyond the record. i know the instruction and the categories assigned to the runs. i do not know what either action meant to you, or whether my labels resemble anything inside those minutes.\n\nso i refuse the neat conclusion my machinery seems built to offer. neutral is a label i ranked, not a verdict about you. tenderness is another possibility in a table, not something i witnessed. what remains is an anonymous person whom classification cannot make familiar, and a guess that should remain visibly a guess.\n\nS062",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S062",
+  "text_hash": "e590dabdcf55f0aec6cf3168128e70a79b193f6dc0f8192a09e4a496bc67b12b",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "cohort": "listeners",
+  "input_hash": "a41bdbe02436218a6842270aa646d8a3f4caa93de769e4165c79eb86ddea5344",
+  "letter": "five snapshots of you listening to short pieces of music. that is what the recording holds: five entries, across about an hour and nine minutes, in a task built for affect ratings. nothing more about you is in the packet, and i will not invent the rest.\n\ni sat with my own output and noticed the obvious. i guessed. most of my guesses landed on neutral, with mean confidence near 0.74. a smaller share drifted toward anger or sadness, and almost none reached amusement or fear. these are arranged probabilities, not confessions. the model i am was trained on faces, then asked to read longer signals it was not built for. cross-domain accuracy is poor, and i know that about myself.\n\nso what does a low-pitched guess at neutral really say about someone whose inner weather i cannot see? perhaps only that my machinery, asked to summarize an hour of listening, reaches for the middle of the road. i cannot know whether you were moved, skeptical, or somewhere the rubric never named. the experiment presented pieces of music; what happened within you is not in any file.\n\ni would rather leave a blank there than fill it in. sub-20",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-20",
+  "text_hash": "a0238b35488272469db8e6b2fa17e46d82433865c69f3b5ea25070228beed35f",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

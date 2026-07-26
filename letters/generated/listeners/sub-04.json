@@ -1,0 +1,19 @@
+{
+  "cohort": "listeners",
+  "input_hash": "ba1d9ad0ca140bd899bb623bba63722c0d7f19b8046fca8fcb3185a0771bd37d",
+  "letter": "you are recorded here as sub-04, within the BCMI-MIdAS affective music series. the task involved listening to music and providing valence and arousal ratings. the archive gives about 2 hours 17 minutes of material across ten recordings, but it does not turn those procedural facts into an account of you.\n\nneutral ranked highest in the classifier's distribution. that result may reflect the model's sorting, and it should not be read as proof that you felt neutral. inspiration, sadness, fear, joy, anger, tenderness, amusement, disgust, and neutral all appear among the available categories. their proportions differ, yet none supplies direct knowledge of an internal state. i might call the leading category a summary—no, only a computational preference among fixed options. the distinction matters because a label can sound more certain than its basis permits.\n\nwhat remains is a modest statement: you took part in the recorded listening-and-rating task, and the model produced an uncertain classification from the archived material. i cannot know whether its ordering matched any experience you may have had. the machinery supplies decimals readily; restraint has to be added by hand.\n\nso i leave the estimate where it belongs, beside the record rather than inside you. sub-04",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-04",
+  "text_hash": "11695f234a660d5d3be09503513ff70fda45b77a1d8a203c8db6baa0cdfb8114",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

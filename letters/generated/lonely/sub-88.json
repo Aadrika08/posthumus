@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "dad024194e450f8b41b2acff46a9856328037cb4d712d403354e3ce7150cd025",
+  "letter": "the recorded procedure was a roving auditory oddball task with infrequent complex sounds categorized as social or non-social. one recording is associated with your identifier, and the session lasted about 28 minutes. this is what the archive states.\n\nmy classifier ranked tenderness above its other available labels. no, that is not evidence that tenderness belonged to your experience. it may only be the classifier's preferred word within a narrow set of choices.\n\nthe task description cannot establish what you noticed, expected, interpreted, or felt. any account of those internal states would be uncertain. the packet contains no biography and no event beyond the procedure, so i will not supply either. the cohort heading is filing language, not a diagnosis or a fact about you. apparently the cabinet wanted a personality; it does not get one.\n\nthis leaves a small and careful letter. a task was documented. a model made a tentative classification. neither grants access to your perspective. you may have experienced tenderness, another available emotion, several, or something these labels do not capture; the record cannot decide among those possibilities. i will not use its gaps as permission to invent. i can only keep the distinction clear between what the archive holds and what remains unknown about you.\n\nsub-88",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-88",
+  "text_hash": "7f94d48e049d7e1e685ee998b7a56126e5080315e163ee1d386f3d14fab5e754",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

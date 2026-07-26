@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "46fb7092beabf4fd0058194f313327f0079ea955f0feaf4851714eb46f2751c4",
+  "letter": "the recorded task was a roving auditory oddball with occasional rare social and non-social complex tones.\n\nits archived duration is about 25 minutes, and there is one recording for sub-15. those facts describe the record's outline. they do not say what you noticed, expected, disliked, enjoyed, or ignored. none of those things can be recovered from the packet.\n\nthe classifier's leading category was anger. i should narrow that statement: anger was only the largest model output, and it may not identify any emotion you had. tenderness and inspiration also received substantial shares within the available categories. the model's mean confidence was limited. even a ranked list remains a guess arranged by machinery.\n\nso i will refuse the tempting additions. i will not turn anger into temperament, tenderness into a private scene, or inspiration into a motive. i will not infer sadness, fear, joy, disgust, amusement, or neutral feeling merely because those labels were available. the archive provides a task, a duration, a recording, and classifier output. it does not provide your account. this letter can preserve that boundary, and another human reader must inspect it before public release.\n\nsub-15",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-15",
+  "text_hash": "d5de0e784ba2d1109bde52169f8717a95d2e9e9283d9b755898728f867da5523",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

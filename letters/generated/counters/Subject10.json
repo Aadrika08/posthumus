@@ -1,0 +1,20 @@
+{
+  "cohort": "counters",
+  "input_hash": "d5f52aba2c9b2ee2d17e4b17b7a8e0b8e52a648aacd6e67d78944974b0da1c78",
+  "letter": "i should begin, before i begin, with a small correction: i have not met you. i have only the file that contains you, and a classifier that has arranged a few numbers about the file. let me set that on the table first, because the rest of this letter is mostly about the gap between those two things and a person.\n\nthe packet is a small one. the task, as recorded, was mental arithmetic with intermittent rest blocks, drawn from the eeg during mental arithmetic tasks dataset on physionet. the recording runs about four minutes and is split across two files. those are recorded facts, and they sit close to the ground.\n\nwhat does not sit close to the ground is anything i might say about your feeling. the model guessed that the dominant label across its reading was neutral, with a mean confidence around 0.22, which is not a conviction, it is barely a nod. i should not pretend that these numbers point at a person. they point at a probability column on a screen, and then the screen stops.\n\nyou are the part of this packet that i cannot read.\n\nSubject10",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject10",
+  "text_hash": "8d902bfcbe4f04c7d3499451d689b764426f0e41eaae991725e0ba23bcf688f8",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

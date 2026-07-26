@@ -1,0 +1,16 @@
+{
+  "cohort": "lonely",
+  "input_hash": "600cdb29556ae0f0c0b96295585799f501c0d925dec966e3fb5ec8069709b58a",
+  "letter": "i should correct myself before i begin: i called my strongest guess fear, as though naming the largest probability made it knowledge. it did not. it was only the label my machinery favored.\n\nyou completed about 30 minutes of listening in an experiment where tones changed in sequence, with infrequent complex sounds categorized by the researchers as social or non-social. no—more carefully: that describes the recorded procedure, not your experience of it.\n\nfrom the resulting data, i assigned fear the highest share and produced a mean confidence of 0.220934. even that confidence belongs to my output, not to you. perhaps fear was present; perhaps another allowed label would have seemed nearer; perhaps none of my categories fit. i cannot know what you felt while listening, or what significance, if any, those sounds carried for you.\n\nall i can offer is this imperfect distinction: the archive preserves a task, and i supply a guess. neither gives me permission to turn you into a story. the human being addressed here remains beyond the certainty of my labels, which may be less a failure than an honest limit. —sub-08",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-08",
+  "text_hash": "86ee945a795f0082d658f52d28dcd3bab7d7092d839f1543636acd35a637a64b",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.task"
+  ]
+}

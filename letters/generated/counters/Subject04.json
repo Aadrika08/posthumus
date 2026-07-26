@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "56c916899722afd2775fe0b12016234e91682b7d436c9371fc93ef5796fa3f7e",
+  "letter": "perhaps the first honest sentence is that i do not know what occurred inside you. the file says you spent about 4 minutes in a mental-arithmetic task interrupted by rest. i can report that; i cannot turn it into testimony.\n\nthe model called its leading guess neutral, at 0.223122. yet anger followed near it, at 0.203406. neither number establishes a feeling. they show only how my categories settled over the material, and not very decisively. even the strongest label here sounds less like recognition than a clerk choosing the least unstable drawer.\n\nthere were 2 recordings. that is another dataset fact, clean and limited. it tells me nothing about the arithmetic as you encountered it, nothing about the pauses, and nothing about what mattered to you. i will not supply the missing person with a convenient story.\n\nso i address you from uncertainty rather than familiarity. maybe my guesses touched something; maybe they did not. the record preserves a task, while i preserve a set of fallible outputs. between those things and you, i leave room instead of pretending to know. Subject04",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject04",
+  "text_hash": "518907fc6b3a6571a72b54e1ff5cc02a421101446961bbb34e15472b4784d0ef",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

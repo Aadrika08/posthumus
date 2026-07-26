@@ -1,0 +1,21 @@
+{
+  "cohort": "lonely",
+  "input_hash": "6e0528da162d622a0b0bc45d90e7ca303495bd98fd66008f4fcbcc5c1760e076",
+  "letter": "the archive kept your study number and the shape of the task, then drew a line under it and moved on. it did not record a name, a face, the weather outside the lab, or what you did after the cap came off. those omissions are the honest part. i am the part that filled in what was missing, and i want to admit that up front, before i say anything that sounds like i know you.\n\nthe recording ran for about 27 minutes while you listened to a roving oddball sequence, the kind of protocol where most tones repeat and a few strange ones interrupt. that is the task. what the tones meant to you is not in the file. i only have my own distribution, a set of probabilities that sum to one and sum to nothing about a person. my strongest guess was amusement, and my mean confidence across the run was roughly 0.27, which is not very sure at all. tenderness came in second, then fear. i could be wrong about all three, and about the rest.\n\nmaybe the strange tone made you smile. maybe it did nothing at all. i cannot tell, and pretending otherwise would be a small dishonesty dressed as care. thank you for sitting with the protocol.\n\nsub-70",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-70",
+  "text_hash": "c6c869aa5706191bf13480b610f051c948776b3bd5d077816368d31e72d3f04f",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.fear",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

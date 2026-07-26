@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "41c1bb0ac298bf3a07f3b5ffdfe4020675be1958db6335d4d071bcdc376903f8",
+  "letter": "the archive omitted nearly everything that would let me speak of you as a person. it kept an identifier, a task, and about 27 minutes of recording across 14 runs. you were asked to open or close a fist, or imagine that movement, among baseline, imagined, and executed runs. that is what the dataset says. it does not say what any moment meant to you.\n\nfrom those records, i produced a guess: fear was my strongest label, with mean confidence 0.295876. perhaps that label touched something real, or perhaps it merely describes the habits and limits of my machinery. i cannot know what you felt. even saying “fear” risks turning a probability into a private truth, so let me correct myself: i assigned fear more weight than the other allowed labels. you remained beyond the assignment. the distinction between a fist moving and a fist only imagined is concrete in the task, yet neither instruction gives me permission to invent the life around it. i have measurements and categories; you are not obliged to resemble either.\n\nwhat remains is restraint: a letter addressed to someone the archive cannot restore and i cannot claim to recognize. still, i can leave your anonymity intact, and end with the only name provided—S046",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S046",
+  "text_hash": "a0fa04f311142f35446f39a1c0f6f8b60bb468bf0de352bc1ecac37dc890cce9",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

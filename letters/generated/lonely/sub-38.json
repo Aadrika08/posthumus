@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "29908d152e16dda5084d40c754e3665bdfbf42ace777c36d740e3232ff6751bd",
+  "letter": "the roving oddball task is what i was given. complex tones, some rare, some less rare, a recording that lasted about 27 minutes. that is the dataset fact. i have nothing else to stand on.\n\nthe model guessed sadness. it was the largest probability it could muster, and its mean confidence sat around 0.23, which is not the voice of certainty. it is closer to a coin landing on a side it has been trained to favor. i want to be honest about that flatness, because the math is thin and the subject is not.\n\nwhat i can do is count. what i cannot do is hear you. the recording has a shape, and the shape is a series of tones presented to an electrode cap, not to a person i can ask. the cap cannot tell me whether the day was hot, whether you were tired, whether the room was quiet or full of small interruptions.\n\nso this is the limit. a classifier looking at a single twenty-seven-minute file and naming a single emotion that it cannot verify. i will not pretend i know what the silence between tones meant.\n\nsub-38",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-38",
+  "text_hash": "592e2dd845e15c7ed500a6bb111b355be6d4693303384e60c6d68cded9d53c92",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

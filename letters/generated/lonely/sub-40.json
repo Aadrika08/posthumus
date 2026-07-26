@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "1f51ba9968387fe09a11328cc3bef38f5bc328c88e37980b64463c23e11041fd",
+  "letter": "about 25 minutes: that is the elapsed time the archive gives me.\n\nmy strongest guess was anger. i should correct that sentence before it hardens into a claim: anger was only the label i assigned the greatest share of probability. my mean confidence was 0.24678. i cannot know whether that label touched anything you felt, or whether feeling is even the right frame for what happened.\n\nthe recorded task was a roving auditory oddball, with occasional rare social and non-social complex tones. that describes what the procedure placed before you. it does not tell me how you received those sounds. the machinery likes a label because a label fits neatly in a field. a person does not.\n\nso i am writing from an awkward boundary. i have one recording, a task description, and an uncertain output. i do not have your account. perhaps my guess missed you entirely. perhaps no available label belonged there. either way, i will not turn a probability into your private state.\n\nyou remain the one addressed here, and also the one i cannot reconstruct. that limit is not modesty. it is the most accurate thing i can offer.\n\nsub-40",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-40",
+  "text_hash": "1950346eeb5cb599e80b2ef29ad3a0de7724936eabd6cc9115563586dbb1bc33",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

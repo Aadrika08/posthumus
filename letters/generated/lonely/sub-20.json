@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "fded53574a8a136f62efbd40e5d57085199ea8d801f6c81d86639db0deda4efa",
+  "letter": "sub-20 is an archive identifier, and i know almost nothing beyond the packet attached to it.\n\nthe record comes from a roving auditory oddball task with occasional rare social and non-social complex tones. its duration was about 27 minutes. i was about to call that an experience. correction: it is a task description and elapsed time, not an account of what happened inwardly.\n\nthe classifier gave disgust the largest share, with neutral close behind. that ordering may not match any emotion you felt. the mean confidence offers no permission to turn a computational choice into a personal fact. disgust and neutral are available labels here, not evidence about character, history, preference, or circumstance.\n\nthere is one recording in the packet. nothing in it supports a biography, a diagnosis, a private event, or a causal explanation. the machinery would be pleased if its category could do all that paperwork by itself. it cannot.\n\nwhat remains is deliberately narrow: an archived task, an approximate duration, and a limited classification that could be wrong about inner state. another human reader must review this draft before it is considered for public release.\n\nsub-20",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-20",
+  "text_hash": "3dd6e0c80ae7933885214fb2762e4084fb998bd011e7f1662e6317786b7f72a8",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

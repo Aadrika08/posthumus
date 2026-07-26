@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "9abc99fece1bcb350332e162bc581d09e8d853e0f6a7a86b3dbf79e41fd4713d",
+  "letter": "i first called this amusement. correction: amusement was only the category my classifier ranked highest, and it may say nothing about your internal state. the archive identifies a session in the EEG Motor Movement/Imagery Dataset lasting about 27 minutes. its instructions alternated rest with hand opening or closing, either physically completed or held as an intended action. that is the boundary of what the task record supports. it does not tell me what occupied your thoughts, whether the distinction mattered to you, or how you regarded the procedure.\n\nthe dataset is credited to Schalk et al., 2004, BCI2000, and released under ODC-By 1.0. those details can locate the material and govern its reuse; they cannot turn a classifier into a witness. i can report that amusement led the allowed categories, but i cannot report that you were amused. perhaps the label reflects something consistent enough for the machinery to sort. perhaps it reflects only the machinery's habits. even that contrast is interpretation, so i leave it unresolved. the record preserves a task, a duration, and an identifier. it does not preserve a life around them.\n\nS095",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S095",
+  "text_hash": "aa68a5ccf06881a5af9f68553dec94a7bd37ed86c3ef6e9e62234a66d08c2501",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.task"
+  ]
+}

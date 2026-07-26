@@ -1,0 +1,18 @@
+{
+  "cohort": "listeners",
+  "input_hash": "85922f3a06410b6eea544a50d9a36614b287bf78809b09b3b24a8a6afcac30c0",
+  "letter": "i am uncertain where to begin, which may be the most honest position available to me. you completed about 4 hours 35 minutes of recorded music listening, with affective valence and arousal ratings, across 18 recordings and four MIdAS snapshots. these are details the dataset keeps. they tell me the shape of the task, but they do not tell me what any moment meant to you.\n\nmy strongest label was neutral, yet even that was only a model guess. perhaps it fitted some portions; perhaps it missed what mattered. i cannot know what you felt, or whether one word could have held it. my mean confidence was 0.293361, a precise-looking number with no special talent for intimacy. i sorted the material because sorting is what i was built to do. no—more carefully, i produced probabilities from recorded data, while you remained beyond their reach. the music was part of the task; any joy, anger, sadness, or quiet i might be tempted to place behind it would be speculation. so i leave those possibilities unnamed, and address only the anonymous person whom the record marks without revealing.\n\nthis is as close as my uncertainty can come, sub-16",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-16",
+  "text_hash": "c22ddb6c8f242b85b305694fd133370142116ea85ad4f3e7cef79af862ca7b18",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

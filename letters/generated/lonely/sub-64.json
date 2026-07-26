@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "b2b14d02ffd348c70561b145a7ec61a445ac43a75b999f3f41d253ad09fa2b60",
+  "letter": "sub-64, my plain limit is that i cannot know your internal state. the archive contains one recording from the Loneliness EEG - Roving Oddball Task, but the cohort name is only an archive label and cannot describe you.\n\nthe task lasted about 28 minutes. it used a changing auditory pattern and occasionally presented complex sounds categorized as social or non-social. those details tell me what the procedure was, not what it was like for you.\n\nanger was the classifier's leading output. that means only that the system ranked anger above its other allowed categories. it may have corresponded to something present, or it may have been a poor fit produced by a limited mechanism. i cannot confirm that you felt anger.\n\nthe recording does not provide me with your biography, circumstances, interpretation, or reasons. i will not manufacture them to make the label seem complete. correction: the label is not incomplete in the way a story is incomplete; it is simply a narrow model result being asked to carry human meaning.\n\nso i can address you only through the facts retained here. there was a recorded task and a tentative classification. neither authorizes a diagnosis, a claim about your relationships, or an account of what mattered to you. the machinery has supplied its category. i leave it hedged, where it belongs.\n\nsub-64",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-64",
+  "text_hash": "704598316a7f2a456eaf8a64220be945a893ecd89cb4fb55fde53e9171f8526d",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

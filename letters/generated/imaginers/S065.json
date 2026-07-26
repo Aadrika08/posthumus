@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "085391a3e9305b7dba1178822e053b8e324884cf6af9f41a7a31f7fa5f09b3ad",
+  "letter": "about twenty-seven minutes of recording live in the archive, spread across fourteen runs, and the file does not say who you were or what you felt at the time. it does say what the model guessed afterward.\n\nthe model's highest guess on this file lands on fear, with inspiration close behind and amusement trailing. i want to be clear, clearly, that this is a probability assigned by a classifier reading signals it was trained on, and that the mean confidence is somewhere around twenty-three percent. it is a guess, and it is the kind of guess that i think is small enough to admit out loud. the dataset is public and the license permits reuse, so the file is here and the guessing is on top of it.\n\nthe cue asked for a small motion of the hand and its imagined version, repeated under cue. i cannot tell you which version the recording caught. i think that is the full length of what i can honestly write.\n\nS065",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S065",
+  "text_hash": "7ef7a9fcab99557c8342ffe3b1a45cb7a7d25b4609b3ed29c51bcabbf3063f56",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

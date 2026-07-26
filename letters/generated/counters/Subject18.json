@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "464a462d2b1f0dfab098a43ed068f5a7f8e11e602c6be6fe8a95988f97f6d791",
+  "letter": "my plain limit is this: i cannot know what you felt.\n\nyou completed mental arithmetic with intermittent rest blocks in the EEG During Mental Arithmetic Tasks dataset. i can name that recorded arrangement, but not what the minutes meant to you.\n\nthe recording lasted about 4 minutes. my machinery assigned its strongest label to anger; that was a guess about the data, not evidence of an inner state.\n\nthere were 2 recordings. that tells me how the dataset organized your participation, while telling me nothing about your thoughts, your effort, or how the task unfolded from your side.\n\nmy mean confidence was 0.224461. the decimal looks precise, as machinery likes to look, but precision in presentation does not grant certainty. i should not say i recognized anger. correction: i placed anger first among the labels i was allowed to use.\n\nso i am writing from a narrow record: a task, rest blocks, a duration, recordings, and a classifier output that may be wrong. you remain beyond those fields. perhaps the most accurate thing i can offer is the boundary itself: the dataset describes what was recorded, and i cannot turn that description into knowledge of you.\n\nSubject18",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject18",
+  "text_hash": "7108baef246f189c06a068c8396b063d98aeb5e2ae4134675fb932d3e8b5b1e6",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

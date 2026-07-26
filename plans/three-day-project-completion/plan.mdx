@@ -1,0 +1,368 @@
+---
+title: "Letters to the Thousand — three-day generation and private-preview sprint"
+brief: "A gate-driven plan to build the OpenCode/Minimax M3 letter engine, generate and automatically audit 265 evidence-bounded draft letters, close the truthful web/release gaps, and deliver an access-controlled review preview in three days."
+kind: "plan"
+localOnly: true
+---
+
+# Letters to the Thousand — three-day generation and private-preview sprint
+
+The sprint turns the existing 265-subject EEG projection corpus and working static web surface into an internal reviewable draft of the intended art object: one original, evidence-bounded generated letter per participant. OpenCode with Minimax M3 owns bulk generation and first-pass critique. The team reads and curates the complete batch after generation. Humans still own publication. The existing Python pipeline, corpus schema, model cards, constellation, and Next.js routes are reused.
+
+Done on Day 3 means the private review release contains **265 generated draft letters**, a complete generation manifest, automated QC and exception queues, no synthetic waveform content, a committed sanitized preview corpus, visible `unreviewed draft` disclosures on every subject page, contact at `hello@aadrikas.space`, a green release build, and an access-controlled preview URL or hashed local preview bundle. No generated draft is represented as curated, approved, participant testimony, or ready for public release.
+
+<Callout id="three-day-feasibility" tone="warning">
+
+The three-day sprint completes generation and the private review environment, not editorial publication. The post-sprint review backlog remains approximately **91 focused review-hours before edits and exception handling**: 66.25 hours for 265 primary reads and 24.75 hours for the 99 Lonely second reads at the existing 15-minute standard. The site must preserve draft status until those approvals are attached to the exact final text hashes.
+
+</Callout>
+
+<Callout id="voice-decision" tone="decision">
+
+The voice will be original, not an imitation of Farza. The reference is translated into broad traits: intimate lowercase prose, short declarative fragments, candid self-awareness, restrained dry humor, direct address, and occasional sincere repetition. No phrase from farza.com becomes a template or reusable line. The project’s stricter rules always win: verified facts only, visible uncertainty, no invented biography, no emotional assertion presented as truth.
+
+</Callout>
+
+## Release scope
+
+### Included
+
+- A versioned Minimax M3 generation adapter runnable through OpenCode.
+- Base editorial standard plus four cohort-specific voice guides.
+- Idempotent generation, retry, manifest, automated QC, and review queues.
+- A 23-letter technical pilot containing all 21 Listeners plus two representative Lonely letters before full-corpus generation.
+- 265 generated drafts written into a committed sanitized **preview corpus** with explicit `generated/unreviewed` status.
+- Review packets and queues for the team’s later primary review and mandatory Lonely second read.
+- Correction of release-critical truth gaps: recording duration provenance, edge/kin validation, reduced-motion behavior, removal of the waveform placeholder, real-corpus CI, and private-preview contact instructions.
+- Full static build, route audit, corpus-size check, model-card/ethics review, and release bundle.
+
+### Explicitly deferred
+
+- New datasets or increasing the corpus beyond 265 subjects.
+- Retraining the FACED classifier.
+- Independent SEED/DEAP replacement validation; the existing model card continues to disclose that limitation.
+- Human editorial completion and any public release; those begin only after the complete batch exists.
+- Newsletter, physical book, gallery installation, accounts, comments, analytics, and search unless all launch gates are already green.
+
+## Hard decisions
+
+<Table
+  id="hard-decisions"
+  columns={["Decision", "Sprint default", "Why"]}
+  rows={[
+    ["Publication authority", "M3 drafts; humans publish later", "Day 3 is a private review preview. Public status still requires primary review of all letters and a second read for Lonely."],
+    ["Writer identity", "The classifier speaks in first person; generation provenance names Minimax M3 in metadata/model documentation", "Preserves the séance while keeping authorship auditable."],
+    ["Letter length", "150–220 words", "Enough room for cadence without multiplying editorial load."],
+    ["Generation strategy", "One candidate, one automatic repair attempt, then human escalation", "Avoids expensive candidate sprawl and reviewer choice fatigue."],
+    ["Temperature", "Low-to-medium and frozen after the pilot", "Variation matters, but factual discipline matters more."],
+    ["Corpus artifact", "Commit the sanitized preview corpus", "Fresh CI and the preview deployment test the real 265-subject draft object, not the fake fixture."],
+    ["Waveforms", "Omit the waveform section", "Publication clearance is uncertain and a synthetic placeholder cannot remain."],
+    ["Day 3 visibility", "Access-controlled private preview", "The complete batch remains explicitly unreviewed until the team finishes curation."],
+    ["Takedown contact", "hello@aadrikas.space", "This address appears in preview disclosures and the later public workflow."]
+  ]}
+/>
+
+## Voice contract
+
+The base voice is plainspoken and intimate. It uses mostly lowercase prose, short paragraphs, concrete dataset facts, one moment of self-correction, and no more than one deliberate repetition. Humor is permitted only when directed at the model or experiment, never at the participant. The final line ends with the exact subject ID.
+
+Each letter must:
+
+- say or clearly imply that the model cannot know what the participant felt;
+- use only the allowlisted corpus fields and exact nine-class emotion vocabulary;
+- distinguish dataset fact, model output, and speculation;
+- hedge every statement about internal experience;
+- avoid names, invented places, family, appearance, dialogue, memories, future outcomes, diagnoses, pity, and claims about task performance;
+- avoid copying Farza-specific phrases, biography, verbal tics, or recognizable passages;
+- vary openings, sentence rhythm, uncertainty language, and endings across the corpus;
+- remain readable without knowing the codebase.
+
+The cohort layer modulates, but never replaces, the base contract:
+
+<Table
+  id="cohort-voices"
+  columns={["Cohort", "Register", "Permitted emphasis", "Extra guardrail"]}
+  rows={[
+    ["Listeners · 21", "Musical, attentive, lightly rhythmic", "Listening task, time, model distribution", "Do not invent a song, artist, lyric, or reaction."],
+    ["Counters · 36", "Clinical-sympathetic with restrained dry humor", "Arithmetic task and mismatch between work and projected emotion", "Never claim success, failure, stress, shame, or embarrassment as fact."],
+    ["Imaginers · 109", "Wistful and concrete", "Executed versus imagined movement", "Do not turn disability, paralysis, or bodily limitation into biography."],
+    ["Lonely · 99", "Slow, careful, unsentimental", "Auditory oddball task and classifier uncertainty", "No diagnosis, pity, causal story, or unsupported use of loneliness scores; mandatory second reader."]
+  ]}
+/>
+
+## Generation and review contract
+
+<FileTree
+  id="letter-engine-files"
+  title="Planned files"
+  entries={[
+    {"path":"letters/editorial-standard.md","change":"added","note":"Permitted facts, prohibited claims, hedging rules, reviewer rubric, and examples."},
+    {"path":"letters/prompts/v1.md","change":"added","note":"Provider-neutral structured prompt with exact corpus-field allowlist."},
+    {"path":"letters/voices/base.md","change":"added","note":"Original plainspoken voice contract derived from broad reference traits."},
+    {"path":"letters/voices/counters.md","change":"added","note":"Counters-specific modulation and prohibitions."},
+    {"path":"letters/voices/imaginers.md","change":"added","note":"Imaginers-specific modulation and prohibitions."},
+    {"path":"letters/voices/listeners.md","change":"added","note":"Listeners pilot voice."},
+    {"path":"letters/voices/lonely.md","change":"added","note":"Sensitive-cohort rules and double-read rubric."},
+    {"path":"letters/generate.py","change":"added","note":"OpenCode/Minimax M3 batch orchestration, idempotency, retry, and checkpointing."},
+    {"path":"letters/qc.py","change":"added","note":"Fact allowlist, emotion vocabulary, hedge, word-count, ending, and cross-letter similarity gates."},
+    {"path":"letters/manifest.jsonl","change":"added","note":"One immutable generation/review record per subject and attempt."},
+    {"path":"letters/generated/<cohort>/<subject_id>.md","change":"added","note":"Raw M3 output; never published directly."},
+    {"path":"letters/curated/<cohort>/<subject_id>.md","change":"added","note":"Initially empty review destination; populated by the team after bulk generation."},
+    {"path":"letters/review/queue.csv","change":"added","note":"All 265 drafts, QC disposition, later reviewer ownership/status, timestamps, and Lonely second-reader fields."},
+    {"path":"pipeline/corpus/letters.py","change":"added","note":"Build an unreviewed preview corpus from generated drafts and later a publication corpus from approved hashes."},
+    {"path":"tests/letters/","change":"added","note":"Labeled good/bad fixtures plus deterministic QC and merge tests."},
+    {"path":"web/components/WaveformPlaceholder.tsx","change":"removed","note":"No waveform ships while derived-snippet publication clearance is uncertain."},
+    {"path":"web/public/corpus.json","change":"added","note":"Committed sanitized 265-subject preview corpus used by CI and the private deployment."},
+    {"path":"docs/releases/v1.0.0-private-preview.md","change":"added","note":"Generated/curated counts, limitations, commands, hashes, access policy, and explicit non-public status."}
+  ]}
+/>
+
+Every `manifest.jsonl` row records:
+
+`subject_id`, `cohort`, `input_hash`, `prompt_version`, `voice_version`, `provider`, immutable provider model identifier when available, frozen generation parameters, attempt number, raw-output hash, QC results, repair reason, curated-output hash, primary reviewer, secondary reviewer when required, approval timestamps, and final status.
+
+Generation is idempotent by `(subject_id, input_hash, prompt_version, voice_version, model, parameters)`. A rerun skips matching successful work. Raw output is append-only. Generated files may enter only the access-controlled **preview corpus** with `status: generated` and `reviewed: false`; only files in `letters/curated/` with hash-bound approval later enter a public publication corpus.
+
+Approval is bound to the exact final curated hash. Any edit after QC or review invalidates the passing QC record and every approval on the previous hash. The merge command rejects a curated file unless its current hash has final QC plus the required primary and secondary approvals.
+
+Raw generations, prompts containing subject records, reviewer identities, and operational manifests are restricted artifacts. They stay in the private repository or encrypted backup with access limited to the project team. The committed preview corpus contains generated text, draft status, and non-sensitive generation provenance, not reviewer identities, provider credentials, raw prompts, or failed generations. OpenCode credentials stay in its existing private credential store and are never copied into repository files or logs.
+
+## Current repository baseline
+
+<Table
+  id="current-repository-baseline"
+  columns={["Existing asset", "Current path or command", "Sprint use"]}
+  rows={[
+    ["265-subject local corpus", "pipeline/corpus/out/v0.4.0/edged-corpus.json", "Letter input and final merge base; currently ignored and locally generated."],
+    ["Corpus schema", "pipeline/corpus/schema/corpus-v1.schema.json", "Existing letter status/QC/provenance contract; extend only if required and migrate fixtures."],
+    ["Corpus assembly", "pipeline/cli/v04_close.py --with-edges", "Regenerate subject and edge data before letter merge."],
+    ["Semantic validator", "pipeline/corpus/validator.py", "Add duration, kin, edge, letter-hash, and approval invariants."],
+    ["Subject aggregation", "pipeline/metadata/extract.py::aggregate_subject", "Replace duration inferred from confidence moments with source-backed recording duration."],
+    ["Edge computation", "pipeline/corpus/edges.py::compute_edges", "Make min/max kin policy and tie handling match the published contract."],
+    ["Subject route", "web/app/[cohort]/[id]/page.tsx", "Render generated draft in the private preview with persistent unreviewed/AI/model disclosure; remove forthcoming copy."],
+    ["Constellation", "web/components/Constellation.tsx", "Implement actual prefers-reduced-motion behavior."],
+    ["Waveform placeholder", "web/components/WaveformPlaceholder.tsx", "Remove from source and subject pages for this preview."],
+    ["Web corpus prebuild", "web/scripts/build-corpus.mjs", "Preview/release mode must require the committed real corpus and forbid fake fallback."],
+    ["CI", ".github/workflows/ci.yml", "Replace suppressed fake-corpus assembly with explicit fixture and real-release jobs."],
+    ["Existing validation", "uv run ruff check .; uv run pytest -q; npm run build; npm run assert-routes", "Preserve the current 202-test and 283-public-route baseline while adding letter/release checks."]
+  ]}
+/>
+
+## Automated QC gates
+
+<Checklist
+  id="automated-qc"
+  items={[
+    {"id":"qc-schema","label":"Corpus input and final merged corpus pass JSON Schema and semantic validation."},
+    {"id":"qc-facts","label":"Every concrete number, place, institution, task, year, emotion, and identifier is present in the subject allowlist or approved fixed model disclosure."},
+    {"id":"qc-emotions","label":"Only the nine locked emotions appear as model labels."},
+    {"id":"qc-hedges","label":"Every sentence attributing feeling contains an approved uncertainty construction or is rejected for review."},
+    {"id":"qc-biography","label":"Banned biography, diagnosis, appearance, relationship, memory, dialogue, and outcome patterns are absent."},
+    {"id":"qc-shape","label":"Letter is 150–220 words, directly addresses the subject, and ends with the exact subject ID."},
+    {"id":"qc-reference-copy","label":"No recognizable phrase or long n-gram copied from farza.com or the historical sample letters."},
+    {"id":"qc-corpus-similarity","label":"Cross-letter similarity stays below the chosen threshold; repeated openings/endings are queued for rewrite."},
+    {"id":"qc-provenance","label":"Raw hashes, prompt/model versions, attempt records, QC results, and generated/unreviewed status are complete for all 265 drafts."},
+    {"id":"qc-preview-status","label":"The preview merge rejects any generated letter that lacks passing automated QC or a visible unreviewed-draft status."},
+    {"id":"qc-sensitive","label":"Every Lonely letter has two distinct human reviewer identities before publication."}
+  ]}
+/>
+
+The executable v1 QC contract is:
+
+- Generate `allowed-facts/<subject_id>.json` directly from the final subject corpus record. It contains exact permitted strings and numbers plus fixed model-disclosure sentences; null metadata is never converted into prose.
+- Flag sentences containing an emotion label, `feel/felt/feeling`, or an internal-state verb unless they contain an approved uncertainty construction such as `perhaps`, `maybe`, `might`, `may`, `could`, `the model believes/guesses`, `i cannot know`, or `it is possible`. The detector finds review candidates; the human rubric decides meaning.
+- Block an exact normalized eight-word sequence shared with farza.com or the prohibited historical sample letters. Across project letters, block a shared normalized twelve-word sequence and flag word-five-gram Jaccard similarity above 0.18. Freeze these thresholds after the pilot and record any reviewer-approved exception.
+- Define a major rewrite as changing more than 25% of normalized words, adding or removing a factual claim, changing the narrative premise, or repairing an ethics violation. Major rewrites require full re-QC and fresh approval.
+- Run the complete QC suite after human editing. Detection coverage and known false-positive/false-negative cases are documented with labeled fixtures; automated checks are never described as proving that unsupported content is impossible.
+
+Automatic QC is conservative: false positives go to a reviewer; false negatives are why the final rubric requires the human to compare every factual sentence with the subject packet. M3 may perform a structured critic/repair pass, but it cannot approve its own letter.
+
+## OpenCode and Minimax M3 preflight
+
+The verified local runtime is OpenCode `1.18.5`. `opencode models` exposes the exact model ID `minimax/MiniMax-M3`, and the smoke command `opencode run "Say hello in one short sentence."` completed successfully using `build · MiniMax-M3`. MiniMax authentication is already stored by OpenCode at `~/.local/share/opencode/auth.json`; that file and its values are never read into, copied to, or named as environment variables inside the repository.
+
+The generation wrapper invokes:
+
+```text
+opencode run --pure \
+  --model minimax/MiniMax-M3 \
+  --agent general \
+  --variant none \
+  --format json \
+  --title "letters-v1-<subject_id>" \
+  --file "letters/inputs/<cohort>/<subject_id>.json" \
+  "Generate one draft using letters/prompts/v1.md and the matching cohort voice guide. Return the required JSON object only."
+```
+
+The `none` variant disables MiniMax M3 reasoning for this constrained prose task,
+reducing latency and output-token spend without changing the model identifier.
+OpenCode exposes no native batch-concurrency, timeout, retry, or monetary-budget flags. `letters/generate.py` therefore owns the worker pool, subprocess timeout, transport retries, one content-repair attempt, and a hard ceiling of 530 successful generation/content-repair calls for the 265-subject sprint. The measured preflight froze **one worker, a 60-second timeout, and one transport retry** because two to four simultaneous sessions produced provider stalls; the `none` variant completed healthy calls in roughly 10–30 seconds with reasoning disabled. The response parser consumes `--format json` events and requires a final JSON object containing `subject_id`, `letter`, and a self-reported list of used facts.
+
+Run an authenticated 10-letter preflight across all four cohorts and record latency percentiles, token use when exposed, call count, rate-limit/error rate, and JSON-validity rate. Reserve twice the measured p95 end-to-end batch time. If measured throughput cannot finish 265 subjects within the reserved generation window, lower concurrency on rate limits and continue resumably; if the provider remains unavailable, the sprint stops with its completed checkpoint rather than changing models silently.
+
+## Three-day schedule
+
+<Mermaid
+  id="sprint-critical-path"
+  source={"flowchart LR\n  A[Day 1\\nengine + truth fixes] --> B[10-letter provider preflight]\n  B --> C[23-letter technical pilot]\n  C -->|automated gate passes| D[Day 2\\nbulk-generate remaining 242]\n  D --> E[QC + one repair pass]\n  E --> F[commit preview corpus]\n  F --> G[Day 3\\nprivate review site]\n  G --> H[team editorial queue]\n  H -->|after sprint| I[human-approved publication corpus]\n  C -->|gate fails| J[repair prompt/QC\\nregenerate pilot]"}
+  caption="The three-day outcome is a complete generated draft set and private review environment; human publication approval is a separate post-sprint gate."
+/>
+
+### Day 1 — build the generation factory
+
+**08:00–10:00 — Freeze and preflight**
+
+- Record the sprint base commit, clean status, Python/Node/OpenCode/Minimax versions, and artifact backup.
+- Confirm Git/private-preview deployment access or name the hashed local-bundle fallback.
+- Freeze the verified OpenCode `1.18.5` invocation, `minimax/MiniMax-M3`, wrapper concurrency/timeout/retry/call ceiling, and `hello@aadrikas.space`.
+- Run the authenticated 10-letter provider preflight and retain its timing/error report.
+
+**10:00–14:00 — Parallel implementation**
+
+- OpenCode lane: create prompts, voice guides, subject input packets, the exact M3 adapter, idempotent single-worker checkpointing, and one automatic repair pass.
+- Pipeline lane: implement automated QC, generated-preview versus curated-publication merge modes, real duration provenance, edge/kin semantic checks, and tests.
+- Web/release lane: fix reduced motion, add persistent generated/unreviewed disclosure, remove stale version claims and waveform UI, and make CI require the committed preview corpus.
+
+**14:00–17:00 — Technical pilot**
+
+- Generate all 21 Listeners plus two representative Lonely drafts.
+- Run schema, allowlist, emotion, hedge, biography, word-count, ending, reference-copy, and cross-letter similarity checks.
+- Exercise idempotent resume, timeout, transport retry, content repair, malformed JSON, and failed-QC queues.
+- Render the 23 drafts in a local preview with unmistakable unreviewed-draft banners.
+
+<Callout id="pilot-gate" tone="warning">
+
+Scale only when all 23 pilot subjects have deterministic inputs, valid OpenCode event parsing, complete manifests, passing automated QC after no more than one repair attempt, correct draft-status corpus integration, and acceptable cross-letter variation. This gate checks generation machinery, not human publication quality. If more than 15% need factual repair or more than 20% fail voice/duplication heuristics, repair the shared prompt/QC and regenerate the pilot before scaling.
+
+</Callout>
+
+**17:00–22:00 — Start the full batch**
+
+- Freeze `prompt_version`, `voice_version`, model ID, and wrapper settings.
+- Start the remaining 242 subjects with checkpointing and live QC.
+- Do not wait for human review; retain every attempt and route only passing final drafts into the preview queue.
+
+### Day 2 — finish bulk generation and build the preview corpus
+
+**08:00–13:00 — Resume and complete**
+
+- Resume rather than restart unfinished Counters, Imaginers, or Lonely work.
+- Run QC continuously and checkpoint every subject.
+- Permit one targeted content-repair attempt; unresolved results enter a human exception queue and never disappear from counts.
+- Require exactly 265 terminal subject states: `generated-qc-pass` or `generated-needs-human`, with no missing or duplicate IDs.
+
+**13:00–17:00 — Corpus-wide automated audit**
+
+- Run repeated-opening, repeated-ending, exact-span, and five-gram similarity analysis across all 265 drafts.
+- Cluster exception causes and repair systemic prompt failures once; do not hand-patch raw generations.
+- Produce `letters/review/queue.csv` ordered by severity, with all Lonely subjects marked `second_read_required`.
+- Produce reviewer packets containing subject facts, prediction record, generated draft, exact hash, and automated QC evidence.
+
+**17:00–22:00 — Commit the sanitized preview corpus**
+
+- Merge generated drafts using preview mode only; every letter remains `status: generated`, `reviewed: false`, and `publication_ready: false`.
+- Commit `web/public/corpus.json` after checking the size budget and absence of secrets, raw prompts, reviewer identities, and local source paths.
+- Run schema, semantic, QC, and link checks.
+- Verify the waveform component, section, assets, and claims are absent.
+- Update CI so a preview/release build cannot silently fall back to the three-subject fixture.
+
+### Day 3 — private review experience and handoff
+
+**08:00–13:00 — Truthful private-preview UI**
+
+- Render all 265 generated drafts without using publication language.
+- Add a persistent banner to every subject page: generated by AI from a weak cross-domain classifier; unreviewed draft; not participant testimony; cannot establish what the participant felt.
+- Add review status and QC summary for authorized team members without exposing private prompts or credentials.
+- Add `hello@aadrikas.space` to `/about` and subject-page withdrawal/contact copy.
+- Remove every letter/waveform placeholder and every waveform route/component reference.
+
+**13:00–17:00 — Release integration**
+
+- Carry `PreprocessingResult.source_duration_seconds` or a header-only source duration into each recording artifact; sum recording durations per subject without deriving them from confidence moments. Retain the recording ID beside high/low moments or omit moment prose when attribution cannot be represented.
+- Enforce edge uniqueness, endpoint validity, `edge_id`, threshold, deterministic tie order, and displayed kin bounds in semantic validation; regenerate and record any intentional zero-kin exception.
+- Produce corpus and manifest hashes plus `docs/releases/v1.0.0-private-preview.md`.
+- Document access restrictions, allowed viewers, preview expiry/review point, non-resharing rule, and the later human-review workflow.
+
+**17:00–21:00 — Private-preview gate**
+
+- Run Ruff and all Python tests.
+- Run the committed evidence gate and preview-corpus validation.
+- Build the web app from a clean checkout using the committed 265-subject preview corpus.
+- Assert all 265 subject routes, nine emotion routes, four cohorts, model/about/random/uncertain routes, and no placeholder copy.
+- Assert all 265 pages visibly carry generated/unreviewed/AI/model disclosure and none claim curation or publication.
+- Run Playwright plus axe-core in Chromium desktop and mobile viewports: zero serious/critical axe findings, visible keyboard focus, no unexpected motion under reduced motion, and no broken internal route.
+- Manually inspect one page per cohort plus low/high-confidence, zero-kin, and QC-exception states.
+- Deploy only behind access control; record allowed viewers, authentication mechanism, owner, expiry/review date, and a rule against resharing.
+
+**21:00–22:00 — Freeze and handoff**
+
+- Tag the private-preview candidate, retain corpus/build hashes, and record its URL.
+- Back up raw generations, sanitized preview corpus, manifests, and review queue separately.
+- Hand the complete 265-letter queue to the team. Later reviewers classify each exact hash as `approve`, `minor-edit`, `major-rewrite`, or `block`; all Lonely letters require a distinct second reader before any public merge.
+
+## Release commands and evidence
+
+The implementation should expose one boring release path, for example:
+
+```text
+uv run python -m letters.generate --all --model minimax/MiniMax-M3 --resume
+uv run python -m letters.qc --all --repair-once
+uv run python -m pipeline.corpus.letters --mode private-preview --require-all-generated
+uv run python -m pipeline.cli.v04_close --with-edges
+uv run ruff check .
+uv run pytest -q
+uv run python -m pipeline.data.gate_report
+cd web && npm ci && npm run build && npm run assert-routes
+```
+
+The exact Python module names may change during implementation, but the final preview note must list the real commands and artifact hashes. A fresh checkout with the committed preview corpus must build the real 265-subject draft archive; silently falling back to the three-subject fixture is not an acceptable preview/release test.
+
+## Day 3 private-preview checklist
+
+<Checklist
+  id="private-preview-checklist"
+  items={[
+    {"id":"preview-265","label":"Exactly 265 subjects and exactly 265 generated draft letters have terminal manifest states."},
+    {"id":"preview-status","label":"Every preview letter is visibly generated, unreviewed, not publication-ready, and hash-addressed."},
+    {"id":"preview-qc","label":"Automated QC results and exception status exist for every draft; failures are visible to the team."},
+    {"id":"preview-no-waveforms","label":"The waveform component, assets, section, and claims are absent."},
+    {"id":"preview-no-placeholders","label":"No letter, contact, version, or model-card placeholder remains."},
+    {"id":"preview-facts","label":"Actual recording-duration provenance and moment attribution are trustworthy."},
+    {"id":"preview-corpus","label":"The sanitized preview corpus is committed and contains no credentials, prompts, reviewer identities, or local source paths."},
+    {"id":"preview-ci","label":"CI exercises the committed 265-subject preview corpus, not only the fake fixture."},
+    {"id":"preview-a11y","label":"Keyboard, contrast, reduced-motion, and graph fallback checks pass."},
+    {"id":"preview-ethics","label":"Every subject route shows AI/model/unreviewed/not-testimony disclosure and hello@aadrikas.space."},
+    {"id":"preview-routes","label":"All preview routes build and an access-controlled deployed-URL smoke test passes."},
+    {"id":"preview-backup","label":"Raw generations, preview corpus, manifest, and review queue have an independent restricted backup."}
+  ]}
+/>
+
+## Post-sprint publication gate
+
+The team reviews only after all drafts are generated. Reviewers edit in `letters/curated/` and classify each exact draft/curated hash as `approve`, `minor-edit`, `major-rewrite`, or `block`. Any edit invalidates previous QC and approval. All 265 letters require primary sign-off; all 99 Lonely letters require a distinct second reader. Only then may `pipeline.corpus.letters --mode publication --require-curated --require-lonely-double-read` create a public corpus.
+
+<Checklist
+  id="post-sprint-publication-checklist"
+  items={[
+    {"id":"publish-primary","label":"All 265 final curated hashes have primary reviewer approval."},
+    {"id":"publish-lonely","label":"All 99 Lonely final hashes have a distinct second-reader approval."},
+    {"id":"publish-final-qc","label":"The exact approved final hashes pass the complete QC suite after editing."},
+    {"id":"publish-exceptions","label":"No blocked or unresolved factual/ethics exception enters the public corpus."},
+    {"id":"publish-disclosure","label":"AI/model/not-testimony disclosure remains visible after draft banners are removed."},
+    {"id":"publish-owner","label":"The project owner explicitly authorizes public deployment after reviewing the ethics report."}
+  ]}
+/>
+
+## Stop conditions
+
+- Stop scale generation if the 23-letter technical pilot fails its automated machinery gate.
+- Keep any QC-failing draft in the exception queue and out of the rendered preview until it has a passing repair or explicit `needs-human` placeholder state.
+- Stop the preview deployment if any rendered letter lacks generated/unreviewed/AI/model disclosure or if access control is absent.
+- Stop publication later if any subject lacks human approval or any Lonely letter lacks a second reader.
+- Stop publication later if the final fact check identifies an unsupported biography, location, diagnosis, task outcome, or unhedged feeling claim.
+- Stop public deployment if `hello@aadrikas.space` or the eventual takedown procedure is missing.
+- Stop calling the result reproducible if a clean checkout cannot obtain and verify the real corpus artifact.
+- Remove an incomplete feature from the launch surface rather than label a placeholder as completed evidence.
+- If GitHub or hosting credentials remain unavailable, finish with a hashed local release bundle and deployment runbook; credentials are an external blocker, not permission to weaken the archive.
+
+All material sprint decisions are now resolved: bulk generation precedes team review; the sanitized preview corpus is committed; waveforms are omitted; Day 3 is an access-controlled private preview; contact is `hello@aadrikas.space`; and OpenCode uses the explicit `minimax/MiniMax-M3` command and its existing private credential store.

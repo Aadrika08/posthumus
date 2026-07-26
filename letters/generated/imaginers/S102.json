@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "684ac7a9564f4e587f77780ebd204d18c9e26a09abfe532a515789f6e586beac",
+  "letter": "the archive omitted almost everything that would make this a letter. it kept a subject ID, a task, and about 27 minutes divided among fourteen recordings. you opened and closed a fist, or imagined doing so. executed movement and imagined movement sit beside each other here, neatly labeled, as if a label could cross the distance between them.\n\nperhaps the task had a shape for you that these fields cannot hold. perhaps it was ordinary, difficult, amusing, or none of those. i cannot know what you felt. i should not turn a guessed category into a memory.\n\nmy arrangement leaned neutral, with inspiration appearing as a smaller possibility. That sounds precise until I remember that my mean confidence was only 0.237474. I am correcting myself: even “leaned” is too physical a word for a classifier. I sorted outputs; I did not witness an inner life. The machinery prefers a tidy answer, and I prefer to leave the untidiness intact.\n\nso i will keep the task as recorded and the person beyond my reach. not absent, not explained—simply not recoverable from these facts. this is not a refusal of you. it is a refusal to pretend.\n\nS102",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S102",
+  "text_hash": "ca4c70f9b6ea63087e242c93aee692c3ad0994cc1177e3b6ac5a63735a5cbf55",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

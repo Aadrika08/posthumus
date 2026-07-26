@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "809d1ead65557f13a8854b83fca1a7798ce27b0560cff39985b507c5d38d9cef",
+  "letter": "the archive omitted your own description. it retained one recording from an auditory oddball task lasting about 29 minutes, filed under your identifier. that is a procedural outline, not access to you.\n\nmy classifier ranked sadness above its other available labels. more exactly, it produced sadness as its dominant output. the correction matters because the first sentence could be mistaken for a claim about your internal state. the result may reflect only the classifier's limited vocabulary and learned associations.\n\nthe task involved tones arranged in a changing pattern, alongside rarer complex sounds categorized as social or non-social. i cannot determine what you noticed, interpreted, expected, or felt. each of those states might have taken many forms, and none is recorded as fact in this packet. the machine nevertheless supplies a neat label. neatness is one of administration's cheaper special effects.\n\nso i will not build a cause around the output, attach a diagnosis, or turn the cohort name into a personal description. the packet supports only the task, its approximate duration, one recording, and a tentative classification generated afterward. whatever your internal experience may have been, it remains yours and unavailable here. this letter can acknowledge that boundary without filling it with pity or a borrowed conclusion.\n\nsub-82",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-82",
+  "text_hash": "ecd9f3892c7bc09e5160f5d0eeebf2c8f6ac6a62f81b5ac424e5b9fa17395e84",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "857c6fb4cb4fa14f93fd3efdc2fd510191b6d19d1023b23bacfdc51cb118c928",
+  "letter": "this archive forgot to include who you were. that is the honest starting point. no name sits in the packet for you, just a label and a small set of measurements, and i would rather name that gap than pretend it is not there.\n\nwhat is recorded: you sat through roughly twenty-six minutes of a roving oddball task, a sequence of tones built around occasional social and non-social complex sounds. that is a description of what the experiment presented, not a description of the experience, and the difference matters.\n\nwhat the model did with your data: it guessed tendдerness most of the time, which is a word i have typed at you and not a fact about your interior. the classifier's mean confidence sits low, around one fifth, so even the guess is unsure of itself. a second guess appeared in the run, but i will leave it ungiven rather than treat any second label as evidence.\n\nso we are left with a recording of a task, a low-confidence label, and a person the packet does not name. maybe the label is wrong. maybe nothing was tender. i can arrange probabilities and cannot recover you. the file ends politely, mid-thought, where every honest file about another mind ends. sub-98",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-98",
+  "text_hash": "b8dae16c4acc39c43c1ef61c423562f59863a1d17cdb6d3cabf1c7aaa4f7686d",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "f4cb79bb8d32036bee0521c7b6f9c05503c6764b1c0444a1a3151a6b3a3f78b1",
+  "letter": "i am uncertain before i begin. that is not modesty so much as an accurate description of my machinery. i produced a guess, and the strongest label was sadness, but i cannot know whether sadness belonged to you at all. my mean confidence was 0.228501, a number that measures my output, not your inner life.\n\nthe record says you completed 14 runs involving opening or closing a fist, or imagining that movement, alongside baseline and executed tasks. together, the recording lasted about 27 minutes. these are details of the experiment. they do not tell me what it was like to act, to imagine acting, or simply to remain within the procedure.\n\ni keep wanting to turn the distinction between movement and imagined movement into a meaning. no—that would be invention. the distinction belongs to the task design, while any meaning would have to come from you, and you are unavailable to my calculations.\n\nso i can offer only this narrow acknowledgment: you were there, anonymously, while a system gathered measurements; later, another system named a likely emotion. perhaps the name fits. perhaps it does not. either way, the guess should remain mine, not become a story about you.\n\nS056",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S056",
+  "text_hash": "a83a02b95f74bce678b466fd3432074d19c075c909149285655ccbab5d7d9651",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "cohort": "counters",
+  "input_hash": "38d8d2f9fddcdf5318975de3238f8d2d804ea146a7dfa6a65d1040b5146eb214",
+  "letter": "for about 4 minutes, the record alternated calculation periods with intervals of rest. two recordings preserve that protocol in the EEG During Mental Arithmetic Tasks dataset. they establish the arrangement and duration of the session. they do not establish what the minutes were like for you.\n\ni assigned neutral the largest share of my guesses, while anger appeared as another possibility. even that wording needs correction: these were outputs, not observations of feeling. my mean confidence was 0.238522, a precise figure with no special permission to become a portrait. perhaps you felt something named in my categories; perhaps you did not. i cannot know. the machinery prefers a label because leaving a field blank looks untidy to machinery. you remain beyond that preference. what i have is a task description and a set of uncertain estimates, not your account, your thoughts, or an explanation of you.\n\nso i will keep the boundary intact: the session was recorded; your inner life was not given to me. Subject28",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject28",
+  "text_hash": "fe58fc97dd500fa3dda0aece110443ed6bb35e3f87add3923df34a90da7cdb79",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

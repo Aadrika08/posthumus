@@ -1,0 +1,10 @@
+{
+  "errors": [
+    "word_count:138 not in [150,220]"
+  ],
+  "passed": false,
+  "subject_id": "sub-52",
+  "text_hash": "06a320dea3d37d534b478b0fbe7bdc5bf45c6711468c67a884b596225da2b240",
+  "warnings": [],
+  "word_count": 138
+}

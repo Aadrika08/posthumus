@@ -2,9 +2,9 @@
 
 Implements the deterministic edge policy recorded in
 ``docs/releases/v0.4.0-edge-policy.md``: cosine similarity on the locked
-nine-dimensional distribution, ``threshold >= 0.85``, top-k window
-between 3 and 5, ``edge_id = "{low}--{high}"`` from lexically sorted
-endpoints, no self-edges, all-zero / fully uniform subjects skipped with
+nine-dimensional distribution, ``threshold >= 0.85``, at most five kin
+per subject, ``edge_id = "{low}--{high}"`` from lexically sorted global
+corpus IDs, no self-edges, all-zero / fully uniform subjects skipped with
 a deterministic order, cross-cohort edges preserved on ties.
 """
 
@@ -24,6 +24,7 @@ from pipeline.corpus.validator import (
     validate_corpus,
     validate_semantics,
 )
+from pipeline.corpus.migrate import migrate_to_current, subject_corpus_id
 
 DEFAULT_THRESHOLD = 0.85
 DEFAULT_MIN_KIN = 3
@@ -78,8 +79,8 @@ def _candidate_pairs(
     candidates: list[dict[str, Any]] = []
     cohort_by_subject: dict[str, str] = {}
     for subject in subjects:
-        subject_id = str(subject["subject_id"])
-        cohort_by_subject[subject_id] = str(subject["cohort"])
+        corpus_id = str(subject.get("corpus_id") or subject_corpus_id(subject))
+        cohort_by_subject[corpus_id] = str(subject["cohort"])
         distribution = subject.get("prediction", {}).get("distribution")
         if distribution is None:
             continue
@@ -87,7 +88,7 @@ def _candidate_pairs(
             continue
         candidates.append(
             {
-                "subject_id": subject_id,
+                "corpus_id": corpus_id,
                 "cohort": str(subject["cohort"]),
                 "vector": _distribution_array(distribution),
             }
@@ -110,10 +111,12 @@ def compute_edges(
     min_kin: int = DEFAULT_MIN_KIN,
     max_kin: int = DEFAULT_MAX_KIN,
 ) -> list[dict[str, Any]]:
-    """Compute cosine-similarity edges for every eligible subject pair.
+    """Compute the union of each subject's five strongest eligible edges.
 
     Returns a deterministic, schema-valid list of edge dicts whose
-    ``edge_id`` is the lexically-sorted endpoint pair joined by ``--``.
+    ``edge_id`` is the lexically-sorted global endpoint pair joined by
+    ``--``. A subject may have fewer than ``min_kin`` threshold-clearing
+    candidates; the function never invents an edge to satisfy a quota.
     """
     if not 0.0 <= threshold <= 1.0:
         raise ValueError("threshold must be within [0, 1]")
@@ -121,23 +124,25 @@ def compute_edges(
         raise ValueError("min_kin must be >= 1 and max_kin >= min_kin")
 
     candidates, cohort_by_subject = _candidate_pairs(subjects)
-    ordered_ids = [item["subject_id"] for item in candidates]
+    ordered_ids = [item["corpus_id"] for item in candidates]
     if not ordered_ids:
         return []
 
     edges_by_id: dict[str, dict[str, Any]] = {}
-    for index, left in enumerate(candidates):
+    for left in candidates:
         scores: list[tuple[float, str]] = []
-        for right in candidates[index + 1 :]:
+        for right in candidates:
+            if left["corpus_id"] == right["corpus_id"]:
+                continue
             similarity = _pair_similarity(left["vector"], right["vector"])
             if similarity < threshold:
                 continue
-            scores.append((similarity, right["subject_id"]))
+            scores.append((similarity, right["corpus_id"]))
         scores.sort(
             key=lambda item: (
                 -item[0],
                 _cohort_priority_tie_break(
-                    left["subject_id"],
+                    left["corpus_id"],
                     item[1],
                     cohort_by_subject,
                 ),
@@ -146,15 +151,9 @@ def compute_edges(
         )
         if not scores:
             continue
-        kept = scores[:max_kin] if len(scores) > max_kin else scores
-        if len(kept) < min_kin:
-            # Always emit at least min_kin edges for subjects with any
-            # qualifying neighbour; ties are resolved by cross-cohort,
-            # then by subject id. This keeps the visual constellation
-            # connected while honouring the threshold.
-            pass
+        kept = scores[:max_kin]
         for similarity, right_id in kept:
-            low_id, high_id = sorted((left["subject_id"], right_id))
+            low_id, high_id = sorted((left["corpus_id"], right_id))
             edge_id = f"{low_id}--{high_id}"
             edge = {
                 "source": low_id,
@@ -178,18 +177,21 @@ def _attach_kin(
     edges: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     by_subject: dict[str, list[dict[str, Any]]] = {
-        subject["subject_id"]: [] for subject in subjects
+        subject["corpus_id"]: [] for subject in subjects
     }
     for edge in edges:
         by_subject[edge["source"]].append(edge)
         by_subject[edge["target"]].append(edge)
 
     cohort_by_subject = {
-        subject["subject_id"]: subject["cohort"] for subject in subjects
+        subject["corpus_id"]: subject["cohort"] for subject in subjects
+    }
+    display_id_by_corpus_id = {
+        subject["corpus_id"]: subject["subject_id"] for subject in subjects
     }
     enriched: list[dict[str, Any]] = []
     for subject in subjects:
-        sid = subject["subject_id"]
+        sid = subject["corpus_id"]
         ranked: list[tuple[float, str]] = []
         for edge in by_subject[sid]:
             other = edge["target"] if edge["source"] == sid else edge["source"]
@@ -203,7 +205,8 @@ def _attach_kin(
         )
         top_kin = [
             {
-                "subject_id": other,
+                "corpus_id": other,
+                "subject_id": display_id_by_corpus_id[other],
                 "cohort": cohort_by_subject[other],
                 "similarity": round(score, 6),
             }
@@ -223,7 +226,8 @@ def assemble_edged_corpus(
     max_kin: int = DEFAULT_MAX_KIN,
 ) -> dict[str, Any]:
     """Compute edges for an existing corpus and return the schema-valid doc."""
-    subjects = list(corpus.get("subjects", []))
+    current = migrate_to_current(corpus)
+    subjects = list(current.get("subjects", []))
     edges = compute_edges(
         subjects,
         threshold=threshold,

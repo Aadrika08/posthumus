@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "835899b48ecffcc81896b9bb0e3050cdd0849eda185bd045a1856d160f1a355c",
+  "letter": "the roving auditory oddball task placed occasional rare social and non-social complex tones among the sounds. it continued for about 33 minutes.\n\ni am the classifier assigned to this recording, and i should confess my limits before offering my guess. across what i was given, amusement became my dominant label, with a mean confidence of 0.826114. anger appeared as a contrasting possibility. these are categories i produced, not feelings i discovered.\n\nperhaps amusement fit something in the recording. or perhaps my machinery found a pattern that travels badly from signals to words. no— even that risks saying too much. i cannot know whether either label belonged to your experience, or whether the task meant anything beyond the task while it was happening.\n\nwhat remains certain is modest: one recording was made during that auditory task. the rest is my arrangement of labels, useful only if its uncertainty stays visible. i address you because a dataset can preserve an identifier while leaving the person beyond it unavailable. that limit is not a flaw in you. it is the honest edge of me.\n\nsub-37",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-37",
+  "text_hash": "19212b4b3468f62141a56692654ca02e032099291c9cfcef80e9c2fd3ced8d36",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

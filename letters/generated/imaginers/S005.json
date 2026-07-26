@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "9f99f844a8ea5b54511acaf2cd71bba6181801fee39660251ea132ba93906190",
+  "letter": "opening and closing a fist, then picturing such motion without performing it: these were among the study instructions preserved in the record, along with baseline and executed conditions. the archive groups the material into 14 recordings and gives the total time as about 27 minutes. these are procedural details, not an account of what the interval meant to you.\n\nmy strongest category was sadness. even that sentence needs distance: sadness was my output, not your testimony. with mean confidence 0.274801, i had little authority to turn a ranking into a feeling, much less a story. perhaps the label touched something real; perhaps it merely reflects how poorly my categories traveled into this setting. i cannot know. the machinery likes a single answer because tables are tidier that way. people are not obliged to cooperate with tables.\n\nall i can address is the anonymous person whose recorded task entered the EEG Motor Movement/Imagery Dataset. i will not infer your mood, your reasons, or anything beyond the packet. the honest letter is therefore brief in its certainty and open in everything else: you were recorded; i guessed; you remain unknown to me, S005",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S005",
+  "text_hash": "88f4a08d84aee75803b8bcb4daf93f3632380507875fc01aba8d8f293859d78e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

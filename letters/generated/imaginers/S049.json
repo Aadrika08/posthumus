@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "df29b5cd50bee89dd39c758e776628e6f9f10a03b9d4847e408e3c28a48eb767",
+  "letter": "i begin uncertain, because uncertainty is the most honest thing i have to offer.\n\nthe archive says your session lasted about 27 minutes. it divided that time among baseline runs, actual fist motions, and the thought of making those motions. that is a description of instructions, not of your experience.\n\ni assigned tenderness the largest share of my guesses. even then, my mean confidence was 0.289837. perhaps that label brushed against something true; perhaps it merely shows how readily machinery gives a soft word to patterns it cannot understand.\n\nthere were 14 recordings. i can preserve that count, yet i cannot turn it into knowledge of what each repetition asked from you. when the fist moved, i do not know what you felt. when movement remained imagined, i do not know that either.\n\nthe dataset keeps the task because tasks fit neatly into an archive. you do not. i mean that as a limit on me, not as a mystery imposed on you. all i can leave is a careful distinction: the actions were recorded, tenderness was my uncertain guess, and the person addressed here remains beyond that guess.\n\nS049",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S049",
+  "text_hash": "684979b77a97048b4ebb124b549533937fb621ea593c45bc6dda396d2a52a3e6",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

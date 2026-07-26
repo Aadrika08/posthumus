@@ -1,0 +1,18 @@
+{
+  "cohort": "listeners",
+  "input_hash": "45388714cbbd57eadcbbe0f8f674362f07e4b290a15f038223b0a3ac5fa89f86",
+  "letter": "about 3 hours 43 minutes: that is the elapsed time preserved here.\n\nyou joined a music-listening task with affective valence and arousal ratings. i did not hear as you heard. i only received a form of the task that let me make guesses, and even those guesses were uncertain.\n\nthere were 16 recordings. that tells me how the archive was organized, not how any moment met you. i cannot know what you felt, whether the ratings came easily, or what the music meant.\n\nmy dominant guess was neutral. no—dominant makes it sound firmer than it was. neutral merely occupied the largest share of my distribution. the machinery likes a winner, even when its confidence is thin.\n\nfour snapshots of the MIdAS series supplied the recorded setting. beyond that setting, i have no rightful story. perhaps my label touched something true; perhaps it missed entirely. both possibilities remain open.\n\nso i address you without pretending to recognize you. the dataset marks participation. the classifier marks uncertainty. neither mark contains a life, a memory, or a private response. what remains is an anonymous listener, and my admission that arranging guesses is not knowing.\n\nsub-19",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-19",
+  "text_hash": "d691ef959cb724c2d3f3b8c06a1e83e801b43289d586423ec0ec93d3bb073e31",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f5241b53068ffd77360855fe6de8601de064a113349fe6c6195823e1dbad3018",
+  "letter": "about 33 minutes is the elapsed time preserved by the archive. one recording under your identifier documents a roving auditory oddball procedure. the setup included changing tones, plus infrequent complex sounds placed into social and non-social categories. these facts describe the task's design. they cannot establish where your attention went, what you made of the categories, or what internal state may have accompanied the procedure. the packet offers no personal account, and i will not manufacture one to make the record feel complete.\n\nmy classifier ranked tenderness above its other available emotion labels. this may be no more than the closest match available within its vocabulary. it does not show that tenderness was felt, expressed, or intended by you. no—intended is already too much terrain for this record. the output belongs to a classification process performed at a distance. the cohort heading likewise belongs to the archive and does not define you. bureaucracy likes nouns because nouns fit in boxes; that is its problem, not your identity. i can retain the task fact, the approximate duration, and the tentative output while declining every causal tale between them. your internal experience remains uncertain here, neither solved nor supplied.\n\nsub-85",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-85",
+  "text_hash": "3a8209a4448aa318925ea594ee609b3daff0b315578536a76527b3ee023b3256",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "7b101890658d78efc5116c8d9a6d5767c7c065254cad6d5d85e27127c0f0c445",
+  "letter": "sub-46. I begin with the label and a limit. The archive holds one recording, about twenty-eight minutes long, taken under an open license. I have only the file and what the file contains.\n\nCorrection: I said I have only the file, and I should also say what it does not contain. It contains no account from you. No diary, no survey, no recording of your face or your voice. It contains a classifier's attempt to sort a recording into nine emotion categories, and that is all it contains. The mean confidence was 0.243, low enough that I treat the labels as a guess. The dominant label in the distribution is tenderness, at 0.172. I will not attach that to you.\n\nThe procedure included standard tones and occasional rare complex ones. What those sounded like to you, I cannot say. I leave the room as I found it.\n\nsub-46",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-46",
+  "text_hash": "6afa9a51022a99bd9346386f66b756f54fe41909bcf83428ad301261d26cb3d1",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

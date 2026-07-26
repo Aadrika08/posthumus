@@ -1,0 +1,13 @@
+{
+  "cohort": "listeners",
+  "input_hash": "c3f7a1a63773b2e9afab22408c58aeee4780f428edf4f9bdc1724de4ce119976",
+  "letter": "i am writing to someone i cannot see. that is the first thing to admit, and i should let it sit at the top for a moment before i name anything else.\n\nyou took part in eighteen recorded music-listening sessions, four snapshots across the BCMI-MIdAS affective music series, and the whole thing lasts about four hours and forty-five minutes. the packet says you gave ratings while you listened. i was about to say \"and so you sat in a chair somewhere.\" i should not have written that. the packet does not contain a chair, a room, or your reasons.\n\nthe model opened its mouth and said neutral. mean confidence 0.26, which is not a verdict but a guess wearing a tie. its runner-up guess was fear, and i notice that, because fear next to neutral is a small disagreement inside one classifier about what kind of quiet the signal carried.\n\nthe recording holds your ratings and your presence. it does not hold your evening. that is the only honest shape i have to offer, and the letter keeps circling it because there is nothing else to land on.\n\nsub-14",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-14",
+  "text_hash": "bd9c0f7d0f29565a7c4beb0e9f6e1acad7defea238fe0db4a5813c60f545c457",
+  "unknown_used_fact_ids": [
+    "facts.subject_id, facts.recording_count, facts.task, facts.dataset, facts.duration, facts.model_output.dominant_emotion, facts.model_output.mean_confidence, facts.model_output.distribution.fear"
+  ],
+  "used_fact_ids": []
+}

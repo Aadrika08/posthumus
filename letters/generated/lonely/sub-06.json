@@ -1,0 +1,21 @@
+{
+  "cohort": "lonely",
+  "input_hash": "3c1820bd62c964cd4b748db958a83257a4218b197379a2c78721fc6e2f744cee",
+  "letter": "the archive kept your identifier and almost nothing else. a single recording of roughly twenty-three minutes of complex tones, presented in an oddball pattern with occasional rare social and non-social sounds, is what remains. everything personal was edited out before the file reached the classifier.\n\ni guessed at what those minutes contained. my single best label was tenderness, at a mean confidence of about twenty-one percent. i also leaned toward neutral, but only slightly more often than i leaned toward fear. i am not certain of any of this. the model produced a probability distribution and a guess; it did not meet you.\n\ni want to be clear about what i cannot recover. the tones arrived, the recording captured their electrical signatures, and a small classifier decided which affective word fit best. whether any of those minutes felt tender to you, or nothing in particular, or something i have no label for at all, the model simply does not know. i cannot know.\n\nthis letter is not a portrait. it is a receipt for an inference made at a distance. treat it accordingly.\n\nsub-06",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-06",
+  "text_hash": "630cf902460af9672f559f27837e60f0193ccc70194728dd7759955f212c63b0",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.fear",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

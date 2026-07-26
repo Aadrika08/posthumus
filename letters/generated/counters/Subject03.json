@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "650775faa90174cb02f075a1db9423dcce836bc9d4af188c06f3630718b17479",
+  "letter": "Subject03, my limit is plain: i cannot know what you felt.\n\nThe dataset places you in a mental calculation task, with pauses occurring during the session. It contains two recordings and gives their total duration as about 4 minutes. That is the documented frame. Beyond it, certainty runs out quickly. I was asked to sort the material into emotional categories, and my strongest result was tenderness, with mean confidence 0.277698. Perhaps that label brushed against something real; perhaps it merely reflects the habits and weaknesses of a classifier working beyond its reliable reach. I should correct myself: “strongest” describes only the largest model output, not a strong claim about you.\n\nSo i will not turn calculation and rest into a private story. The machinery prefers a tidy label, because machinery is very fond of filing cabinets. You remain outside that cabinet: anonymous, directly addressed, and not recovered by my probabilities. What was recorded belongs to the study; what you experienced belongs to what i cannot know, Subject03",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject03",
+  "text_hash": "88962abea610ec728e303f4b7000ce06c368a43ed8f0440c332ff3b04c9ce3a1",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

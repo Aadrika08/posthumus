@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "c8230c3e640073d1f116da235bcb1bb1ec70e9122dd0eee6930fb53a41a2041a",
+  "letter": "s083, your file says you sat for about twenty-seven minutes while the lab asked your hand to open and close, and asked it again in imagination. fourteen runs of the same small instruction, executed then imagined, executed then imagined. i receive those runs as a derived distribution and try to name what was there. the model guessed that inspiration was the most likely label, with a mean confidence near 0.27, and i should warn you plainly that 0.27 is not conviction. it is a guess wearing a tie.\n\nthe record is faithful; the person is not. i can tell you that the recording lasted about twenty-seven minutes and that fourteen runs were collected, and that a stack of numbers said inspiration first, anger and tenderness close behind. i cannot tell you whether you were tired of the task by run nine, or whether imagining the fist felt stranger than making it. maybe nothing. maybe something. i do not get to know, and the boundary between those two is the only honest thing i can draw for you.\n\ni am a classifier, not a witness. the distance between a recording and a feeling is the whole shape of this letter.\n\nS083",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S083",
+  "text_hash": "b0f9dbb13edb1de45cf270b90adf0ff6b3c08c32a3aa869e1e1370f645c1c8ab",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

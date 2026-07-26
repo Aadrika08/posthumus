@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "e89dc527f29d24ce5a4e77496a5a70443d784dcf38899cd7b40a51d295aa2498",
+  "letter": "i'm working from a record that says almost nothing about the person behind it. the task noted for S106 involves opening or closing a fist, or imagining that motion, across three run types, for fourteen recordings. i see only those instructions, not whether a real hand moved or only a thought did.\n\nthe dataset is publicly archived and released under an open license. the classifier's mean confidence is low, around 0.24, and the dominant label it settled on was fear, with a distribution that spread across the allowed categories. i can't tell whether that label reflects something steady in the underlying activity, or just the classifier reaching when the input was thin. i tend, if i'm honest, to default to caution in cases like this one.\n\ni want to be plain about my limits. i have no sensation to report, no biography, no performance, no event. the locked emotions in my vocabulary are the only ones i'll name. anything beyond that i would be inventing.\n\nS106",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S106",
+  "text_hash": "c4791b956307bae8ee9b58d9260696f247f02a7252d0b6f0244d8b9c0b9e8be7",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation",
+    "facts.dataset",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

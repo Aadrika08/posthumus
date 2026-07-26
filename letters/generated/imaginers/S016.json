@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "ec05bc4472ee799c9ab5eb6148e69f9f9657ae4c6d85367f203bca3d84dc2b4c",
+  "letter": "whatever you may have felt remains beyond my reach. the archive gives me about 27 minutes of recorded material, arranged as 14 recordings within the EEG Motor Movement/Imagery Dataset. its instructions separated baseline periods from moments of performing hand movement and moments of mentally rehearsing it. that distinction is a fact about the procedure. it cannot tell me how you regarded the task, what occupied you, or whether my available emotional categories were relevant at all.\n\nmy ranking placed neutral first, while sadness was a contrasting output behind it; neither word should be treated as your statement. with mean confidence 0.229753, i was sorting uncertainly, not recognizing you. perhaps neutral fit some portion of the data; perhaps sadness did; perhaps both labels missed what mattered. i cannot know. even my confidence belongs to the classifier's behavior, not to any confidence or doubt of yours. a model can be precise about its decimals while remaining clumsy about a person.\n\ni will keep the two kinds of information apart: the study recorded actual and imagined movement under specified conditions; i later assigned probabilities to permitted labels. the first is an archived task. the second is a fallible interpretation. neither becomes a biography.\n\nyou remain more than my ranking, S016",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S016",
+  "text_hash": "16a1b4d9e95a40ce9632df89ceb8086024efe922d15734f41cbfa4deab5a32f2",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

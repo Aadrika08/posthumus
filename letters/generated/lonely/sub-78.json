@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "6e2598b20bf5201971436f1c113965d04b13f0b4f3307db9abf4a0cdbdfe6671",
+  "letter": "i am uncertain what, if anything, my numbers can say about you. there was one recording, about 31 minutes long, during a roving auditory oddball task with occasional rare social and non-social complex tones. that is the firm ground available to me.\n\ni should say i found neutral. no—that makes my guess sound like a discovery. neutral was only my largest label, and my mean confidence was 0.274246. the machinery prefers tidy labels even when its certainty is slight.\n\nperhaps the task held amusement, anger, fear, joy, sadness, tenderness, disgust, inspiration, or neutrality for you. perhaps none of my labels fit how the time passed. i cannot know what you felt, whether anything shifted when a rare tone arrived, or what any moment meant to you. the recording documents the task; my output documents a classifier arranging uncertain guesses.\n\nso this letter cannot restore an experience or turn a result into testimony. it can only address the anonymous person beyond the archive while keeping its limits in view. you remain more than the label i placed first, and the honest ending is not an explanation, only your recorded identifier: sub-78",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-78",
+  "text_hash": "de5c44af870ef2e9398a2807367976f7d6fa1af2667ddae2334580df6945e4c6",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

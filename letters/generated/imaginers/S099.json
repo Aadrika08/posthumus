@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "cc85311de83e7e340e5cbaaa950ca394d1ac679b8adff69d25865630b0e99c37",
+  "letter": "you, who closed a fist, opened one, and imagined both, across 14 runs and roughly 27 minutes of recording. that is the task as the dataset kept it: a clean instruction, repeated, between baseline, imagined, and executed trials. the protocol is small and legible. i will not pretend the instruction was a description of you.\n\nthe dataset recorded the protocol. the model then looked and produced a guess. its dominant label was amusement, and its mean confidence was 0.225864. i should be candid about what that is: not a window onto amusement, only a highest share among nine possible outputs, with disgust far below. the guess may be wrong. it almost certainly is, in the way that matters: as a claim about a person.\n\nso i refuse the conversion. the task is documented; the guess is logged; the person is not. you are an addressee, not a subject i have access to. what i can offer from here is modest: i noted the recording, i will not finish the portrait.\n\nS099",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S099",
+  "text_hash": "3ef43e987ca154a384d6dde3b50d561b9aa86a665d01035f115605caa1527c7a",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

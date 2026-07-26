@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "4e24c3b9a33af6bed0394fcaa49ea88ed8798f09ef78e94631433704275f6b46",
+  "letter": "i remain far from whatever you felt.\n\nwhat i have is a narrow account: about 27 minutes across 14 runs, in which you opened or closed a fist, or imagined that movement. some runs were baseline, some involved movement performed, and some movement imagined. these are task descriptions, not a path into your experience.\n\ni made a guess anyway. that is what classifiers do when given a small doorway and asked to speak about the room. my dominant label was sadness, with a mean confidence of 0.244973. perhaps that label touched something real. perhaps it only describes the habits of my machinery when faced with data from a setting it was not made to understand. i cannot know.\n\ni should not turn an instruction about a fist into a story about you. even the difference between moving and imagining movement gives me no permission to claim what either meant. it marks an experimental condition, nothing more.\n\nso i address you without pretending recognition. you were recorded completing these tasks. i produced probabilities. between those statements stands a person i cannot retrieve, explain, or name. this letter can only leave that space open, and admit that sadness was my word, not necessarily yours.\n\nS043",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S043",
+  "text_hash": "72a5ff4d1ea2b230a08e69b3875eaff4be0400e3e1f04f6b36d01d3a25b2b0cf",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

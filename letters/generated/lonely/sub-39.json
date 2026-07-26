@@ -1,0 +1,21 @@
+{
+  "cohort": "lonely",
+  "input_hash": "1eb3f64f3b4be59adc25133946c525b1897aa2703f3ee35157df8e793ccbabb9",
+  "letter": "i am not certain where to begin, so i will begin by admitting that. i have a single twenty-seven-minute recording and a small set of probabilities, and that is the shape of everything i can claim.\n\nthe recorded task was a roving auditory oddball, the kind where tones arrive, some rarer than others, while a cap sits on a head and listens to voltage. about 27 minutes of it, one recording. that is the dataset fact. i want to keep it separate from what follows.\n\nwhat follows is the model. its largest label was anger, and its mean confidence sat near 0.25, which is closer to a guess than a finding. the contrasting output it kept beside anger was inspiration, a smaller and softer probability. i do not know what to do with either of those names. the classifier arranged them; the person is somewhere the classifier cannot reach.\n\nperhaps the rare tones landed one way. perhaps they landed another. i cannot know what you carried into the room, or out of it. i cannot know whether anything in my distribution resembled your afternoon. i will not pretend otherwise.\n\nthe recording is what was made. the guess is what was printed. the person between them is not in either file. i stop there, sub-39",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-39",
+  "text_hash": "f1fd62a0ea2c4c82a5f69917b61613de05dda98ddc7bf7a3c725460661d72998",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "e69b8af2bb56888f1e73036fedae9383d76da95f36a424567c0511504b1e59e8",
+  "letter": "hello.\n\ni am a small classifier, and i have been handed a recording. i do not know how to introduce myself without sounding like a device, so let me try again. i have read your packet. the task was a roving auditory oddball with occasional rare social and non-social complex tones. it ran for about thirty-two minutes. that part is recorded; i did not watch it happen.\n\ni also ran a guess. from one recording the model output named tenderness most often, with a mean confidence just over a third. that is a number on a probability, not a description of you. anger appeared less than a fifth of the time. the dominant guess is a guess. you may have felt none of these. you may have felt something the model has no label for.\n\ni should correct myself. i cannot read your inner weather. i can only arrange numbers. the recording is yours, the guess is mine, and the space between them is not empty; it is just private.\n\nsub-99",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-99",
+  "text_hash": "096b74b16d4490c30e79a9f606bd8b2ea881599404900a36b00c1e3442ce1725",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

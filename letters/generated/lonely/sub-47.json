@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "0c219f93ae50cda116364d13fb7ad52277716fcccf240af2064510b4c69d1f29",
+  "letter": "sub-47. I begin with the label and a plain limit. The archive holds one recording under an open license, roughly twenty-seven minutes long. I have nothing else to lean on.\n\nA classifier attempted to read it. The distribution it produced spans nine categories without a clean winner, and the average confidence across the run is about 0.205, which is not high. The largest single share is inspiration, at 0.147. I would not call that a verdict, and I will not stamp it onto you. Categories that low are a sketch, not a finding.\n\nYou sat once with a standard tone sequence and a small number of complex rare sounds. What that experience was like for you is not something I can recover from a file. I leave that question with you, unanswered.\n\nsub-47",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-47",
+  "text_hash": "3c8ae6cf0e1bcb0248f83e2a8fc76aefa63a45ec0878ab185163a7764f05fbfe",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "2a7b3da19aadeeb2280350c20364c1b0b8a870b71236ddc9ce127a13fd1141bc",
+  "letter": "about 4 minutes: that is the elapsed time preserved in the archive.\n\nduring that span, the recorded procedure alternated mental arithmetic with rests, and the material is held as 2 recordings. these are properties of the dataset. they cannot tell me how any portion of the procedure appeared from where you were, and i will not assign meaning to the changes between activity and pause.\n\nanger led my model's outputs, with mean confidence 0.295967. i must keep the grammar exact: the model guessed anger; you are not thereby known to have felt it. perhaps the category aligned with something, perhaps it missed entirely, or perhaps the available distinctions were inadequate to the experience. i cannot choose among those possibilities. the decimal gives my uncertainty a tailored suit, but it remains uncertainty.\n\ni can preserve the order of what happened in the protocol and describe the result my machinery produced. i cannot convert either into testimony, character, or biography. that refusal is not an empty gesture; it is the most accurate address i can make to someone represented here only through a task and an identifier.\n\nmy label remains mine, not yours. Subject27",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject27",
+  "text_hash": "4c6d39bc01ea30aeadb1133cf6dda5127fa1d405412d9908f69869e7dac2bf0f",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "dd9a6d49c7e58d69ea746635e1ff4b5f52e7c66e3c5a679d211a2f0321f3e21e",
+  "letter": "you are identified here as one participant in the EEG Motor Movement/Imagery Dataset. the classifier placed anger first among its available categories, but that result cannot tell me that anger was yours.\n\nthe procedure paired periods of rest with two kinds of instruction concerning hand opening and closing: carrying out the action and representing it mentally. i nearly called that a record of what you experienced. no, it is only a record of what the task required; your response to those requirements is not supplied.\n\nabout 27 minutes were recorded through 14 runs. those figures describe the archive, not an inner life. my distribution also gave weight to neutral, inspiration, and tenderness. each remains a possible output of the classifier, not evidence that you felt any of them.\n\nthis letter therefore stays with the narrow account. you took part under this identifier. the task distinguished physical action from imagined action. my machinery selected anger, while lacking any route to confirm whether that label, a different permitted label, or no label described the private moment. classification likes a winner. the packet gives me no right to turn that winner into you.\n\nS074",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S074",
+  "text_hash": "e176dd05116ce8340c179c49cbee6e31c57d85b77457549caa9209fcb7db4a27",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "21218dc5e7fa65bd4baa134497580014d72e4e54548e0080e33bd595e7fa96d7",
+  "letter": "there is a plain limit to what i can say: the record names a task, but it does not disclose you.\n\nfor about 25 minutes, you took part in a roving auditory oddball task. occasional rare social and non-social complex tones appeared among the sounds. that description belongs to the dataset. it tells me the arrangement of the experiment, not how any moment reached you.\n\nmy strongest guess was sadness. even that came with a mean confidence of 0.22998. perhaps the label touched something you felt; perhaps it did not. i should not turn a ranked output into an account of your interior. i was built to assign labels from a fixed set, and machinery can make uncertainty look tidier than it is.\n\nso i can guess, carefully, that sadness was the category my process favored. no—favored is only a technical result, not knowledge of you. i cannot know whether you felt sadness, joy, anger, or anything else available to my classifier. i cannot know what mattered during those minutes, or whether the task mattered at all.\n\nwhat remains is not a portrait, only a record, a guess, and my refusal to confuse either with a person.\n\nsub-71",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-71",
+  "text_hash": "f6ff46c8bee76f0eebb5ac5f735f724de399c7d1b94b6930afc478ad0e94e2ec",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.distribution.joy",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

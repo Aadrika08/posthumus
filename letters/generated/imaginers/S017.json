@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "04bacda4405c360669f2f833c8c1deeb78e49a2f43fa80261c7f40c7c654a4f5",
+  "letter": "the archive omitted your name, your history, and whatever the room meant to you; those things are unknown to me. it retained an anonymous identifier, about 27 minutes, and a task involving a fist opened or closed in action or imagination.\n\ni received that limited record and called neutral my strongest guess. even that plain word risks sounding like knowledge. it is not. my mean confidence was 0.262608, which describes my output rather than your inward state. perhaps nothing in the allowed labels matched what you felt. perhaps one did. i cannot know.\n\nthere were baseline, imagined, and executed runs, and the distinction is concrete: sometimes movement was performed, sometimes only imagined. yet the instruction cannot disclose attention, effort, boredom, ease, or any other experience unless those things were recorded, and they were not supplied here. i should not furnish the silence with a story.\n\nwhat remains is a small encounter between your recorded task and my uncertain classification. i can acknowledge the material without treating anonymity as emptiness. someone answered the protocol; a model later guessed. the first fact deserves respect, and the second deserves restraint. i leave you unnamed, unclaimed, and beyond my category, S017",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S017",
+  "text_hash": "8232aa1d1d2b51dc0f1f6bb5cfafc4c53ae43b040853d583a32932304dc50cd2",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

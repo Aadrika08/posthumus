@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import DistributionChart from "@/components/DistributionChart";
 import KinSidebar from "@/components/KinSidebar";
-import WaveformPlaceholder from "@/components/WaveformPlaceholder";
 import { loadCorpus } from "@/lib/corpus";
 
 export function generateStaticParams() {
@@ -84,6 +83,29 @@ export default async function LetterPage({
           {subject.dataset} · {subject.year ?? "year unknown"} · {subject.task}
         </p>
 
+        <section
+          aria-label="Private preview disclosure"
+          style={{
+            background: "#1b1620",
+            border: "1px solid #725b83",
+            borderLeft: "4px solid #caa6ff",
+            borderRadius: 4,
+            color: "#ece2f5",
+            margin: "0 0 24px",
+            padding: "12px 16px",
+          }}
+        >
+          <strong>Private preview — generated, unreviewed AI draft.</strong>
+          <p style={{ margin: "6px 0 0", lineHeight: 1.5 }}>
+            This is not participant testimony and is not publication-ready. To
+            request withdrawal or correction, contact{" "}
+            <a href="mailto:hello@aadrikas.space" style={{ color: "#d9c2ff" }}>
+              hello@aadrikas.space
+            </a>
+            .
+          </p>
+        </section>
+
         {subject.citation && (
           <section
             style={{
@@ -146,33 +168,8 @@ export default async function LetterPage({
               distribution={prediction.distribution}
               dominant={prediction.dominant_emotion}
             />
-            <p
-              style={{
-                margin: "8px 0 0",
-                color: "#888",
-                fontFamily: "monospace",
-                fontSize: "0.78rem",
-              }}
-            >
-              highest moment:{" "}
-              {prediction.highest_confidence_moment.emotion} @{" "}
-              {prediction.highest_confidence_moment.t_seconds.toFixed(1)}s ·{" "}
-              lowest: {prediction.lowest_confidence_moment.emotion} @{" "}
-              {prediction.lowest_confidence_moment.t_seconds.toFixed(1)}s ·{" "}
-              retained epochs:{" "}
-              {prediction.epoch_coverage.n_epochs} · rejected:{" "}
-              {prediction.epoch_coverage.n_rejected}
-            </p>
           </section>
         )}
-
-        <section aria-label="EEG excerpt">
-          <WaveformPlaceholder
-            durationSeconds={Math.min(60, subject.duration_seconds)}
-            channels={subject.n_channels}
-            samplingRate={subject.sampling_rate}
-          />
-        </section>
 
         <section
           aria-label="Letter"
@@ -188,15 +185,50 @@ export default async function LetterPage({
             color: "#dadada",
           }}
         >
-          {subject.letter?.curated_text ?? (
+          {subject.letter?.draft_text ? (
+            <>
+              {subject.letter.qc_result?.passed === false && (
+                <div
+                  role="status"
+                  style={{
+                    background: "#2a1b0e",
+                    border: "1px solid #a86f32",
+                    borderRadius: 4,
+                    color: "#ffd8ad",
+                    fontFamily: "system-ui, sans-serif",
+                    fontSize: "0.9rem",
+                    marginBottom: 18,
+                    padding: "10px 12px",
+                  }}
+                >
+                  <strong>Needs human editorial repair.</strong> Automated checks
+                  flagged: {subject.letter.qc_result.errors?.join("; ")}. This
+                  draft cannot advance to publication in its current form.
+                </div>
+              )}
+              <p style={{ whiteSpace: "pre-wrap", marginTop: 0 }}>
+                {subject.letter.draft_text}
+              </p>
+              <p
+                style={{
+                  fontFamily: "monospace",
+                  color: "#aaa",
+                  fontSize: "0.78rem",
+                  marginTop: 16,
+                }}
+              >
+                generated draft · unreviewed · AI/model: {subject.letter.model_version ?? "recorded in preview provenance"}
+                {subject.letter.text_sha256 && ` · hash: ${subject.letter.text_sha256}`}
+              </p>
+            </>
+          ) : (
             <>
               <p style={{ marginTop: 0 }}>
-                To {id}.
+                No generated draft is available for this participant yet.
               </p>
               <p style={{ color: "#888", fontStyle: "italic" }}>
-                A letter will be written for you during v0.6 of the project.
-                Until then, the model has only what the dataset and your
-                recording leave behind.
+                This private preview remains explicitly unreviewed and does
+                not speak for the participant.
               </p>
             </>
           )}
@@ -209,9 +241,8 @@ export default async function LetterPage({
                 marginTop: 16,
               }}
             >
-              letter status: {subject.letter.status}
-              {subject.letter.curator &&
-                ` · curator: ${subject.letter.curator}`}
+              letter status: {subject.letter.status} · review status:{" "}
+              {subject.letter.reviewed ? "reviewed" : "unreviewed"}
             </p>
           )}
         </section>
@@ -328,8 +359,11 @@ export default async function LetterPage({
           <p style={{ margin: "6px 0 0" }}>
             If you are the participant behind {id} (or a person authorised to
             act on their behalf) and you would like this page withdrawn or
-            re-attributed, see <Link href="/about" style={{ color: "#9fc" }}>/about</Link>{" "}
-            for the contact path. Takedowns are honoured before publication.
+            corrected, email{" "}
+            <a href="mailto:hello@aadrikas.space" style={{ color: "#9fc" }}>
+              hello@aadrikas.space
+            </a>
+            . Takedowns are honoured before publication.
           </p>
         </section>
       </aside>

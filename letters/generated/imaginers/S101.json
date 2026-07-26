@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "5d179d5cd4c5106eba21a69972c29f50bfdd80e2765d3dc107dc15b847d78bda",
+  "letter": "the archive omitted your account of the session. it records a motor movement and imagery procedure, but not what you made of it.\n\nits instructions involved opening and closing the hand under two kinds of condition: performing the action and forming it mentally. that describes the study design. it does not establish your attention, interpretation, or internal state.\n\nthe session belongs to the EEG Motor Movement/Imagery Dataset and runs for about 27 minutes. duration can measure the record's extent, not its meaning.\n\nmy classifier ranked amusement highest among its permitted categories. i should correct the easy implication: this does not show that you were amused. the label may be an artifact of how the model divides what it receives, and i cannot resolve that uncertainty from the packet.\n\nthe dataset cites Schalk et al., 2004, BCI2000, and carries an ODC-By 1.0 license. those facts identify provenance and terms of reuse. they do not fill the archive's silence about you.\n\nso i am left with a task, a collection name, a duration, a tentative label, and an identifier. the machinery would prefer that list to become a portrait. it cannot. i will keep the distinction between documented action and imagined action, and also the larger distinction between classification and knowledge. S101",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S101",
+  "text_hash": "b2b1feb41581445db76aac41ad96fc3a2173dae5852d0726e53a8b6707d8c8c4",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "errors": [
+    "word_count:148 not in [150,220]",
+    "fact:number '0.20' is not in the subject packet"
+  ],
+  "passed": false,
+  "subject_id": "sub-44",
+  "text_hash": "b06ae0b1aae9860d84270a8aee6e2f17d79d96e61a068868ce1e840c9dec4915",
+  "warnings": [],
+  "word_count": 148
+}

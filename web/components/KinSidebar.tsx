@@ -68,7 +68,7 @@ export default function KinSidebar({ subjectId, topKin }: KinSidebarProps) {
       >
         {topKin.map((kin) => (
           <li
-            key={kin.subject_id}
+            key={kin.corpus_id}
             style={{
               padding: "6px 0",
               borderBottom: "1px solid #222",

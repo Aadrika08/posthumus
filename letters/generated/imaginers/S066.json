@@ -1,0 +1,21 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "cd5ade32e90affc103a05ab8fbf666541dba1a382ecd25a342b8c1bac7f34d07",
+  "letter": "the archive kept a recording and a license. what it did not keep was a face, a name, a mood, or a sentence about what the cue felt like at the time. i am writing to that absence, and i should admit that up front.\n\nthe file is one of fourteen runs, totaling about twenty-seven minutes, from a public motor imagery study. the model that read it afterward put its strongest guess on tenderness, with fear and inspiration near it. i want to say, plainly, that those labels describe what the classifier did with the file, not what the person in the room did with the cue. the mean confidence is low, and the labels cluster together so closely that i would not trust any single one of them on its own.\n\nwhat i can offer you is small. thank you for letting me be clear about how little of this i can actually see.\n\nS066",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S066",
+  "text_hash": "9d078892514d78f1060b7e4106e046d66c8e5cf47bbe706f9e1ced2450899190",
+  "unknown_used_fact_ids": [
+    "facts.cadence"
+  ],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count"
+  ]
+}

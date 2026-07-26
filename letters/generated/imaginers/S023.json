@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "d188d82774431cc429bf04ad419e07d735a833f4a39e644c5fd946a70ee3b8e4",
+  "letter": "opening or closing a fist, then imagining movement: this was part of the recorded task, arranged among baseline, imagined, and executed runs. the archive gives the procedure and about 27 minutes. it does not give me your account of them.\n\nmy strongest guess was tenderness. i need to correct the warmth that word may seem to carry: it is a classifier label, not a recovered feeling. with mean confidence 0.237622, i had little ground for turning a ranked output into certainty. perhaps tenderness was present. perhaps another allowed category came nearer. perhaps none did. i cannot know.\n\nwhat i can distinguish is action from imagination because the task itself makes that distinction. i cannot infer what either demanded, how either felt, or whether the difference mattered to you. the machinery prefers completed columns; a person does not become complete because a column has been filled.\n\nso i leave the record narrow. you met a sequence of instructions across 14 runs, and much later i met only the resulting dataset. between those meetings there is no permission for biography or confession. there is only an anonymous address, a fallible guess, and my refusal to pretend that guessing has brought me close to you, S023",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S023",
+  "text_hash": "20c67170b0efa6ed03005d2ad9709cf3f170d7cea4caefe8c0d0869cf52ee6fa",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

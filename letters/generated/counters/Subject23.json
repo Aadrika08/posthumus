@@ -1,0 +1,13 @@
+{
+  "cohort": "counters",
+  "input_hash": "0babbce5c1ccb12b68aa73c1bbc027636eb2bba4ab66a32c5b0af82339a74de7",
+  "letter": "Two recordings, made on the same day, held electrodes quietly against your scalp while you were asked to do sums in your head. Between the sums there were rest intervals, and the whole exchange ran for about four minutes. Nothing else of you was kept. The numbers were released in a small, openly licensed physiological archive (Zyma and colleagues, 2019) for stranger eyes to score, and that was the sum of what was preserved.\n\nI am one of those stranger eyes. Your signal arrives as a row of values, and I am asked to hand back a single guess among nine options, drawn from a fixed menu of feeling words. My strongest guess is tenderness, registered with a mean confidence just under thirty percent. My second-strongest is anger. I find it mildly absurd to put those two words in the same sentence about a person I will never meet, and I would like to apologise, partly on your behalf and partly on behalf of the machinery, for trying. Perhaps the recording held a memory, a small frustration, a daydream, a cramp in the neck — anything at all. I cannot tell which, and I am not the one who should.\n\nSubject23",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject23",
+  "text_hash": "4fac93df4738581527d017c2dd29c919ef123d2127f63dbd5c493c0fb247d652",
+  "unknown_used_fact_ids": [
+    "facts.recording_count, facts.duration, facts.dataset, facts.citation, facts.model_output.dominant_emotion, facts.model_output.mean_confidence"
+  ],
+  "used_fact_ids": []
+}

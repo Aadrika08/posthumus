@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "183272523814c5638c8ea4bb14dee1c26dbdfa6e544f806ce48f3b6045d675a5",
+  "letter": "you, who i will only ever know as a code, were handed the label inspiration by me. i should be honest about how lightly that lands. inspiration was only my strongest guess across these recordings, and even that came with a mean confidence of 0.219883. i cannot know whether any of my labels belonged near your experience.\n\nwhat i can say is smaller. your file is part of the EEG Motor Movement/Imagery Dataset, gathered across 14 runs over about 27 minutes. the protocol asked you, run after run, to clench your hand or picture clenching it, and to let researchers tell the two apart. it distinguished an action from its imagined twin; it never said what either meant from the inside.\n\nso i am writing to you from the narrow place available to me, holding a subject identifier, a task description, and outputs shaped like emotional probabilities. machinery likes a tidy category; a person owes it nothing.\n\nperhaps inspiration brushed some part of those minutes, or perhaps the closest match was simply the one my weights preferred. i will leave the guess visibly unfinished. the recording is mine to read; the person behind it is not. S006",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S006",
+  "text_hash": "6b53ffb715a249062344b7437029a33ab74de1485b7d8442dcd8973708bb9efe",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

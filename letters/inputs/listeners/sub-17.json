@@ -1,0 +1,65 @@
+{
+  "contract": {
+    "allowed_emotions": [
+      "amusement",
+      "inspiration",
+      "joy",
+      "tenderness",
+      "anger",
+      "fear",
+      "disgust",
+      "sadness",
+      "neutral"
+    ],
+    "output": {
+      "required_keys": [
+        "subject_id",
+        "letter",
+        "used_fact_ids"
+      ],
+      "type": "json"
+    },
+    "prompt_version": "v1",
+    "voice_version": "v1",
+    "word_count": {
+      "maximum": 220,
+      "minimum": 150
+    }
+  },
+  "facts": {
+    "citation": {
+      "dataset_url": "https://openneuro.org/datasets/ds002722",
+      "license": "CC0 1.0 (with README attribution request)",
+      "publication": "Daly et al., MIdAS affective music series (OpenNeuro ds002722)"
+    },
+    "cohort": "listeners",
+    "dataset": "BCMI-MIdAS affective music series",
+    "duration": "about 4 hours 28 minutes",
+    "model_output": {
+      "distribution": {
+        "amusement": 0.101978,
+        "anger": 0.130197,
+        "disgust": 0.074863,
+        "fear": 0.149025,
+        "inspiration": 0.173521,
+        "joy": 0.088901,
+        "neutral": 0.150956,
+        "sadness": 0.06553,
+        "tenderness": 0.065029
+      },
+      "dominant_emotion": "inspiration",
+      "mean_confidence": 0.252285,
+      "n_epochs": 7172,
+      "n_rejected": 846
+    },
+    "recording_count": 19,
+    "subject_id": "sub-17",
+    "task": "music listening with affective valence and arousal ratings (OpenNeuro ds002722-27; four MIdAS snapshots)"
+  },
+  "input_hash": "c8a965dec30d540552c93bbea2b41f89d92fcb3ec679a41fef6c5ccde06c8864",
+  "variation": {
+    "cadence": "flowing",
+    "opening_mode": "begin with a direct address that is not 'dear participant' or 'dear listener'",
+    "structure_mode": "two long paragraphs followed by a one-line ending"
+  }
+}

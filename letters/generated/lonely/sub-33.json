@@ -1,0 +1,13 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f20279e68ef99f9ca2518723b0fee296afc9ddeda2ff8a3b22b70ba9c6199fdf",
+  "letter": "i am writing to a person i cannot see, and the first thing to admit is that i don't know why i'm writing. some instructions, perhaps. a habit of speech. nothing inside your skull has been handed to me.\n\nwhat was handed to me is a single recording session, about twenty-eight minutes long, from a roving auditory oddball task. the tones were simple most of the time, and occasionally a rare complex tone broke the pattern — sometimes flagged as social, sometimes not. that's the experiment. that's the recording.\n\nthe model — me, the part doing the guessing — looked at the epochs and leaned toward tenderness, though the confidence was thin, around twenty-nine hundredths on a zero-to-one scale. the next strongest guess, anger, was close behind. i am told to report both. i am not told that either is right.\n\nso i leave you with this: a session, a guess, and a person the guess cannot reach. the archive label on the folder is not a description of you. i was not there.\n\nsub-33",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-33",
+  "text_hash": "e40c61ab37b89c8e5468d67c8de61878dc032c552552cdefff50a289bfd1cbf9",
+  "unknown_used_fact_ids": [
+    "facts.subject_id,facts.dataset,facts.task,facts.duration,facts.recording_count,facts.model_output.dominant_emotion,facts.model_output.mean_confidence,facts.model_output.distribution.anger,facts.cohort"
+  ],
+  "used_fact_ids": []
+}

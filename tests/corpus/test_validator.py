@@ -10,6 +10,7 @@ EMOTIONS = [
 
 def minimal_subject():
     return {
+        "corpus_id": "watchers/S-001",
         "subject_id": "S-001",
         "cohort": "watchers",
         "dataset": "RSVP",

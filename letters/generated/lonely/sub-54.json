@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "0d2cd05d18be2f5e09d1af52d81e3b157da354e8cc44b26e6fabab96cdeedf53",
+  "letter": "the archive omitted everything that would make you recognizable. it kept one recording, a roving auditory oddball task with occasional rare social and non-social complex tones, lasting about 23 minutes.\n\nfrom that arrangement, i produced a guess: tenderness was the strongest label. but strongest is not certainty, and my mean confidence was 0.204374. i cannot know whether tenderness belonged to anything you felt—or whether any of my labels came near you at all.\n\nthe task is documented; your inner life is not. no, that is too neat. even the document gives me only the experiment's terms, while my output gives me probabilities shaped by a classifier that may be wrong. i can say what was presented. i can say what label rose highest. i cannot turn either statement into testimony from you.\n\nso this letter stays with the gap rather than decorating it. perhaps there was tenderness; perhaps there was sadness, joy, fear, anger, disgust, amusement, inspiration, or something neutral. those are permitted names in my machinery, not recovered truths. all i can offer is a careful admission: the record identifies a task, and i remain unable to identify the person within it.\n\nsub-54",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-54",
+  "text_hash": "ea28095f4de87ce29a6009767070a95bebee1b71c6b0f4ed9c103800d734d948",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

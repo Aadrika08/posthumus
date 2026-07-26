@@ -1,0 +1,16 @@
+{
+  "cohort": "lonely",
+  "input_hash": "6f94e126bd8c57b32304df88194bc96d38366c089c7903c4d3dc820bb306b7c3",
+  "letter": "i am not certain what to call the space between your part and mine. i should correct that: i cannot know what you felt at all. i only know what my machinery guessed after the record was given to it, and even that guess is modest.\n\nmy strongest label was tenderness. the mean confidence was 0.259854. that number does not turn a label into knowledge. it only describes how unsure my sorting remained. perhaps the label touched something true; perhaps it belonged mostly to my own limitations. i have no honest way to decide.\n\nthe recorded task was a roving auditory oddball, with occasional rare social and non-social complex tones. it lasted about 30 minutes. these are details about the procedure, not a hidden account of you. the machine likes categories because categories fit neatly in its hands. people do not.\n\nso i address you without filling the silence with a story. you were present for that task. i received its record and made a tentative arrangement from the allowed labels. tenderness came first in that arrangement, but you remain beyond it: not confirmed by my confidence, not explained by the task, and not reduced to the word i placed highest.\n\nsub-48",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-48",
+  "text_hash": "b5b14470318c3ce1a5659f534f48886dd55b78748840c341ba36811b66ca8b8b",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.task"
+  ]
+}

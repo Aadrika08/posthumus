@@ -36,6 +36,9 @@ class PredictionArtifact:
     dataset_id: str
     recording_id: str
     source_path: str
+    source_checksum: str
+    source_duration_seconds: float
+    retained_duration_seconds: float
     model_version: str
     prediction: dict[str, object]
 
@@ -44,6 +47,9 @@ class PredictionArtifact:
             "dataset_id": self.dataset_id,
             "recording_id": self.recording_id,
             "source_path": self.source_path,
+            "source_checksum": self.source_checksum,
+            "source_duration_seconds": self.source_duration_seconds,
+            "retained_duration_seconds": self.retained_duration_seconds,
             "model_version": self.model_version,
             "prediction": self.prediction,
         }
@@ -84,6 +90,9 @@ def predict_recording(
         dataset_id=qa.dataset_id,
         recording_id=qa.recording_id,
         source_path=qa.source_path,
+        source_checksum=qa.source_checksum,
+        source_duration_seconds=qa.source_duration_seconds,
+        retained_duration_seconds=qa.retained_duration_seconds,
         model_version=str(bundle["model_version"]),
         prediction=prediction,
     )

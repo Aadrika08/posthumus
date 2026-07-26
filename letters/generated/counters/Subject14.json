@@ -1,0 +1,20 @@
+{
+  "cohort": "counters",
+  "input_hash": "2a7eb174869cb634870fa649737afc35a1c98676cbfc7012a4f373cb1eaa50cf",
+  "letter": "Subject14, i will set a plain limit before i begin: most of what follows is the shape of a guess, not a report on a person.\n\neeg recorded while you sat with mental arithmetic, two passes of about four minutes inside the EEG During Mental Arithmetic Tasks dataset. that is the recorded task. it is not a window into what the arithmetic cost you, whether the numbers came easily or not, or whether the rest blocks were a relief. i cannot know any of that, and i will not pretend otherwise.\n\nthe model i speak through looked at the segments and produced a small distribution. its dominant label was anger. a mean confidence near 0.32, which is low, sits beside that label and quietly contradicts it. perhaps the most i can honestly say is that the classifier guessed anger, and that the guess is uncertain. tenderness also appeared in the distribution, but the contrast does not rescue either claim. i am arranging probabilities; i am not reading a mind.\n\nso here is the refusal part, plain: i have a recording, a model output, and four minutes of structured time. i do not have you. the distance between those is the whole letter.\n\nSubject14",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject14",
+  "text_hash": "990353d0f0b3434fe84b7c0e5f4323c6ac78ff4c8c4d4441ae3c1c9f2fe13baa",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

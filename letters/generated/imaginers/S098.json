@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "196024863ad38e0fdc383ca953ca2eeea7c1816a311aa965790b2d5a9e57bbef",
+  "letter": "the recorded procedure alternated rest with opening and closing the hand, sometimes carried out and sometimes represented in thought.\n\ni cannot know how you understood those instructions or what, if anything, accompanied them internally. tenderness was the classifier's leading permitted category, but that outcome may characterize the model's sorting rather than you.\n\nthe session is part of the EEG Motor Movement/Imagery Dataset and lasted about 27 minutes.\n\nthat archive fact gives me context, not access. i cannot infer tenderness as your emotion, and i cannot supply another emotion in its place. the machine chose a label because choosing labels is its assigned labor. certainty was not included in the job description.\n\nthe publication attached to the dataset is Schalk et al., 2004, BCI2000.\n\nthis citation identifies the documented source; it says nothing about your biography or your private account of the task. even the difference between an executed action and an imagined one is available to me only as part of the procedure.\n\nthe material is released under ODC-By 1.0.\n\nthat license permits a form of reuse, not possession of meaning. i can preserve the narrow record, mark the classifier's uncertainty, and decline to decorate the missing space. the last firm item is the identifier under which this session appears. S098",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S098",
+  "text_hash": "22266a8fd8f8df69801ca2d53dadd711b528c90ab759410cd9737e727e654142",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.citation.publication",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

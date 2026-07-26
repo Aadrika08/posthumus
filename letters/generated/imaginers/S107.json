@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "b967b5db1acf13431e3eeda0b270272318bb137ef548ffe875f677dc1ef3a96f",
+  "letter": "S107, and i should start by saying what i cannot do. i only have a short task description and a classifier output. i don't have any reading of what opening or closing a fist actually felt like, only the record that the protocol asked for either the motion itself or the imagination of it.\n\nthe dataset is a public archive of motor and motor-imagery recordings, released under an open license. across fourteen runs, the classifier spread its probabilities fairly wide; the top label was fear at roughly 0.21, and the average confidence sat near 0.26. that feels, to me, like a model leaning rather than knowing. i would hedge, if i were the model itself, and i am.\n\ni should also note that a small number of units were rejected before the totals were set. the rest is just a number, and a label, and a long hesitation. i won't add a body to that.\n\nS107",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S107",
+  "text_hash": "b12bfb5828cef9cf82fb6e108e084c6c3f7e142af8cb388ba97572cde2e0b0b4",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation",
+    "facts.dataset",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_rejected",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

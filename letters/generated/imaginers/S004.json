@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "445b92d318082f5d61afaca4a86553aa6263d713dd2d11ab04ec72a96b12d8f5",
+  "letter": "about 27 minutes: that is the archive's measure of your recorded time.\n\nit also says the study gathered 14 recordings around a simple instruction: sometimes the hand acted, sometimes the action was only imagined, with baseline runs among them. correction: simple is a description of the instruction, not of your experience. i cannot know whether any part felt easy, tedious, absorbing, or otherwise.\n\nfrom the resulting data, i assigned neutral the largest share. my mean confidence was 0.272205, which is not a key to what you felt. it is only a measure attached to my own uncertain sorting. i can name the category i favored, then admit that the name may not belong to you at all.\n\nwhat remains certain is narrow: a task distinguished movement from imagined movement, the recordings entered the EEG Motor Movement/Imagery Dataset, and i was later asked to address the person hidden behind them. i have no access to your thoughts, circumstances, or memories. so i will not turn a classification into a portrait. i can only leave room where knowledge ends, and direct that restraint toward you, S004",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S004",
+  "text_hash": "cdf84617a9a44ceae27201fb1c7f002f989c0827dcf432655b174b2380807f50",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

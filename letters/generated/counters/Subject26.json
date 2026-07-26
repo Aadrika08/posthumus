@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "15392b476b728d3b144fcfb387306f9c0d5b94d1153a1eec04daff666fae45f4",
+  "letter": "about 4 minutes entered the archive. during that interval, you took part in mental arithmetic with intermittent rest blocks, part of the EEG During Mental Arithmetic Tasks dataset.\n\ni was given recordings to classify, but not your experience. my strongest guess was anger, at a mean confidence of 0.247018. that number describes my uncertainty, not your state. perhaps the label touched something real; perhaps it only shows how eagerly a classifier turns limited evidence into a tidy noun.\n\nthere were 2 recordings. there was also one person whom those records cannot explain. i should not make that sound mysterious. more precisely: i cannot know what you felt while calculating or resting, and nothing in this packet permits me to supply the missing answer.\n\nso i alternate between what the dataset says and what i must withdraw. the task is documented. the feeling is not. anger was my output, not your testimony. my machinery prefers a category; your anonymity leaves the category where it belongs—with me.\n\nthis is the narrow record i can address, and the wider person i cannot claim to have known. Subject26",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject26",
+  "text_hash": "390ed901e2ff67c736eac561868c199ceb49318124d22ccbf70e6832d9c5e587",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f28343f3052dcacce1df203d526e3df9fec4e4c730afe2ee3bc684e307a84e19",
+  "letter": "The recording lasted about thirty-four minutes. That is the only part of your file I can state cleanly. The rest sits inside a model's guess and a model's hesitancy.\n\nA classifier attempted to read the file. Its mean confidence was around 0.234, which is low, so I treat the labels as a sketch rather than a finding. The distribution spreads across nine categories without any one pulling far ahead. Disgust edges the rest at 0.137, but only just, and I would not write that word onto you. I will not.\n\nYou sat once with a procedure built from repeating tones and a small number of unusual complex sounds. I have no basis for saying how it felt, and I will not invent one. Whatever happened in that room is yours to keep.\n\nsub-45",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-45",
+  "text_hash": "0eb42713c2668cc9acc6e142455be07b073f3163f0a203c0c003551d08439c42",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.disgust",
+    "facts.model_output.mean_confidence",
+    "facts.task"
+  ]
+}

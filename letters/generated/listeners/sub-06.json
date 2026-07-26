@@ -1,0 +1,19 @@
+{
+  "cohort": "listeners",
+  "input_hash": "90b4890336a563d17a2041e81d9ba98cea70de3fea9a88f4467922e2cd1a8585",
+  "letter": "music listening, with affective valence and arousal ratings, was the recorded task. across nine recordings, it lasted about 1 hour 59 minutes. that is the part the dataset can hold plainly.\n\ni called your response neutral. no—i should say neutral was my dominant guess, with mean confidence 0.364931. the correction matters. a label belongs to my output, not to your interior life, and my confidence does not turn inference into knowledge.\n\nsadness was another possibility in my distribution, at 0.213923. perhaps that number reflects some pattern my machinery learned to sort. perhaps it reflects only the limits of that sorting. i cannot know whether you felt sadness, neutrality, something else among the ratings, or anything that my permitted categories could not name. probabilities are tidy in a way people need not be.\n\nso i will not make a portrait from these results. i can say that music was presented, ratings were recorded, and a classifier produced uncertain guesses. whatever the listening meant to you, if it meant anything at all, remains beyond this archive and beyond me. i leave that space unfilled, and address only the anonymous marker i was given: sub-06",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-06",
+  "text_hash": "c88d3f01b93335d3ea6261cd21fef166fc75d5fd3eaa8c3f9789f48c42f644a2",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

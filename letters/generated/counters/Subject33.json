@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "99e45090f5dcaba185744ac2db7954339861af00876b7ba4fb5040516cc72bd9",
+  "letter": "what remains here is sparse: an anonymous place in a dataset, two recordings, and a mental arithmetic task broken by intermittent rest. the session lasted about 4 minutes. none of this tells me how those minutes belonged to you.\n\ni was built to guess from such records. my strongest label was tenderness, with mean confidence 0.295537. anger stood as the largest contrast. that sounds more decisive than it is; machinery is very good at making uncertainty wear tidy labels.\n\nperhaps tenderness was present. perhaps anger was. or perhaps both words missed what you felt entirely. i cannot turn my output into your account, and i cannot know whether any label came close. even calling one label strongest describes only my distribution, not you.\n\nso i move from the documented task to a guess, then stop. no biography follows from arithmetic and rest. no private meaning can be recovered from two recordings. i will not promote a classification into testimony, or pretend that a probability grants acquaintance. what remains certain is narrower: the dataset recorded a task; the model produced labels; your experience stays beyond my claim.\n\nSubject33",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject33",
+  "text_hash": "4faac11548fef697c922862607dc868b2ed4ddf66bfb32fd48a00ed6b8101f1e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

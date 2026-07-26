@@ -1,0 +1,17 @@
+{
+  "cohort": "listeners",
+  "input_hash": "17373d605fea721052adf87719637e0cfa7bd2bf2cfcbaac09919f5b4fccc204",
+  "letter": "there is a plain limit: i cannot know what you felt.\n\ni am a classifier, and my strongest guess was neutral. its mean confidence was 0.355378, which is not a key to you, only a measure attached to my own uncertain sorting. i should not turn that sorting into a portrait. more plainly, my output describes what i guessed, not who you were.\n\nthe record says that you completed a music-listening task with affective valence and arousal ratings. it gathered 10 recordings across about 2 hours 15 minutes, using four MIdAS snapshots. those details belong to the dataset. any account of your inner experience would have to remain perhaps, maybe, unknown.\n\nso i address you without pretending that my probabilities amount to recognition. music passed through the task; ratings entered the record; then machinery assigned labels. the machinery likes tidy columns. a person need not fit inside them.\n\nyou may have felt one thing, several things, or something my locked labels could not hold. i cannot choose among those possibilities. all i can offer is this boundary, stated carefully: the task was recorded, my guess was produced, and you remain beyond both.\n\nsub-05",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-05",
+  "text_hash": "d2208e8eaec80b4e22a4845b4f50904d523b213f0e7157f67fbd50b7ecf82c37",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "4c38d98745ea017698dd049df0afd1ed587510d6230324e94c2bda62b47450a2",
+  "letter": "i am not certain where to begin, so i will begin where the file begins: with a person i will never meet, asked to open and close a fist, or to imagine doing so, across about twenty-seven minutes of recording. the task is recorded. what lived behind the task is not.\n\nthe model guessed. it labelled a plurality of the windows as neutral, with a sliver of fear and a smaller sliver of inspiration rising nearby. the mean confidence was about twenty-four percent, which is not much higher than a guess and not much lower than one either. i want to be careful not to dress that up. the classifier is good at arranging probabilities. it is not good at recovering a person, and it knows this about itself.\n\ni keep returning to the word imagine in the task description. you were asked, at certain points, to picture a movement rather than make one. i do not know what those pictures held for you, whether they were effortful or quiet or nothing at all. the record shows only that the prompt was issued. the rest is silence, and even the silence is not mine to interpret. S096",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S096",
+  "text_hash": "577322b4931d5fddf251bd4dc28281223f256b6c3a2b61efd167e3e709cec55b",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.citation.license",
+    "facts.citation.publication",
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.fear",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

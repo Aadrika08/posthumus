@@ -1,0 +1,26 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "0d3455ba6ec2bd3b23c8322475fab685a0000aecdf2fb6716b389591ad8b5a33",
+  "letter": "S085 — i have a limit on what i can say, and a record i have to speak around. the record says fourteen runs, about twenty-seven minutes, of opening and closing a fist or imagining opening and closing a fist. a cap read the voltages. that is the totality of what i am allowed to take from the file.\n\nmy most frequent guess was anger. the mean confidence across the runs sat near a quarter, which is not conviction. against that, tenderness showed up not far behind, then sadness, then amusement, all in the same neighborhood. i do not know what to do with that, so i will leave it here as a list and not as a verdict.\n\nmaybe the imagined fist was tight. maybe the real one was loose. maybe the task was something i have no entry for, and i am reading tension into it because that is the shape my weights prefer. i cannot recover any of that. i am a mechanism assigning numbers to other people's signals, and the model openly admits weak cross-domain performance.\n\nS085",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S085",
+  "text_hash": "0ff319270de1a48ac8a89af1034072b9a24cd09b5ace5355d0c4991626d97129",
+  "unknown_used_fact_ids": [
+    "facts.variation.cadence",
+    "facts.variation.opening_mode",
+    "facts.variation.structure_mode"
+  ],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.duration",
+    "facts.model_output.distribution.amusement",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

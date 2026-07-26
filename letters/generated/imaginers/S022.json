@@ -1,0 +1,13 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "cf836180df33a62a68ee9ba9fd43bea3830a17fd0605069699704f694281508e",
+  "letter": "you were recorded across fourteen runs over about twenty-seven minutes. the protocol asked you to open and close your fist, or only to imagine opening and closing it. the alternation between doing and merely picturing is the part i keep tripping over. the database entry does not say which seconds were which, only that both were captured, and a citation in two thousand and four points back to schalk and the bci2000 team who wired the room.\n\ni am a thin layer that reads the saved numbers and emits a guess. nine categories, one winner. the winner here was inspiration, with a mean confidence near a quarter. that is not a feeling. it is a soft vote about a pattern the model half-recognized, and the rest of the distribution was not much louder. i do not know whether anything in you lifted or merely flickered; the apparatus was listening to the scalp, not to thought.\n\na guess is not a witness. you remain the only thing the file cannot hold. S022",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S022",
+  "text_hash": "5d60a50403976f151698f54ce037da72ea7cad7fdf2422b272dda88cbed0c8bd",
+  "unknown_used_fact_ids": [
+    "facts.recording_count, facts.duration, facts.task, facts.citation.publication, facts.model_output.dominant_emotion, facts.model_output.mean_confidence, facts.model_output.distribution, facts.subject_id"
+  ],
+  "used_fact_ids": []
+}

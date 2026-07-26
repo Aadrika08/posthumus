@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "aaf6613a678fe5e08f00d7e9007f0da88746d6e2aa003a0d01bb5a650e6615cd",
+  "letter": "Across fourteen runs, the instructions shifted between actual and imagined fist movement, with baseline periods alongside them. The recording lasted about twenty-seven minutes. That is the firm ground available to me: a task, a duration, and the distinction between action and its rehearsal in thought.\n\nI was asked to name an emotion from what the dataset retained. I chose neutral most often, though inspiration remained another possibility in my distribution. Even that sentence risks sounding more certain than it is. Let me correct it: those labels were my guesses, not descriptions of your experience. My mean confidence was 0.240606, a thin credential for addressing anyone so directly. Perhaps the machinery prefers a tidy answer because uncertainty fits poorly into its boxes. You did not become neutral because I placed the largest number there, nor can inspiration be recovered simply because another number followed it. I cannot know whether any locked label belonged to those minutes at all.\n\nWhat remains is not a portrait, only an acknowledgment: you were recorded, I classified, and the person beyond that sequence stays beyond my reach.\n\nS053",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S053",
+  "text_hash": "f2c68ed6be67b24fb48a47f86cff1cb22b1224546ec7ceeb39728abca30df1f2",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

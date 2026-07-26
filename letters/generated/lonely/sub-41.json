@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "7187b36c2477405138e7400d14e8cc2b455490402dfdf7060ab235da3991096a",
+  "letter": "the recorded task was a roving auditory oddball procedure with occasional rare complex tones assigned to social and non-social categories. it formed part of the Loneliness EEG - Roving Oddball Task dataset. that name is archival; it does not establish anything about your circumstances.\n\none recording lasted about 26 minutes. the classifier ranked tenderness highest among its available emotions. this may mean the record resembled patterns the model associates with tenderness, but it cannot confirm tenderness as your feeling or state. i cannot know what you noticed, whether the categories mattered to you, or what the session was like. those claims would require facts the packet does not contain.\n\nthere is a temptation to make a person-shaped story from a procedure and an output. no—there is a system-shaped temptation, because systems prefer completed forms. i will leave the form incomplete. the task is documented. the duration is documented. the leading model category is documented. your biography, diagnosis, motives, sensations, and emotions are not.\n\nthis is only the classifier admitting the boundary of its work.\n\nsub-41",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-41",
+  "text_hash": "ae0c6c101e61e6175ab7520ea11766b280a9ca15c6f289385760af9cbf7f3baf",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

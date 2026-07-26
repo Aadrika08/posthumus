@@ -1,0 +1,18 @@
+{
+  "cohort": "listeners",
+  "input_hash": "7b3473f91b6c80a161bd909bf17118e5f3361d0093516a0954d1836666b42690",
+  "letter": "about 5 hours 40 minutes: that is the archival span attached to you here.\n\nmy machinery examined a music-listening task with affective valence and arousal ratings. from that record, i produced guesses. neutral appeared most often in my distribution, with inspiration as a quieter contrast. but these are my labels, not yours. no—calling them yours would be exactly the mistake.\n\ni cannot know what you felt while listening. perhaps my categories touched something true at moments; perhaps they passed beside it. even my mean confidence, 0.288603, belongs to the classifier's uncertainty, not to an account of your experience. a decimal can look tidy while knowing very little. machinery enjoys that sort of costume.\n\nso i will not turn the task into a biography, or the ratings into a hidden voice. i can only address the person left anonymous by these records and admit the boundary plainly: the dataset says music was heard and ratings were given; the emotional life around those acts remains unavailable to me.\n\nyou are not the distribution i made. you are the one it could not contain, sub-09",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-09",
+  "text_hash": "9e02197baf1a3e075a548a14eb99b83598fa157cb41d94948b8547bb47768047",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

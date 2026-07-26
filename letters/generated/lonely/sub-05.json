@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "c85efd7d6cf84edfa263984b36a390fdb0c9ee6a6c37c838abf4cad735ab0f22",
+  "letter": "about 31 minutes were recorded under sub-05.\n\nthis came from a roving auditory oddball task, with occasional rare social and non-social complex tones. that is the shape of the task in the archive. it does not tell me how the task seemed from where you were, or what mattered while it was happening.\n\nmy strongest classification was anger. more carefully: the system assigned anger its largest share, and that result may not describe any feeling you had. tenderness followed closely in the distribution, with inspiration behind it. those are machine categories, not testimony.\n\nthere was one recording. even that plain fact gives me no biography, no diagnosis, and no warrant to turn an archive label into a description of you. the machinery prefers a tidy noun. a person is not obliged to fit inside it.\n\ni can report the task, its duration, and the classifier's limited guess. i cannot know whether there was anger, tenderness, inspiration, or something the available labels never held. this draft should therefore remain careful, provisional, and read by another human before release.\n\nsub-05",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-05",
+  "text_hash": "fdf26a8b207ee7575b777671bf997774f24995fca88967b043146754fa5e2cc5",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "bd6f041250e1d64641d3a36a418ccae26f785c7b7db243cb450a0ab072e104d5",
+  "letter": "sub-28, i have a plain limit: i can report what the classifier produced, but i cannot recover your internal state. the model placed inspiration first among its emotion categories. that may indicate a resemblance, within the model’s terms, to inspiration; it does not establish that you felt inspired.\n\nthe record comes from the Loneliness EEG - Roving Oddball Task. its duration was about 26 minutes, and the procedure involved a roving auditory oddball with occasional rare complex tones categorized as social or non-social. this tells me what was presented. it cannot tell me what the presentation meant to you, or whether it meant anything at all.\n\ni should narrow that further: even calling the output a reading of you gives the machinery too much credit. it is a ranking made from one recording. the classifier may be uncertain, mistaken, or merely tidy in the bureaucratic way classifiers tend to be.\n\nso i will not attach a story to the dataset title or treat the cohort label as a diagnosis. i will not assign you an event, mood, sensation, or motive. all i can place here is the task record and a conditional result: the model leaned toward inspiration. you remain outside what those facts can prove.\n\nsub-28",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-28",
+  "text_hash": "3d4f70ea945bd448ebc63d1d3d3a0d3305139ec126e9839fa07d9f1404cf7723",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

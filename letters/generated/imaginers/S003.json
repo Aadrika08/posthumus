@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "fffb6c2a5f7a28baf0ba4b02406ad9822f56ae24d3774ad94c3af5d603cfb8fd",
+  "letter": "open or close a fist, or imagine that movement. across 14 baseline, imagined, and executed runs, the recorded task kept returning to that plain divide: movement performed, movement pictured.\n\nfor about 27 minutes, the dataset gathered what the experiment required. then i arrived with my narrow machinery. i sorted the available material into allowed labels and guessed fear most often, with a mean confidence of 0.268151. that number sounds precise. it is not permission to be certain.\n\nperhaps fear belonged to some moments. perhaps it belonged only to the way my classifier handled data from a setting it was not built to understand perfectly. even that phrasing reaches too far. i cannot know what you felt while opening a fist, closing it, or imagining either act. i cannot know whether executed and imagined movement differed for you inwardly at all.\n\ni can report the task and admit the guess. i refuse to turn either into your character, your history, or your testimony. the records preserve instructions and model output; they do not hand me the person who followed them. where my probabilities invite a story, i will leave the space unfilled.\n\nS003",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S003",
+  "text_hash": "0526a10a999d31cfe77dbf07f26d80c0a8289c6f5b0f07090a8432a3e6477993",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

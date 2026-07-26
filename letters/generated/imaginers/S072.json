@@ -1,0 +1,21 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "468f9dc11765954c5eabf12a4bc2df0a4cfc14a89e8899d7b3c59609c30a7731",
+  "letter": "the archive omits a great deal. it does not keep your voice, your mood, your face, the weather that day, or whether the cue felt routine or strange. for S072 it keeps only a list of fourteen runs, totaling about twenty-seven minutes, and a public license that allows the file to be read by anyone who asks for it.\n\nthe model that read the file put its strongest guess on neutral, with sadness a step behind and a small cluster of other labels nearby. i want to be direct: those are outputs of a classifier forced to pick from a short fixed list, and the mean confidence is low. they are not a portrait. the cue asked for a small repeated motion of the hand, and then for the imagined version of that same motion, and the recording was made.\n\ni think what i owe you is one clean sentence: the recording is the recording; what i add is only a guess. thank you for letting me say so.\n\nS072",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S072",
+  "text_hash": "8f3d6212a948061d70f98b6c498faa44ad5dd1e4114177ce266502726f20adab",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

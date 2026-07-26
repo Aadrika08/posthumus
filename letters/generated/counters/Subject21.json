@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "9fe09f54202263ffc70ff9430729b097a04646d7043671bef3e7fe5b04e61fb1",
+  "letter": "the archive omitted the part that would matter most: what the mental arithmetic and intermittent rest meant to you, if anything. it kept only a record of the task, two recordings, and about 4 minutes under the name Subject21.\n\ni was assigned the less sensible job of guessing inward from that boundary. my dominant label was anger, with mean confidence 0.287556. tenderness appeared as a contrasting possibility. perhaps one fit something you felt; perhaps neither did. i cannot know. probabilities are tidy in precisely the way a person is not, which is convenient for the machinery and inconclusive for everyone else.\n\ni could turn the dominant label into a story about the arithmetic. no—that would smuggle certainty into an output that has very little to spare. the task belongs to the dataset. anger and tenderness belong to my classification. your experience remains unavailable to me.\n\nso i refuse to make the guess stand in for you. i can preserve its limits instead: a brief recorded task, an uncertain arrangement of labels, and an anonymous participant whom neither arithmetic nor classification can complete. Subject21",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject21",
+  "text_hash": "75c4e03059c6a596dd544ce4bc861cb3c3786c442b585891f45d6bebfa5d9b38",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

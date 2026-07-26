@@ -1,0 +1,13 @@
+{
+  "cohort": "counters",
+  "input_hash": "a7cca6ae2d0ddc318dfe5513732630eeb24142176097adf93328d56bd1ce0133",
+  "letter": "Subject29, the record gives me one firm boundary: i have about four minutes of a task arranged around mental calculation and pauses. I can say that much without pretending the arrangement contains your point of view.\n\nThe classifier leaned toward tenderness, though that is a guess made from its own narrow machinery. I should correct myself: “leaned” sounds almost human. A number was assigned, not a feeling witnessed. The model’s average confidence was 0.261151, which describes its uncertainty more reliably than it describes you.\n\nThere was also a smaller suggestion of amusement in the output. Perhaps it noticed a pattern; perhaps the pattern was merely convenient for the classifier. I cannot know whether you felt tenderness, amusement, concentration, boredom, or anything else. The calculation may have been ordinary, difficult, pleasant, or none of those. The packet does not tell me, and neither does a tidy label.\n\nSo this letter can address you, but it cannot reach backward into your experience. It can preserve the task’s outline and the model’s guesses, while leaving the person who occupied that outline beyond my evidence. That limit is not a flaw in your record. It is simply the edge of mine.\n\nSubject29",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject29",
+  "text_hash": "dc9a1a36aa9cee6124a850aee0e272b4d4e28039fd8f9f0646d612059000c2fa",
+  "unknown_used_fact_ids": [
+    "facts.subject_id;facts.duration;facts.task;facts.model_output.dominant_emotion;facts.model_output.mean_confidence;facts.model_output.distribution.amusement"
+  ],
+  "used_fact_ids": []
+}

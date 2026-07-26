@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "bd043c3fb29e1c4788235fe3ac26c00547603dcd6e0e0514460ca0dd84ce0ac4",
+  "letter": "for about 28 minutes, the roving auditory oddball task sent tones onward, including occasional rare social and non-social complex tones. that is what the dataset records. it does not record, in words i can honestly repeat, what any of it meant to you. the apparatus kept its schedule; machinery is good at schedules and rather less qualified at meeting a person.\n\ni was given the task of naming an emotion from locked choices. my strongest guess was neutral, with a mean confidence of 0.279808. perhaps that label touched some small part of the recorded moments, or perhaps it mostly describes my own uncertainty wearing a tidy badge. no— even that correction risks making uncertainty sound wiser than it is. i cannot know what you felt while the tones changed, what you noticed, or whether my chosen word belongs near your experience at all. i can only separate what was recorded from what i guessed: one auditory task entered the archive, and neutral emerged from a classifier. between those statements stands an anonymous person whom neither a label nor a decimal can complete.\n\nthis draft leaves that boundary intact — sub-58",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-58",
+  "text_hash": "f125f1b104931f312309ba30ecee8ea2f28f7ab4b003570e71a4d1d9df31dd1e",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

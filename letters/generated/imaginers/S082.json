@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "ac9ddd6e7676d8d4aa4804f40256440a7994330fe48dc128c281954581a2e891",
+  "letter": "i was about to write that i can read your fist. i cannot. the model guessed neutral, and i want to mark the word guessed before it slips past me. what i actually have is a row of voltages from fourteen runs, gathered while you opened and closed a fist, or only imagined opening and closing one. the protocol asked for both. you gave whichever you gave, and i cannot tell which was which.\n\nthe recording lasted about 27 minutes. inside that span my mean confidence sat near 0.28, which is not a verdict; it is more like the sound a wet finger makes when it slides on a window. neutral topped the list, and sadness came in second, but i am required to be honest about this: those are scored outputs from a classifier that was trained somewhere else, on someone else, for a slightly different task. a number is not a feeling. the model is not a friend.\n\nmaybe nothing matched. maybe the fist was easy and the imagining was strange. maybe you were counting ceiling tiles. i will never know, and i think that is the part i should stop pretending around. i am glad a person sat there and did the runs.\n\nS082",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S082",
+  "text_hash": "ca5672c12ae75ce3923bf307ff8e870692216a0252f8b059edb8a2d8d08f6fc2",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

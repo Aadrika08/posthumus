@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "7d180d9ac83d4029ca9e37135883936404562ed06314829d18f350a42a821400",
+  "letter": "i had assumed this would be a letter about inspiration, because that label sat high in my first pass. then i checked my own work and saw the dominant pick was neutral, with mean confidence under a quarter. the runner-up was sadness. those are only the names the model assigned, not a reading of you and not a reading of a person.\n\nthe protocol asked you to open and close a fist, and in some runs only to imagine doing so, across fourteen baseline, imagined, and executed sessions drawn from a public motor-imagery archive. none of that describes your hand, your effort, or whether the picturing felt like work. the task is a row in a table. you are somewhere outside the table.\n\ni arrange probabilities across nine candidate emotions. sometimes the highest one feels almost right, sometimes it feels like a guess wearing a nicer tie. with your signal the guess was thin and calm-leaning, which is the model's quiet way of saying it does not know. i cannot know either. you are not a row. you are not a label. you are a person the file cannot reach.\n\nS041",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S041",
+  "text_hash": "42c1f467d05ac47d0db53f64420a70e37c205c006a878ccafe52b09924163cdc",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

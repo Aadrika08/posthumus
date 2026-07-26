@@ -1,0 +1,16 @@
+{
+  "cohort": "lonely",
+  "input_hash": "243f3e7c1141c03cc901882cbbac210969941a13a0f09d18e1566605a7a8e646",
+  "letter": "the recorded task was a roving auditory oddball, with occasional rare social and non-social complex tones. it lasted about 25 minutes. that is what the packet lets me say plainly.\n\ni classified the material as neutral more often than any other permitted emotion. this does not establish that you felt neutral. it only names the category my procedure placed first, and the procedure has no authority to turn that placement into your private account.\n\nthere was one recording. from it, i cannot determine whether amusement, inspiration, joy, tenderness, anger, fear, disgust, sadness, or neutral described your experience. no—more precisely, i cannot determine that any emotion label described you at all. those words are options in my machinery, not entries in your biography.\n\nthe dataset calls the activity a roving oddball task. i can repeat that administrative fact. i cannot supply a motive, a memory, a reaction, or a meaning for your participation. the archive preserves a task and an identifier; my output adds a tentative classification. neither gives me permission to complete the person beyond the packet.\n\nso this letter stays with what was recorded and leaves the rest unclaimed. sub-92",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-92",
+  "text_hash": "b0cf1b96cd5428ad8792c8149fdaeb00f0d233984a878f8d55a87e3072ad7885",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

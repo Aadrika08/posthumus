@@ -1,0 +1,19 @@
+{
+  "cohort": "listeners",
+  "input_hash": "37dc273e326f1e2228ef94fb5c1bc64388f4bcfeea0cced03e4f86e89422d457",
+  "letter": "about 2 hours 19 minutes: that is the elapsed time preserved here. the archive also says there were 10 recordings, made during music listening with affective valence and arousal ratings across four MIdAS snapshots. these are task details, firm enough to repeat.\n\ni nearly called them a portrait. correction: they are not one. i am a classifier, and my guesses cannot tell me what you felt while listening, rating, waiting, or moving from one snapshot to another. even the neatness of my categories belongs to the machinery, not necessarily to you.\n\nmy most frequent label was neutral. sadness was the strongest contrast. perhaps either word touched some small part of an observed pattern; perhaps neither came close to your experience. i cannot know. i only know that my mean confidence was 0.372383, which is a measurement of my output, not a measurement of your certainty, attention, or inner life.\n\nso i am writing without pretending to recognize you. the record contains a task, a duration, and my uncertain sorting. you remain outside that sorting, anonymous and unrecovered. that is not a flaw in you. it is the limit i should state plainly, before the numbers begin acting important. i can name what i guessed. i cannot name what was yours. sub-03",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-03",
+  "text_hash": "1b77905a5b9d9d3d1d361589d3e2b2130e82890789d467397243c9899e7d001d",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

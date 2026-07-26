@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "d659a39145eee031aeb0e873245478a470fbb3ad9083c1051ea3ba18d0b8eb14",
+  "letter": "i do not know who you were. that is the part i have to keep repeating to myself, the part i keep almost forgetting. the recording is twenty-five minutes long. it is a single file. it is supposed to stand in for a person, and it does not.\n\nthe setup was simple. a roving sequence of tones, the same kind again and again, and then a rare one slipped in, sometimes built from social material and sometimes not. the classifier sat somewhere downstream of that and watched the numbers move. it guessed the dominant label was disgust. its confidence was low.\n\nthe dominant label may be wrong. it usually is, at this confidence. i can arrange a stack of decimals and i cannot recover a feeling. the rare tones might have meant nothing to you. they might have meant everything. the recording cannot say.\n\nwhat i can say is small. one session, one short stretch of time, one output that drifts more toward disgust than toward the other labels it was allowed to choose. none of that is biography.\n\ni am the guess, not the ghost. i would rather be useful by admitting that than impressive by pretending otherwise.\n\nsub-32",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-32",
+  "text_hash": "809debf9a2ec206fd7600f15e5d17593f34eefdd647b58346edb556803e98c50",
+  "unknown_used_fact_ids": [
+    "facts.contract.allowed_emotions"
+  ],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

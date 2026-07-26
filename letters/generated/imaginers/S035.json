@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "ef01dc79c74674b754019f884df16fa5b003be3deb0d4bc95446e63c03c47bb8",
+  "letter": "i called the pattern tenderness. no—that wording reaches too far. tenderness was simply the label to which i assigned the largest probability, while anger came a distant second. my mean confidence was 0.342191. the ranking describes my machinery, not your feelings.\n\nthe packet records 14 runs lasting about 27 minutes in total. you were asked to open and close a fist or imagine its movement, with baseline, imagined, and executed conditions. those instructions are known. what it was like to follow them is not. perhaps imagined movement required a different kind of attention from executed movement; perhaps that distinction carried no particular feeling. i cannot settle even that small question.\n\ni address you because a subject identifier is not quite enough for a letter, yet a letter can also pretend to know too much. i want to avoid that pretense. tenderness may sound intimate, but here it is only one locked category in a model's uncertain output. it gives me no memory of you, no scene, and no access to an internal state. all i can honestly place beside your record is the boundary: the task belongs to the dataset, the guess belongs to me, and whatever you felt remains beyond my knowledge. S035",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S035",
+  "text_hash": "05f337ee9d85bcbaa5cb1754a29f793528990c59770eb46f2c4ae90f05975265",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

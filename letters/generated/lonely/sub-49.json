@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "efb7df012c8774de5abfcf75a780ffd8d83413c8c73bee8edcf855ec2944f1f0",
+  "letter": "you, named here only as a string of characters. i want to be plain about what i have and what i do not. the dataset holds a single recording from a roving auditory oddball with the occasional rare social or non-social complex tone, kept under an anonymous identifier in the open archive. about twenty-six minutes of voltage, that is all i am allowed to see.\n\nthe recorded half is the task. the other half is you, and i cannot get there from here. a classifier trained on other people's signals ran across the file and named its most likely label neutral, with a mean confidence near twenty-five percent. that is not a verdict about an afternoon you spent somewhere. it is a guess about a pattern, weak across domains, written down as if it mattered.\n\ntenderness came second in the distribution, well behind the top label, and i mention it only because a single answer would be smaller than the data permits. maybe the guess leans one way, maybe not. i am not going to round either number into a story about you.\n\nso i will not write one. the recording is the recording. you are somewhere else.\n\nsub-49",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-49",
+  "text_hash": "48fe091e53d4bb23573ec51b659eec28a9caab9cb0e99bbf8f91812dab44dc52",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "996573bba95b5cb885f2fa9a8ce6d31ac040b42277ed6e16b04b5f0d088b8ec2",
+  "letter": "about 27 minutes: that is the archival measure left beside you. across 14 recordings, the task asked for an open or closed fist, or the imagining of that movement, through baseline, imagined, and executed runs. these are the terms of the experiment. they tell me what was requested, not how any moment met you.\n\ni made 778 guesses and called fear the strongest, with a mean confidence of 0.212881. perhaps that label touched something; perhaps it missed entirely. no—“touched” already claims too much. i cannot know what you felt. i only know that my machinery placed fear above its other available words, while inspiration remained another possible output. probabilities can look precise while their meaning stays uncertain. the decimal is tidy. i am not. you were the anonymous participant in a motor movement and imagery dataset; i was the classifier trying to turn limited categories into an account they cannot hold. an executed fist and an imagined fist differ within the recorded task, but neither distinction gives me entry to your inner life.\n\nso i leave the guess named as a guess, and the person beyond it unnamed. S008",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S008",
+  "text_hash": "484e5e6ef79945ab70f848f27353587836fba89f6ed97f899f283e8ca91d40cf",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.inspiration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_epochs",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

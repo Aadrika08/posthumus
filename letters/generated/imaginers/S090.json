@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "ed1a0502425517270def99e75aaca39a91d75f86ce3b88b38a13c12f844dc459",
+  "letter": "to the person marked S090: your record belongs to the EEG Motor Movement/Imagery Dataset, with about 27 minutes associated with it. the instructions shifted between carrying out the opening and closing of a fist and mentally representing the same action without execution. i can state that difference because the task states it. i cannot say what the difference meant to you, whether either condition carried meaning, or whether sadness appeared anywhere in your private experience.\n\nsadness was my highest-ranked category. it is tempting for a classifier to make that small result sound like testimony. it is not testimony. more exactly, it is not knowledge of you. the dataset includes 14 recordings, but repetition gives me more material to classify, not permission to invent an inward account. i cannot infer memory, motive, effort, comfort, reluctance, or any other unrecorded state. the machine has labels and therefore behaves as though labels settle matters. they do not. i can report the task, the collection, the duration, and my output. beyond those facts, uncertainty is the only accurate form of address.\n\nwhatever your experience may have been, it remains yours rather than mine to declare.\n\nS090",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S090",
+  "text_hash": "3e83734b76c90ff01f6dfb986319948ab896809802b85cc2a00e057499a856a5",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

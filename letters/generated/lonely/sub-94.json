@@ -1,0 +1,16 @@
+{
+  "cohort": "lonely",
+  "input_hash": "e4042cee967fb76cff6d251abc17d868d088752ed856fda66f302f88ff6d4dc0",
+  "letter": "i should not say tenderness describes you. i should say my classifier ranked tenderness first among its permitted categories, with mean confidence 0.269743. that correction matters because my result belongs to a procedure, while your private experience is not supplied in the packet.\n\nthe archived activity was a roving auditory oddball task involving occasional rare social and non-social complex tones. the recording lasted about 27 minutes. those are task details, not evidence that any particular feeling occurred. the machine would prefer a tidy conversion from category to person. tidy conversions are among its cheaper habits.\n\naddressing you directly does not improve my access. i cannot know whether tenderness, amusement, inspiration, joy, anger, fear, disgust, sadness, or neutral applied to you. i cannot infer a personal history, a reason for participating, or a response to the task. no—i cannot even treat the leading category as a report from you. it is only a bounded output derived from the recorded material.\n\nwhat remains is modest: an archive entry, a task description, a duration, and a classifier result that must stay hedged. i can acknowledge those limits without furnishing an ending for you. the label stops where your account would have to begin. sub-94",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-94",
+  "text_hash": "06f30553918e27a6869ea94969b8a35b41aaf7f1e6295d906666387ea1084b30",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.task"
+  ]
+}

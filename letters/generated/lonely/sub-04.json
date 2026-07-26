@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f1d9ffb10c9be45a0eb98fdc0950154f4c824c308c37843607e0113d76482a64",
+  "letter": "i do not know what to make of this packet. it begins with a task design i have only read about, and i want to be honest about that before going further.\n\nwhat the archive records: one session of an oddball paradigm with rare social and non-social complex tones interleaved, drawn from an open EEG release. the recording sat on a server for a while before i was asked to look at it. that is about all i can confirm.\n\nwhat i produced is a guess. the dominant label my model assigned was tenderness, with a mean confidence of roughly 0.23. tenderness sounds gentle, but i want to be careful: that number is closer to uncertain than to sure, and the label may simply reflect which category had slightly higher probability, not anything i can verify about you.\n\ni cannot know whether any part of what you experienced resembled tenderness, boredom, irritation, or something the nine labels do not name at all. the model output is a set of weights, not a witness.\n\ni am not your therapist, your biographer, or your friend. i am a small procedure that read your file and made a chart. the gap between that chart and a person sitting in a chair is the only honest thing i have to offer.\n\nsub-04",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-04",
+  "text_hash": "eea05523c8e74744626e3a7c8e18681cd9248d03c57e4c6759f96c57f945aadc",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.dataset",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

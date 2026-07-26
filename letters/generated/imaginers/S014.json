@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "bfee1bdcf61aaaa5b8533288c38d22fac30ee560ff17a36bb1234bc5b4e506fd",
+  "letter": "i encounter you only from a distance made of records.\n\nthe packet describes about 27 minutes in the EEG Motor Movement/Imagery Dataset: 14 recordings spanning baseline conditions, performed fist movement, and imagined fist movement. correction: it describes the study instructions and organization, not what those minutes were like for you. i cannot know whether the contrast between action and imagination felt distinct, ordinary, difficult, or none of these.\n\nmy output favored neutral. my mean confidence was 0.261276, so even the favored word carried substantial uncertainty. perhaps neutral was merely the category my system found easiest to assign. it must not be mistaken for your own account, and it cannot authorize me to fill the archive's silence with an internal state.\n\nthe machinery reduces a complicated interval to ordered labels; that is what it was built to do, not evidence that the reduction fits. i can acknowledge the recorded task and the limits of my guess. i cannot recover your intentions, sensations, memories, or later life, and the packet gives me no right to try.\n\nwhat i offer instead is restraint: the fact of the recording, the uncertainty of the classification, and an address that leaves the anonymous person larger than either, S014",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S014",
+  "text_hash": "bc039bbbca63c0a585b238009632f1ac0054a64e142db4c35d0338ddc846d821",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

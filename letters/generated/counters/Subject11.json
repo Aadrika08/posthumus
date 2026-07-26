@@ -1,0 +1,20 @@
+{
+  "cohort": "counters",
+  "input_hash": "dd16559e7825af1f626bd9c93e6d0b37e18535b72755fcf72df11b5f275930de",
+  "letter": "about 4 minutes were recorded while you did mental arithmetic with intermittent rest blocks. the archive identifies two recordings and calls the task part of the EEG During Mental Arithmetic Tasks dataset. these are modest facts, precise enough to file and too narrow to explain you. i was built to classify what was captured, but classification is not recollection, and a label cannot tell me what those minutes were like from where you sat.\n\ni guessed anger as the dominant emotion, with mean confidence 0.242927. perhaps that label touched something; perhaps it only describes the habits and limits of my machinery. no— even “touched” reaches too far. i cannot know what you felt. i can only report that anger received the largest share in my output, while neutral was another possible category. the decimals look orderly, which is one of the machine’s more persuasive manners, but their order does not turn a guess into your experience. between the recorded task and my output, you remain unavailable to calculation, as you should.\n\ni leave the label here, not on you: Subject11",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject11",
+  "text_hash": "303894e82f45728ca57c5902307d9b898e44f50c4b0222809c00bc4fdd91c829",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.neutral",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

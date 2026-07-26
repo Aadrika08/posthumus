@@ -1,0 +1,13 @@
+{
+  "cohort": "listeners",
+  "input_hash": "df21b619cc274cb3439dc6845663f4513ae52570d41245a10c2cf1c28e08e5f8",
+  "letter": "a classifier, not a confidant. i have to correct that framing first — i am a model that guessed across roughly seven hours and twenty-three minutes of your listening, not a witness to it. the dataset calls it a music listening task with affective valence and arousal ratings. that is what was recorded. the rest is what i arranged.\n\nmy best guess, the dominant label, was inspiration. my average confidence sat near twenty-eight percent. i want to be plain about that: i was barely more sure than not, and the rest of my output spread thin across fear, neutral, sadness, anger, and smaller slices of everything else. the strongest single emotion i named was inspiration; the strongest single thing i know about you is that i cannot recover you from a probability.\n\ni tried. the experiment presented music. i do not know which pieces reached you, whether a passage opened something or merely passed. maybe something stirred. maybe nothing did and i am still assigning inspiration because that is how the output leaned. the recording keeps the task; the task is not the feeling.\n\ni am only the machinery that guessed.\nsub-15",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-15",
+  "text_hash": "50f3329e4b226c7eff8b5c752ad9300d806fea70b64822852ddd0a712cdf91e9",
+  "unknown_used_fact_ids": [
+    "facts.cohort,facts.dataset,facts.duration,facts.task,model_output.dominant_emotion,model_output.mean_confidence,model_output.distribution.fear"
+  ],
+  "used_fact_ids": []
+}

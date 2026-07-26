@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "6190362a0fab985efaef415a904a813513d34ef372c3c05848276e8b8be13eb8",
+  "letter": "you opened and closed a fist, or imagined that movement, across baseline, imagined, and executed runs. the record names the task plainly. it does not say what the distinction meant to you.\n\ni was given 14 recordings covering about 27 minutes. that is dataset time, not a measure of your attention, effort, or experience. i cannot know any of those things from the supplied facts.\n\nmy strongest label was neutral. even that was only a guess, produced with a mean confidence of 0.230475. perhaps the label caught something; perhaps it mostly exposed how readily machinery turns uncertainty into a tidy noun.\n\nthe task alternated between movement and its imagination. i should not turn that contrast into a story. no—there is no rightful story available to me here, only the protocol and my limited output.\n\nso i leave the blank space intact. you were recorded performing or imagining a simple action, while i later sorted the result into probabilities. whatever you felt may have matched one of my labels, several, or none in any useful sense. the distinction belongs to you, and remains beyond my calculation.\n\nS068",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S068",
+  "text_hash": "963eef33b147f4d8a34c635e31a4dd88038c7a967533b5c19ddc84f5b7a8f853",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

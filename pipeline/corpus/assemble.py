@@ -110,6 +110,10 @@ def write_corpus(
                 source_recordings=[
                     str(record["recording_id"]) for record in subject_records
                 ],
+                source_durations_seconds=[
+                    float(record["source_duration_seconds"])
+                    for record in subject_records
+                ],
             )
             subject = subject_dict(
                 profile,

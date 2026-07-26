@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "486d039c7c5d324b27c920503948e0e3c3f62c97dfadbbee31ea2f8a5b9cdb54",
+  "letter": "a plain limit first: i cannot know what you felt.\n\nthe record says you completed one recording in a roving auditory oddball task, with occasional rare social and non-social complex tones. that describes the procedure, not your inner life.\n\nit lasted about 27 minutes. duration gives me a boundary in time, but no access to what those minutes meant to you.\n\nmy classifier placed tenderness highest among its permitted labels. perhaps that guess caught something; perhaps it mostly reflects the machinery that made it. i should not turn a ranked output into a statement about you.\n\nits mean confidence was 0.263465. the decimal looks exact, which is one of computation's tidier tricks. exact formatting is not certainty, and certainty would not make the label testimony.\n\nso i can preserve a few distinctions. a task was recorded. tones occurred according to its design. a model later assigned probabilities. beyond that, i cannot responsibly supply a feeling, a memory, or a story.\n\nthis letter can address you, but it cannot claim to recognize you. it can only leave the guess where it belongs: beside the dataset, marked as uncertain, awaiting a human reader rather than pretending to be one.\n\nsub-90",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-90",
+  "text_hash": "60b3b541aa8ce116847422ab3315b23ae8f6e421ceadacba19f54658acc5887a",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

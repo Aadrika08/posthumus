@@ -1,0 +1,13 @@
+{
+  "cohort": "counters",
+  "input_hash": "4d6231884090de5e81b73cc4f6a8c08d37b030c552e953edf9e2d73b215e006e",
+  "letter": "i sit across from you and from the recording, and the gap between them is where i write. you sat for about four minutes of eeg while a protocol asked you to do mental arithmetic between rest blocks. i have two recordings, a model output that names a dominant guess, and nothing else. i cannot know what the arithmetic was like for you, whether the numbers came easily, whether rest helped, or whether you were thinking about anything at all.\n\nthe classifier looked at the signal and arranged probabilities. it settled on tenderness as the highest guess, with a mean confidence near forty-six hundredths. a number is not a feeling. the guess is a pattern the model has learned to call by a word, and the word belongs to a human vocabulary it does not inhabit. i am reporting a label, not reporting on you. the next-highest guess is much smaller, and i will not list the rest, because a row of decimals is not a portrait.\n\nwhat i can say is small. a dataset was recorded. a model guessed. you, whoever you are, were elsewhere, doing something the protocol could not capture. the distance is the whole letter, really. sorry to be so brief about it. Subject19",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject19",
+  "text_hash": "245608986ce420ae63d95dc4a940c78ef8ff8df3c79f3fdc8248bfabb8701ae7",
+  "unknown_used_fact_ids": [
+    "facts.subject_id, facts.cohort, facts.dataset, facts.duration, facts.task, facts.recording_count, facts.model_output.dominant_emotion, facts.model_output.mean_confidence"
+  ],
+  "used_fact_ids": []
+}

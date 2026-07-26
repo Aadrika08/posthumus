@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "3af23991285f24864019a08ee70a4bb9a72f020b980df7f93f8332305de9c516",
+  "letter": "I am uncertain where to start, so I will start with the dataset and the limit that sits beside it. Your recording is roughly twenty-five minutes long and comes from a public archive under an open license. I cannot promise that any of what follows describes you.\n\nThe classifier's mean confidence in your file is low, around 0.212, which means its labels float rather than grip. Its dominant label is neutral, but it is not the only one in the room. The distribution spreads across categories, none crossing 0.20, so I read this as uncertain rather than informative. I will not lean on any single term.\n\nYou sat with a roving auditory oddball task that included occasional rare complex tones. That is the shape of the procedure, not a description of you. I have no ground for saying how it felt. I leave that blank.\n\nsub-44",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-44",
+  "text_hash": "b06ae0b1aae9860d84270a8aee6e2f17d79d96e61a068868ce1e840c9dec4915",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence"
+  ]
+}

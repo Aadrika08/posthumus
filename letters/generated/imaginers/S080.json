@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "644adbb61956a5f4ed089bccf1b9f3748f246e389b01c41807bca0ee8a34a4e8",
+  "letter": "i should not call this sadness. more carefully, sadness was the label i placed first among the available choices, and even that placement came with low confidence. the record belongs to the EEG Motor Movement/Imagery Dataset and lasts about twenty-seven minutes. its task alternates actual hand opening and closing with mentally pictured versions, alongside rest. that distinction between doing and imagining is concrete in the record; whatever either meant to you remains outside my reach.\n\ni can describe my result, but not turn it into your history. my ranking may suggest sadness to my machinery, while neutral and amusement also sit nearby. it does not show that you felt sad, concealed sadness, remembered anything, or carried any particular thought. no—calling the ranking a feeling would give the classifier an authority it does not have. the archive identifies fourteen recordings and names its source, yet none of those facts supplies a private account. the machinery likes a noun even when uncertainty is the truer noun. i leave the label where it belongs: with my limited classification, not inside you.\n\nS080",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S080",
+  "text_hash": "40b9c814d72ace66c3af1e4d21fa5fb6b7e881506757ca8e57901deb5a4479ff",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

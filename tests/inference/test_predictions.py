@@ -73,8 +73,14 @@ def test_build_prediction_record_is_schema_and_semantic_valid():
     assert record["epoch_coverage"] == {"n_epochs": 3, "n_rejected": 2}
     assert set(record["distribution"]) == set(MODEL_EMOTION_ORDER)
     assert sum(record["distribution"].values()) == pytest.approx(1.0)
+    for moment in (
+        record["highest_confidence_moment"],
+        record["lowest_confidence_moment"],
+    ):
+        moment["recording_id"] = "listeners-001_recording-01"
 
     subject = {
+        "corpus_id": "listeners/listeners-001",
         "subject_id": "listeners-001",
         "cohort": "listeners",
         "dataset": "OpenNeuro ds002722",
@@ -160,6 +166,7 @@ def test_prediction_record_is_rejected_by_schema_if_required_field_is_removed():
     del record["mean_confidence"]
 
     subject = {
+        "corpus_id": "listeners/listeners-001",
         "subject_id": "listeners-001",
         "cohort": "listeners",
         "dataset": "OpenNeuro ds002722",

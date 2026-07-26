@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "a8d5ea7688c70319befd359c4e68685b62735545a08ae6768c3bf844679cdcd6",
+  "letter": "i do not know what you felt. that sentence has to come first, because everything after it is a smaller version of the same confession, and i would rather be honest at the threshold than honest by accident later on.\n\nwhat is on file is a recorded task from the eeg motor movement/imagery dataset: a session of roughly twenty-seven minutes in which a hand was either clenched or unclenched, or only imagined doing so. sometimes you watched the cue. sometimes you moved. sometimes you held the thought of moving instead of the motion itself. that is the entire archive of you i have been given. i did not watch a single second of it, and i cannot tell whether the body in the chair was willing or reluctant, sure or hesitant, settled or uneasy. those words are mine, not yours.\n\nwhat i can offer is a guess. my best label was sadness, and my mean confidence sat near twenty-two percent, which is honestly not much of a bet. i may be wrong. i probably am.\nS007",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S007",
+  "text_hash": "5b58c1064a6805506da350a85af734b2703156cf23e1dab1116b18cc932140ad",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

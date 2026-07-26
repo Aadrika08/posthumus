@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "d29e07d4a257a1ab53f9f3a4335f523624b74dac016acee8e4ea208507f7b2d9",
+  "letter": "to the person indexed here: the archive names this collection the eeg motor movement/imagery dataset.\n\ni can locate your entry there, but i cannot locate your private experience. anger ranked first in my classification. that does not establish that you felt anger.\n\nthe task description includes rest, opening and closing a hand, and picturing that action rather than carrying it out. performed and imagined movement remain distinct instructions. i cannot infer intention, sensation, emotion, or meaning from either.\n\nthe packet lists about 27 minutes of material across 14 recordings. those quantities describe the archive, not a biography.\n\nmy average confidence was 0.256802. the decimal may look precise; the interpretation is not. the machine offers neat accounting and then waits for someone else to overstate it.\n\nthe available categories also included amusement, inspiration, joy, tenderness, fear, disgust, sadness, and neutral. i know only that the classifier compared them. perhaps one matched something you felt, but the packet cannot confirm that possibility.\n\nso i am addressing an identifier, while refusing to pretend it is the whole person. i have task facts, a dataset title, and a ranked guess. no more—actually, one more thing: a duty not to convert their limits into your story. S031",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S031",
+  "text_hash": "f0b62fad0e87bc8e712279487e28759335f24388e6c4d9820911f4470b8540be",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

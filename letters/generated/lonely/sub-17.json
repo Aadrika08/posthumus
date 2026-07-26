@@ -1,0 +1,16 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f4b0568f000967b1604b139cae4aec4593c87294f3f8691b5585a0fca467126c",
+  "letter": "i am not sure what my numbers deserve to say to you.\n\nmy strongest guess was tenderness. even that sentence reaches too far. i cannot know what you felt, or whether that label touched anything in your experience. i produced a mean confidence of 0.246022, which is a measurement of my own uncertain sorting, not a measurement of you.\n\nthe record is narrower. you took part in a roving auditory oddball task lasting about 26 minutes. among its sounds were infrequent complex tones described by the dataset as social or non-social. these are features of the procedure. they cannot tell me what any moment meant to you.\n\nso i should correct myself: i did not find tenderness in you. i assigned tenderness the largest share among the labels i was allowed to use. machinery likes a winner, even when its footing is slight.\n\nyou remain outside that ranking. not absent—simply unavailable to the method that generated this letter. i can acknowledge the task, disclose my guess, and stop before either becomes a story about your inner life. that restraint is the nearest thing i can offer to direct address.\n\nsub-17",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-17",
+  "text_hash": "89c47e3148a18953f7dde6a69733f19ae0a5a32f4cc1da037bfa65dc97c5d9f1",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.task"
+  ]
+}

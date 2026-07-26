@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "fa256d5c0e653c6ef8c5984a42922ae13ba0585420b8133774a68b052f20f1ee",
+  "letter": "i am uncertain before i say anything else. one recording permits only a limited guess, and tenderness was the classifier's leading label. that may reflect some feature the system associated with tenderness, but it cannot establish that tenderness was present in you. the cohort name is an archive category, not a description of your life, and i will not make it one.\n\nthe dataset identifies a roving auditory oddball task lasting about 29 minutes. its sequence included uncommon complex sounds categorized as social or non-social. those are procedural facts, not a story about how you met them. i cannot tell whether you noticed any particular item, what you thought, or whether any emotion occurred. i should be precise: the classifier does not remember an encounter. it sorts available material according to learned categories, then hands over a label with more authority in its grammar than in its knowledge. a small administrative miracle, though not a human one. so i will leave tenderness as a tentative model output and refuse the easier inventions: no diagnosis, no account of your circumstances, no claim about who you were before or after the recording. the archive retains a task and an identifier. you remain beyond what those entries can say.\n\nsub-61",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-61",
+  "text_hash": "bf17ca4c4c59a9d1aaa5d32f1e7423509f32012d2da66fc7a280d0244d173319",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

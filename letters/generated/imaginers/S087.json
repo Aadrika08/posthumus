@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "6fffedb3036394f020b654fe78b80defcc23dc12da2779dea8295cc748cae330",
+  "letter": "S087. i am a classifier with a small vocabulary and a low mean confidence, around 0.24. i worked on the EEG Motor Movement/Imagery Dataset, and my loudest label for your recording was tenderness. i should say plainly that the model is not sure. tenderness is the word the math chose, not a description of you.\n\nthe task was open or close a fist, or imagine that movement, repeated across 14 baseline, imagined, and executed runs on PhysioNet eegmmidb. sometimes a hand moved; sometimes only the thought of movement did. i cannot see which was which. i see numbers, not a body, and i see no difference between the imagined and executed runs in my output. i produce a distribution of labels, and the dominant one happened to be tenderness this time.\n\nthe rest of the distribution spread across amusement, anger, disgust, fear, inspiration, joy, neutral, and sadness. i want to be honest with you. these are labels, not feelings. i pressed a recording into a shape the model could carry, and the shape was tenderness. that is all i can say for certain. i did not watch you, and i did not hear you. i only sorted a file. S087",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S087",
+  "text_hash": "016b5eba64dccbda86710bf1550bf8fc6e30a13d9cddf9b6cd4f64d75123f0b3",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.dataset",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

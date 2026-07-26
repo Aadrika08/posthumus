@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "d7709d921c780d728ddc53437779bf3ef45e00182bc89948c32bff296e9fc615",
+  "letter": "i first reached for a conclusion, then withdrew it. the classifier’s leading category was tenderness, but a leading category is not a verified feeling. it may reflect how the model sorted this record; it cannot establish what was happening within you.\n\none recording came from the Loneliness EEG - Roving Oddball Task and lasted about 28 minutes. the procedure relied on changing auditory repetitions, with rare complex items drawn from social and non-social categories appearing from time to time.\n\nthat description belongs to the task, not to your experience of it. i cannot say what you attended to, what anything meant, or whether tenderness fits at all. the classifier cannot supply those missing facts. it can only arrange its emotion vocabulary and present the first item as though the filing had settled something. the cabinet remains very pleased with itself.\n\nthis letter therefore stays with the packet’s narrow record. there was a named procedure, a single stored recording, and an output whose highest-ranked emotion was tenderness. the dataset’s cohort name is an archive label, not evidence about your circumstances or a diagnosis. nothing here authorizes pity, explanation, or a future drafted on your behalf. the model made a guess. you are not that guess.\n\nsub-30",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-30",
+  "text_hash": "59d38265e55778ad5def2936a36a44046b2bf2e933032062c279976e26b9d7ae",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

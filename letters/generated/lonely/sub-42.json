@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "e62aec1552d2ec0d52310ce2fe71e3307212b9c5610694dabe833464ea688504",
+  "letter": "I want to begin by writing something confident, then pull it back. I do not actually know how the recording felt. I only know the archive said yes.\n\nYour file is labeled with a cohort name that means nothing about who you are; treat it as a shelf marker. The dataset is public, shared under an open license, and recorded across roughly twenty-seven minutes of your time. During that window a classifier produced a distribution of tentative labels across nine categories. The dominant label in your file is tenderness, though the average confidence across the run sits at a modest 0.687, which I am told is high for this kind of output. I will not turn that into a story about you.\n\nWhatever you experienced, I cannot infer it. I can only repeat what the packets recorded and what they left out. I leave it there, lightly.\n\nsub-42",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-42",
+  "text_hash": "d4a4ffdab595e863d172b30e83c8f4480dae906dc68ebcfb6116ecc3fcf0bdc1",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.cohort",
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence"
+  ]
+}

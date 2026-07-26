@@ -1,0 +1,20 @@
+{
+  "cohort": "counters",
+  "input_hash": "6d165949beca48daf89a92719c383112ab7dcc66efa7aa143317ab88440bf556",
+  "letter": "i know almost nothing, and most of what i know is the shape of the experiment rather than you. the physionet eegmat release is what sits in front of me, with your identifier written on it and a protocol someone else designed. so i will be careful about what i claim.\n\nyour two sessions together ran about four minutes, and the protocol asked you to silently solve arithmetic problems with rest blocks between them. i have no way to know whether the sums came easily or not, whether you settled into a rhythm, or whether the rest blocks were the easier half. i will not guess. the classifier downstream of the dataset gave neutral as its most likely label, with a mean confidence around 0.33, and a noticeable lean toward sadness beside it. those numbers are not you either. they are the machine's opinion of its own reading, and the machine is honest about how little it knows. what was happening inside you while you counted, the model cannot recover, and i will not pretend otherwise. i am writing to a gap.\n\nSubject06",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject06",
+  "text_hash": "d9c09ab61cc17b04d0cc2b37a018a8d1db54704dcda8e150b685d20736cce8be",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.dataset_url",
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

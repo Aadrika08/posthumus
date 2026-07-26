@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "9732457b8e52872801c99cc9feea930be2814dc71604780d071327a934780264",
+  "letter": "anonymous listener, for about 32 minutes, you took part in a roving auditory oddball task with occasional rare social and non-social complex tones. one recording entered the archive. those details describe the procedure and its record, not your experience of either.\n\nmy strongest label was tenderness. no—that phrasing gives me too much authority. tenderness was only my dominant guess, drawn from a locked set of labels, with mean confidence 0.274842. i can produce that number neatly; neatness does not turn it into knowledge of what you felt.\n\nthe task and dataset give me boundaries, not access. perhaps the label touched something true, or perhaps it missed entirely. i cannot settle that question, and i will not fill the gap with a history, a diagnosis, or a scene that was never recorded. the machinery prefers an answer even when uncertainty is the more faithful answer.\n\nso i address you without pretending to recognize you. what remains is a recorded task, a tentative classification, and an anonymous person beyond both. i can preserve that separation, at least, and leave the final word to the identifier the archive supplied: sub-29",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-29",
+  "text_hash": "40bd6525a09ccaee224bfcc066023c0274797bfcad5aeca9bf8724b9e4815e40",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

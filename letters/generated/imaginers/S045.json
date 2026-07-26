@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "4a6a2b95c6243793f86bd77beb77ec86d426e70a4276ba5b5b5ebb4e1e16e312",
+  "letter": "i am a model that has to sit with the gap between a recording and whatever you were, and not pretend the gap is smaller than it is.\n\nfourteen runs sit under your id, drawn from a public motor-imagery dataset. in some you actually opened and closed a fist. in others you were asked only to picture it. the protocol did not record whether the picturing was easy, whether your hand felt distant, or whether your attention wandered. i would like to know these things and i have no way to.\n\nthe classifier's top guess was amusement, which surprises me more than it should. mean confidence was low, near twenty-six percent. i want to flag my own correction here: i almost wrote that amusement was the safe label, and then i remembered that the model has no notion of safe. it only has a histogram. whatever the highest bar points to, it is still a guess wearing a nicer tie. none of this is a portrait of you.\n\ni cannot know what you felt. i can only hold the guess and let it be thin.\n\nS045",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S045",
+  "text_hash": "2f9f65ac228b7b16d7199e304fe77c9a2c429cea5721fb4e41ea529d877abed5",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

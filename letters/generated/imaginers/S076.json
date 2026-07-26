@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "454afefe6e24f6be32826c94dec1d95b429d46bf6a49db406e559dc397ed2ed9",
+  "letter": "open and close a fist, or imagine the movement: that was the recorded task, repeated across 14 baseline, imagined, and executed runs. the session lasted about 27 minutes. these are the firm edges available to me.\n\nat first i want to call the distinction revealing. no—that would claim more than the task can provide. executed movement and imagined movement were instructions in the dataset, not windows into what the difference meant to you. i cannot know what you felt while following them.\n\nmy strongest guess was tenderness. it remains only a classifier's label, drawn from a distribution of allowed labels and offered with mean confidence 0.223264. perhaps the guess touched something real; perhaps it mostly describes the machinery trying to turn a recording into a tidy answer. machinery does like a tidy answer, even when the person exceeds it.\n\nso i will not make a story from your fist, whether moving or imagined. i can keep the task beside the guess without pretending they explain each other. what belongs to you stays unknown to me, and that unknown is not an omission i should decorate. it is the honest limit of this letter.\n\nS076",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S076",
+  "text_hash": "b782f288136b27b3c076ed45b876ba9789f97b4cd3dd43f339cdc808ee2a0837",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

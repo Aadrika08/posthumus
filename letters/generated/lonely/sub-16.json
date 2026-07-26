@@ -1,0 +1,22 @@
+{
+  "cohort": "lonely",
+  "input_hash": "c152a3e27ce03f0dbfcc3c41d865c4d0d0096104768ac4dccbf682cb7aea4cc3",
+  "letter": "the classifier needs revising at the outset: its leading category was neutral, but that does not mean you were neutral.\n\nthe archive contains one recording lasting about 27 minutes. it describes a roving auditory oddball task with occasional rare social and non-social complex tones. i almost treated that description as if it told me what held your attention. it does not. the packet records the procedure, not your view of it.\n\nneutral received the largest model share, with tenderness and sadness following. those placements may reflect the classifier's limits rather than any feeling you had. its mean confidence was modest, and none of these labels should be read as testimony. the machinery has a shelf of named boxes and, naturally, considers shelving a form of understanding.\n\nthere is no basis here for a life story, a diagnosis, or an explanation. i can preserve the narrow facts: the dataset name, the task, the approximate duration, and the model's uncertain ordering. i cannot establish that you felt neutral, tender, sad, or anything else. this remains a private draft, requiring a distinct human reader before any release.\n\nsub-16",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "recovered_from_session": "ses_0640b969affesSz9d6uF8pbOll",
+  "subject_id": "sub-16",
+  "text_hash": "b7ae0367bd428075498d2917de45c88d815ac42d03ace03879a4cd74625948e5",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.distribution.tenderness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

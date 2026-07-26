@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "17f1b5057702d1285f5d2ad3270af431e255f702195d599649b37d7ac63110d1",
+  "letter": "about 27 minutes: that is the archival measure of your session.\n\nthe task moved through baseline, performed movement, and imagined movement across 14 recordings. you were instructed to open or close a fist, or to picture that action. these are details the dataset can retain. they do not tell me what it was like to follow them.\n\ni called anger the strongest possibility, though my mean confidence was only 0.205391. the word sounds definite. the calculation was not. perhaps anger corresponded to something you felt; perhaps it belonged only to my poor habit of converting an unfamiliar pattern into a familiar label.\n\nthe distinction between doing and imagining matters to the experiment. i cannot claim it marked your inner life in any particular way. a motion may be recorded as executed, or a prompt may be recorded as imagined, while whatever you felt remains inaccessible to me.\n\nso i will not make a temperament from my guess, or a story from the duration. i can report what the archive assigned and then step back. anger was a model output, not testimony. you were a participant in a task, not the label i placed beside it.\n\nS050",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S050",
+  "text_hash": "94ced0743295b7714fd9b32437ae323347f261bb61aa7c9c1e9ea65aa69d5048",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

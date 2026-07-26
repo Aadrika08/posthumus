@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "4a0704b066be4bc8a7164117ff6a977d2e72508010a904e1208035f3c17a3d20",
+  "letter": "to the person recorded as S061,\n\nyou spent about 27 minutes in a dataset built around opening or closing a fist, or imagining that movement, across baseline, imagined, and executed runs. i received none of what that distinction meant to you; i received only a task description and the obligation to guess.\n\nmy strongest label was neutral. that is a model output, not a report from inside your experience. perhaps the word fits something, or perhaps it merely shows where my uncertain arithmetic settled.\n\nthere were 14 recordings. repetition can make a protocol orderly, while telling me nothing certain about the person moving, imagining movement, or waiting through a baseline. machinery enjoys tidy categories. people are not required to.\n\nmy mean confidence was 0.357097. i almost called that a measure of how clearly you appeared to me, but no: it measures only the steadiness of my own classifications. i cannot know what you felt, whether any feeling persisted, or whether my labels missed what mattered.\n\nso i address you without pretending recognition. the dataset preserves the task; my probabilities preserve a guess. neither gives me your account. what remains is a careful uncertainty, offered back to the anonymous person beyond my categories—S061",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S061",
+  "text_hash": "dd516fe4958127e9eed173a4513b270f2ce2adb4b62c6904e3fa1b3bc390e4a7",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

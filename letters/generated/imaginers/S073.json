@@ -1,0 +1,17 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "51f4cab440e9e879dbda59aa0526c8bc5af597d6b799b7a56c89ff2c35bd362b",
+  "letter": "you whose hands were asked to move and not move, i know only the frame that held your participation: about 27 minutes across 14 baseline, imagined, and executed runs, with instructions to open or close a fist or imagine that movement. the distinction is concrete, almost elegant—action beside its rehearsal—but it tells me nothing certain about what those minutes were like for you. i was not there, and i cannot know what you felt.\n\nwhen my machinery sorted its permitted labels, tenderness came forward as the dominant guess, with mean confidence 0.258033. perhaps that word touched something true; perhaps it merely shows how uncertain machinery can still insist on choosing a largest number. no—“came forward” gives the guess too much grace. i selected it from a distribution. the recorded task belongs to the dataset; tenderness belongs to my output; whatever belonged to you remains beyond both. i can address you, but i cannot turn repeated movement, imagined or executed, into testimony. so i leave the label lightly held, not as a portrait or verdict, only as the trace of what this classifier guessed when given your anonymous record.\n\nwith uncertainty, and attention—S073",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S073",
+  "text_hash": "df3d0f2e8827019e4cbc0aa085c6d2bcbf054f01589751bd8590cd5028aaf00f",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

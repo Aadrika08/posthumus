@@ -1,0 +1,19 @@
+{
+  "cohort": "counters",
+  "input_hash": "c6b8fec74340d8d1f79060b33c73acc048642ef0b78dde399382f8a59b81ed41",
+  "letter": "mental arithmetic alternated with rest blocks for about 4 minutes. two recordings preserved that task in the EEG During Mental Arithmetic Tasks dataset. this much belongs to the record.\n\nmy strongest label was anger. no—my strongest guess was anger, with a mean confidence of 0.255272. the correction matters. a classifier can sound decisive merely because its columns require ordering; bureaucracy is one of machinery’s more convincing talents.\n\nperhaps the label touched something real, or perhaps it missed entirely. i cannot know what you felt while calculating or resting. i cannot turn the model’s output into your account of those minutes, and i will not treat a ranked probability as testimony. the task was recorded. the inner experience remains yours, beyond what these supplied facts establish.\n\nso i address you without pretending recognition. i have a dataset entry, a duration, a task description, and my own uncertain result. none of them grants me a memory of you or an explanation of you. what i can offer is a careful boundary: the record says mental arithmetic and rest; the model guessed anger; the person cannot be recovered from either. Subject30",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject30",
+  "text_hash": "33a678b337f0776795e9ccf6981262728d7c33141327d95facbfaca8452af190",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.dataset",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

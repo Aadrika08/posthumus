@@ -7,6 +7,7 @@ EMOTIONS = ["amusement", "inspiration", "joy", "tenderness", "anger",
 
 def subj(dist, dominant, duration=600, hi_t=12.0):
     return {
+        "corpus_id": "watchers/S-001",
         "subject_id": "S-001", "cohort": "watchers", "dataset": "RSVP",
         "year": 2014, "task": "watching", "duration_seconds": duration,
         "n_channels": 14, "sampling_rate": 128, "provenance": {},
@@ -44,13 +45,13 @@ def test_dominant_not_argmax_flagged():
 
 def test_self_edge_flagged():
     doc = {"schema_version": SCHEMA_VERSION, "subjects": [subj(good_dist(), "neutral")],
-           "edges": [{"source": "S-001", "target": "S-001", "similarity": 0.9, "edge_id": "e1"}]}
+           "edges": [{"source": "watchers/S-001", "target": "watchers/S-001", "similarity": 0.9, "edge_id": "watchers/S-001--watchers/S-001"}]}
     assert any("self-edge" in e for e in validate_semantics(doc))
 
 
 def test_edge_to_missing_subject_flagged():
     doc = {"schema_version": SCHEMA_VERSION, "subjects": [subj(good_dist(), "neutral")],
-           "edges": [{"source": "S-001", "target": "S-999", "similarity": 0.9, "edge_id": "e1"}]}
+           "edges": [{"source": "watchers/S-001", "target": "watchers/S-999", "similarity": 0.9, "edge_id": "watchers/S-001--watchers/S-999"}]}
     assert any("unknown" in e for e in validate_semantics(doc))
 
 

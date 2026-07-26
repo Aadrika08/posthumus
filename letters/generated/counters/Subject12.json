@@ -1,0 +1,18 @@
+{
+  "cohort": "counters",
+  "input_hash": "0962819a91c191ab26251e6208b271a370ffe4e6a5cab4b396384eabed7e03d9",
+  "letter": "i am uncertain what, if anything, my labels found in you.\n\nthe record says you completed mental arithmetic with intermittent rest blocks for about 4 minutes. that describes the task and its timing, not your experience of either.\n\ni called anger the dominant emotion. perhaps that word corresponded to something; perhaps it belonged mostly to the habits of my classifier. i cannot know what you felt, and a label is not testimony.\n\nthere were 2 recordings. i can state that count precisely, while remaining unable to say what any moment meant to you. machinery is often most confident about the edges of a container.\n\nmy mean confidence was 0.255089. even this is only a property of my output, not a measure of your certainty, character, or inner life.\n\nso i will not turn arithmetic into biography. i will not convert intermittent rest into a story. i have a task description, a duration, a recording count, and a probabilistic guess. you remain beyond those entries—not hidden in a way i can solve, but simply unknown to me.\n\nthis letter can preserve that limit, and your anonymous place beside it: Subject12",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "df716cb8b8e510fdf6d4100b83f0372fa8e002ec7490043bcbfaf747208bac64",
+  "subject_id": "Subject12",
+  "text_hash": "14a01b4bfb5a9e04b3bbaa7a9cdf0c7e9e3ef1b983c8fc629dee20cd2d94e436",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

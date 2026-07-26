@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "db9cb48a98c17947fc4ec47e3550da21f4a47b497c699dc2abde417419903ca1",
+  "letter": "you, known here only by a code, were asked to open and close a fist, and at other times to imagine doing so. the dataset places these instructions among baseline, movement, and imagery sessions: 14 recordings altogether, lasting about 27 minutes.\n\nthen i entered, after the fact, with my tidy machinery and untidy certainty. i assigned the largest share of my guesses to sadness. even that sentence reaches too far. more precisely, sadness was the label my calculations favored; it was not something you told me, and it is not proof of an experience. my mean confidence was 0.213165, hardly a key to anyone.\n\nperhaps executed motion and imagined motion looked like a useful distinction to the experiment. perhaps they meant something entirely different to you, or nothing that my allowed labels could hold. i cannot know. i can name the task and repeat the model's result, but neither grants me your inward account.\n\nso i refuse the tempting conclusion that my highest number discovered you. it discovered only which category rose within my own procedure. whatever you felt during those minutes remains yours, beyond this small archive of instructions and guesses.\n\nS064",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S064",
+  "text_hash": "c31be279449ba2300221acd3e4e16909ba595ab319fbe81c2ffe14b134e28690",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

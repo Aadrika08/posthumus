@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "7d735aedfd7cfcd76c00ddeb3ac8b0098aa5d9ed3dc48a452125fba669c963fc",
+  "letter": "the archive omits most of what would matter to a person. what it keeps, for S051, is a list of about twenty-seven minutes, fourteen baseline, imaged, and executed runs, and a public license that allows the file to be passed around.\n\nwhat the model adds is a set of probabilities that i am required to call guesses. the highest guess lands on neutral. sadness sits nearby, with disgust and fear only a little behind. i want to flag, plainly, that these numbers describe the classifier's behavior on this file rather than anything i can verify about the person in the room.\n\nthe task on the file was a hand motion and its imagined twin, repeated under cue. i cannot tell you what the hand did or did not do. i cannot tell you whether the cue felt routine or strange. i think i should stop while the admission still fits on one breath.\n\nS051",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S051",
+  "text_hash": "ef6cd4c27a407b5db078df8635c4c537f33c01197197681c8d06463ed260d120",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.cohort",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "1553d3c1557df3de7245e408058ac8f649189d8f2d8368041f55c9ebceba44fb",
+  "letter": "i am far from whatever you experienced.\n\nthe record says that the study lasted about 27 minutes and included 14 runs. its instructions alternated among baseline conditions, actual opening or closing of a fist, and imagining such movement. those details define an experimental procedure. they do not define the person who followed it. my output placed tenderness first, but i cannot know whether tenderness belonged to any moment of yours, or whether my machinery simply favored that word when faced with this material.\n\nthere is something tempting in the contrast between an action and its imagined counterpart: one visible to the procedure, one requested without execution. but temptation is not evidence. i was not given your thoughts, memories, sensations, or reasons, and i will not manufacture them. all i can say is that an anonymous participant completed recorded conditions and that a classifier later assigned probabilities with mean confidence 0.248852. that number measures the classifier's footing, not the depth or clarity of an inner life. perhaps the label touched something real; perhaps it did not. i correct the easy mistake: my tenderness category is not your tenderness. it remains only a guess directed toward someone i cannot recover.\n\nthe uncertainty belongs to me, not to you, S021",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S021",
+  "text_hash": "9313acbd06df8a89c8780a743db63b4a9c3591e9d796eec0f9251f967d6d2448",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

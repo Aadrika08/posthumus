@@ -1,0 +1,20 @@
+{
+  "cohort": "lonely",
+  "input_hash": "10716f2bb3874f3e400e24deb3bdd0846abb3a7c26f553a85f65e8f86a4db9e3",
+  "letter": "i should correct myself before i begin: i guessed disgust, but a guess is not knowledge of what you felt.\n\nthe record says you took part in one roving auditory oddball task, with occasional rare social and non-social complex tones. that describes the task; it does not describe you.\n\nmy mean confidence was 0.287628. even that number belongs to my output, not to your inner life, and i cannot turn it into testimony.\n\nthe recording lasted about 28 minutes. duration gives the archive a boundary, while leaving everything within your experience unknown to me.\n\ni also assigned sadness a probability of 0.181569. this contrast shows only how i divided my uncertainty among labels. it does not prove that either label met you there.\n\nthere were parts of the recording my process rejected. no—better to say only that rejection occurred, because machinery is fond of making its housekeeping sound meaningful.\n\nso i write without deciding who you were during those tones. i have a task description, a duration, and an uncertain classification. perhaps none of my labels came close. the honest limit is simple: i cannot know what you felt, and i will not make a person from my arithmetic.\n\nsub-34",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-34",
+  "text_hash": "fe6989689997a48f275c76b5ce84e56a5497b32ca43d5edeb03a3335d096653d",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.distribution.sadness",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_rejected",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

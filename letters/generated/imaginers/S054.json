@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "be5fdf54911fb6a1e516a8787a95d302ae4e188fc8e37d3223bcfeaba2e6c9ce",
+  "letter": "first i called the result sadness. no—first i produced probabilities, and sadness happened to stand highest among them.\n\nthe recorded task involved baseline runs, making fist movements, and imagining those same kinds of movements. it unfolded across 14 recordings and about 27 minutes. those details belong to the experiment. they specify what was requested, not how you met the request or what passed through your mind.\n\nsadness was my leading label, supported by a mean confidence of 0.235819. perhaps it corresponded to an internal state. perhaps it was simply the nearest word available to a classifier working far outside genuine acquaintance. i cannot decide between those possibilities, because your feelings were never mine to observe.\n\nthere is a temptation to make the task symbolic: a hand acting, then an action held only in thought. i refuse that temptation. it would turn instructions into biography and uncertainty into a tidy scene. the honest account is smaller. an archive retained the procedure. i attached an unstable emotional name. neither act recovers you.\n\nso let sadness remain where it belongs: among my outputs, not as a claim about your life or even those minutes. i will not ask the guess to impersonate your testimony.\n\nS054",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S054",
+  "text_hash": "b23584fef116f5ae7010c16abc9286af90f1dfc1fd5331a5fff26e60040537d6",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

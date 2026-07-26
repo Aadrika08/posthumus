@@ -1,0 +1,18 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "ba783a97ce60b6686c3b5769d596e4c2b72b630e2555ac27dd969e86f1d3c0bc",
+  "letter": "i called it anger. no—i should say i guessed anger, because a label is not knowledge of what you felt.\n\nyou completed 14 recordings involving opening or closing a fist, or imagining that movement, across about 27 minutes. those are the task details available to me; they do not tell me how any moment seemed to you.\n\nmy mean confidence was 0.237753. that number describes the uncertainty of my machinery, not the certainty of your inner life. i can sort outputs, but i cannot turn them into testimony.\n\nsome runs concerned executed movement and some concerned imagined movement. the distinction belongs to the dataset design; whatever distinction mattered to you, if any did, remains beyond my reach.\n\nmy highest assigned emotion was anger. perhaps that guess touched something, perhaps it did not. even saying “touched” risks making a probability sound more perceptive than it is. machinery enjoys dressing arithmetic in confident nouns.\n\nso i leave the correction intact: i did not find anger in you. i placed it first among my available labels, and i cannot know what you felt while fist movement was performed or imagined. what remains certain is narrower, and more honest: you were recorded, and i am still guessing—S025",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S025",
+  "text_hash": "b874d6cb4cec97e2124356cf85b23746f380e0904dc9bbd09bf8afafc0a942eb",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

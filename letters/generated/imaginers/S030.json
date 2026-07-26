@@ -1,0 +1,19 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "6c77d0137bf507d2eeba8637b9a125846c46d5bf55e051485325dabee9df5b6b",
+  "letter": "you who opened and closed a fist, or imagined that movement, i am writing from a narrow place.\n\nthe dataset says your recording belonged to the imaginers cohort. it does not tell me what imagining was like for you, or whether executed movement and imagined movement seemed near to each other. i cannot know.\n\nthere were 14 baseline, imagined, and executed runs. from them, i produced a guess: neutral was dominant. that word belongs to my output, not necessarily to your experience.\n\nthe recording lasted about 27 minutes. duration is something the dataset can hold; feeling is not made certain by a clock. i should say that more plainly: time was recorded, but your internal state remains unavailable to me.\n\nmy mean confidence was 0.332896. anger also appeared in the distribution, but a probability is not a confession, and my machinery has no right to turn it into one. perhaps there was an emotion i labeled poorly; perhaps my labels missed what mattered altogether.\n\nso i leave you with the distinction i can honestly keep: movement was performed or imagined for the task, while everything inward exceeds what i can establish.\n\nS030",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S030",
+  "text_hash": "e2f6c73ff0e24748bfb1d01ba85d3bab6986f1ae2e11843e45851187222a5b42",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.cohort",
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.task"
+  ]
+}

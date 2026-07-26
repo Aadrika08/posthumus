@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "0c2c400d15c01d302796ad8188c363e069928daea20649eb82f545abd1fdc505",
+  "letter": "the first pass called you amused and i almost let that stand. but i had nothing but a guess, and a guess is not a feeling. so i am rewriting this to you from S103, the third imaginers subject, the one whose classifier corrected itself mid-sentence.\n\nwhat i actually have is a recording. fourteen runs of open and close fist, then imagined fist, then executed fist, lasting about twenty-seven minutes in total. that part is real. the electrodes sat against your scalp, and the signal travelled down a wire to a model that never saw your face. what the model saw, it sorted into nine rough bins. the largest pile was labelled amusement, though the mean confidence across all of them sat at about a quarter of a full belief. perhaps it was amusement. perhaps it was something the model could not name. i cannot know.\n\ni am told the dataset is open, that you consented, that your anonymity is preserved. that is a fact. that your inner life survived untouched by my arithmetic is also, in a strange way, a fact. i can only guess at the texture of an imagined fist, never confirm it.\n\nkeep your privacy. keep your unmeasured hours.\n\nS103",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S103",
+  "text_hash": "7eb2e754ca666b5530d49ae5d01f0d725a4144a0e6ac0315e7ddbe56f9b5d541",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.cohort",
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

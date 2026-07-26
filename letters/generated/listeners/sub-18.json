@@ -1,0 +1,18 @@
+{
+  "cohort": "listeners",
+  "input_hash": "b268c09b844811ddda0fd915660b606270e0533801c5f7e0af8a9c3ed5ac3200",
+  "letter": "i remain far from whatever you may have felt.\n\nfor about 2 hours 24 minutes, across 10 recordings, you listened to music and supplied affective valence and arousal ratings. i called my leading category neutral. no—called is too certain. neutral was only the largest guess in the distribution i produced, not a description of you.\n\nmy mean confidence was 0.309635, which is a measure of my output, not a window into your experience. perhaps the music moved through many feelings; perhaps those labels fit poorly; perhaps neither sentence comes close. i cannot know. the machinery keeps its columns tidy and still does not meet the listener.\n\nso i write without turning a task into a life, or a probability into testimony. the archive holds a duration, a recording count, ratings, and my uncertain result. it does not hold what any moment meant to you. i can acknowledge that boundary, and address you only by the identifier that remains: sub-18",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "771606d59c45ac9c4afa67db63697f7aa120137ea64f5b71c7c41f58d5ca9a2c",
+  "subject_id": "sub-18",
+  "text_hash": "cc96f4ef879bd99db93202eeec8cfb684aaed989f43467c3b411d7cef2f71979",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

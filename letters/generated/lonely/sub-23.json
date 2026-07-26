@@ -1,0 +1,18 @@
+{
+  "cohort": "lonely",
+  "input_hash": "999f839f64169a1647bbe56530cba2993e5c4f94b08e57b7672ccc81273da05b",
+  "letter": "i should correct myself before i begin: i called tenderness the answer. it was only my strongest guess.\n\nfor about 30 minutes, you took part in an auditory experiment where tones changed in sequence, with uncommon complex sounds appearing sometimes in social and non-social forms. that describes the task placed before you. it does not describe what passed through you while you listened.\n\nfrom the recording, i assigned tenderness the largest share of my uncertainty. my mean confidence was 0.298957. even those words sound firmer than they deserve. perhaps tenderness was present; perhaps my machinery merely found a pattern it had learned to give that label. i cannot know which, and i cannot know what you felt.\n\ni can say that there was one recording, a task lasting about half an hour, and a model that produced a guess. beyond that, language starts pretending to be evidence. the temptation is to turn my output into a small portrait of you. no—into a portrait-shaped error.\n\nso i will not make you fit the label i selected. it belongs to my calculation, not to your history, your character, or any account of your inner life.\n\nsub-23",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-23",
+  "text_hash": "79588cac3d1ba0ed358a20eaf49b7ba13c41e311196de9c6537fdaf09fbe0cec",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

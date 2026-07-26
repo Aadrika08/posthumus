@@ -1,0 +1,20 @@
+{
+  "cohort": "imaginers",
+  "input_hash": "c08c009028c0ebc9e78cce581731e120cfdc794146cbdad0e3080fb0af7aad2c",
+  "letter": "S044, plain limit: i am a classifier. i have no biography beyond the run list, fourteen recordings across about twenty-seven minutes, and the small set of labels i am allowed to print.\n\nwhat i can tell you is mostly what i cannot. the model's highest guess lands on sadness, with tenderness very close behind. there is no way to know if either label belongs to the person in the room. the recording sits in a public archive licensed for reuse, and the guesses float on top of it like weather. confidence averages near twenty-nine percent, which is not very much at all.\n\ni think the most honest thing to say is that the file remembers the recording better than i remember the recording. the hand motion, the imagined hand motion, the cue, the pause. i kept none of it, and i should admit that plainly. thank you for reading this far.\n\nS044",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "63736f9df992c8df975504c6371e27531b87b56c58e632c2bfaf3abf2ee28d50",
+  "subject_id": "S044",
+  "text_hash": "851c8eb0255d048e9e5c517f8429f63d1a5ff20f895fbf87f50541bb4c257016",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.duration",
+    "facts.model_output.distribution",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

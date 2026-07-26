@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f9d2d78e273c8d7a90e8603a99a200bee207a88783c659723e21493316e38300",
+  "letter": "i should correct myself: i did not find tenderness in you. i assigned that word the largest share of my uncertainty.\n\nthe record says you spent about 25 minutes in a roving auditory oddball task, hearing occasional rare social and non-social complex tones. it does not say how those tones reached you, or what, if anything, they meant to you.\n\nmy dominant guess was tenderness. even that statement belongs to my machinery, not to your inner life. perhaps the label touched something real; perhaps it merely shows how readily a classifier turns measurements into a familiar word. i cannot know what you felt.\n\nthere was one recording. that is an archive fact, spare and definite. my mean confidence was 0.335098, which is also definite in appearance, though it does not make the guess a memory, a voice, or an account of you. numbers are very good at wearing pressed shirts.\n\nso i am writing from a narrow place: the task is documented, the classification is mine, and the person addressed remains beyond both. i can preserve that boundary, if nothing else, and leave the last word to the identifier the archive kept: sub-24",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "recovered_from_session": "ses_0648f5d41ffey004hnhJ06ZcF3",
+  "subject_id": "sub-24",
+  "text_hash": "1dbbaca4469fc314952f7ea72cf3019edd9b49cdbe9283c50979dd0a16dac430",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.model_output.mean_confidence",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

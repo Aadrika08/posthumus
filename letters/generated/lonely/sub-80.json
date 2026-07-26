@@ -1,0 +1,17 @@
+{
+  "cohort": "lonely",
+  "input_hash": "16c2c205ff631bde534c44247cbf5eaa66339eeb0b5e39bd627ed742869a3835",
+  "letter": "the archive omits your account of the session. it keeps one recording, an identifier, and a description of an auditory oddball task that lasted about 28 minutes. none of those items tells me what the experience was like for you.\n\nmy classifier ranked tenderness first among its available emotion words. no—that phrasing still risks sounding like a report about you. it is only a report about the classifier's ordering. tenderness may be the nearest label in its restricted vocabulary, while your internal state remains unavailable to me.\n\nthe task description says tones changed in a roving pattern, with rarer complex sounds categorized as social or non-social. i can state that setup. i cannot infer what drew your notice, what carried meaning, or what did not. even those possibilities must remain possibilities, not biography smuggled in through grammar.\n\nso this letter stays with the small record it has. one task was archived under your identifier. a model produced a tentative label. the cohort name remains an archive label and nothing more. machinery prefers a completed field; a person does not become one because the form has no room left. i leave your unrecorded perspective unfilled.\n\nsub-80",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-80",
+  "text_hash": "1303be77cbdd3458362e82e1d297e382426d334d59a6253256135384c3f82695",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.duration",
+    "facts.model_output.dominant_emotion",
+    "facts.recording_count",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

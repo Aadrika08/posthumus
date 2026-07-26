@@ -1,0 +1,19 @@
+{
+  "cohort": "lonely",
+  "input_hash": "f3d6e187c54008c0bb5119928a4b95a1a83d87bb77dc51253ab28f2e93bd251d",
+  "letter": "sub-53. I begin with the label and a plain limit. I have one recording, about twenty-four minutes long, under an open license, and nothing from you directly. That is the shape of the archive.\n\nA model tried to read it. Its mean confidence is about 0.212, which is low, so I take the categories as a guess rather than a finding. Its dominant label is anger, at 0.156. I will not attach that to you. The distribution is flat enough that no single word deserves that weight, and in any case the model's confidence is not high enough to justify the move. Some segments were rejected along the way; I mention the count only because it changes the ground I am standing on, not because it tells me anything about you.\n\nThe procedure paired standard tones with occasional rare complex sounds. Whatever happened in that room is yours to keep.\n\nsub-53",
+  "model": "minimax/MiniMax-M3",
+  "prompt_hash": "39cec6e9e1d62d9aa7c5a809b47c462301f405da06e9aedf33138517fc37874b",
+  "subject_id": "sub-53",
+  "text_hash": "30091392fde49d3170a83929caa27242bf4224d2ebe460304eee110d970d5e91",
+  "unknown_used_fact_ids": [],
+  "used_fact_ids": [
+    "facts.citation.license",
+    "facts.duration",
+    "facts.model_output.distribution.anger",
+    "facts.model_output.mean_confidence",
+    "facts.model_output.n_rejected",
+    "facts.subject_id",
+    "facts.task"
+  ]
+}

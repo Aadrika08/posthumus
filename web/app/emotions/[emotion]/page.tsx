@@ -66,7 +66,7 @@ export default async function EmotionPage({
         >
           {matching.map((subject) => (
             <li
-              key={subject.subject_id}
+              key={subject.corpus_id}
               style={{
                 breakInside: "avoid",
                 padding: "4px 0",

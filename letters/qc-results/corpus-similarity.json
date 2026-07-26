@@ -1,0 +1,65 @@
+{
+  "exact_twelve_word_reuse": {
+    "counters/Subject07": [
+      "as recorded was mental arithmetic with intermittent rest blocks drawn from the",
+      "recorded was mental arithmetic with intermittent rest blocks drawn from the eeg",
+      "task as recorded was mental arithmetic with intermittent rest blocks drawn from",
+      "the task as recorded was mental arithmetic with intermittent rest blocks drawn"
+    ],
+    "counters/Subject10": [
+      "as recorded was mental arithmetic with intermittent rest blocks drawn from the",
+      "recorded was mental arithmetic with intermittent rest blocks drawn from the eeg",
+      "task as recorded was mental arithmetic with intermittent rest blocks drawn from",
+      "the task as recorded was mental arithmetic with intermittent rest blocks drawn"
+    ],
+    "imaginers/S055": [
+      "asked you to open or close a fist or imagine that movement",
+      "runs the task asked you to open or close a fist or",
+      "task asked you to open or close a fist or imagine that",
+      "the task asked you to open or close a fist or imagine"
+    ],
+    "imaginers/S079": [
+      "asked you to open or close a fist or imagine that movement",
+      "runs the task asked you to open or close a fist or",
+      "task asked you to open or close a fist or imagine that",
+      "the task asked you to open or close a fist or imagine"
+    ],
+    "lonely/sub-08": [
+      "i should correct myself before i begin i called my strongest guess"
+    ],
+    "lonely/sub-17": [
+      "i should correct myself i did not find tenderness in you i",
+      "should correct myself i did not find tenderness in you i assigned"
+    ],
+    "lonely/sub-20": [
+      "social and non-social complex tones its duration was about 27 minutes i"
+    ],
+    "lonely/sub-24": [
+      "i should correct myself i did not find tenderness in you i",
+      "should correct myself i did not find tenderness in you i assigned"
+    ],
+    "lonely/sub-29": [
+      "you took part in a roving auditory oddball task with occasional rare"
+    ],
+    "lonely/sub-55": [
+      "you took part in a roving auditory oddball task with occasional rare"
+    ],
+    "lonely/sub-58": [
+      "occasional rare social and non-social complex tones that is what the dataset",
+      "rare social and non-social complex tones that is what the dataset records"
+    ],
+    "lonely/sub-60": [
+      "i should correct myself before i begin i called my strongest guess"
+    ],
+    "lonely/sub-68": [
+      "occasional rare social and non-social complex tones that is what the dataset",
+      "rare social and non-social complex tones that is what the dataset records"
+    ],
+    "lonely/sub-95": [
+      "social and non-social complex tones its duration was about 27 minutes i"
+    ]
+  },
+  "jaccard_threshold": 0.18,
+  "passed": false,
+  "similar_pairs": []
+}
