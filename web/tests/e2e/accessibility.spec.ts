@@ -37,9 +37,51 @@ test("reduced-motion visitors get a static keyboard navigator", async ({
 test("about page exposes the takedown contact", async ({ page }) => {
   await page.goto("/about/");
 
-  const contact = page.getByRole("link", { name: "hello@aadrikas.space" });
+  const contact = page
+    .getByRole("link", { name: "hello@aadrikas.space" })
+    .first();
   await expect(contact).toHaveAttribute("href", "mailto:hello@aadrikas.space");
   await expectNoSeriousAxeViolations(page);
+});
+
+test("constellation fits its frame and filters the live graph", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+
+  const frame = page.locator(".graph-frame");
+  const canvas = frame.locator("canvas");
+  await expect(canvas).toBeVisible();
+
+  const [frameBox, canvasBox] = await Promise.all([
+    frame.boundingBox(),
+    canvas.boundingBox(),
+  ]);
+  expect(frameBox).not.toBeNull();
+  expect(canvasBox).not.toBeNull();
+  expect(Math.abs((frameBox?.width ?? 0) - (canvasBox?.width ?? 0))).toBeLessThan(
+    3,
+  );
+  expect(
+    Math.abs((frameBox?.height ?? 0) - (canvasBox?.height ?? 0)),
+  ).toBeLessThan(3);
+
+  await page.getByRole("button", { name: "Counters" }).click();
+  await expect(frame.getByText(/36 lights/i)).toBeVisible();
+  await page.getByRole("button", { name: "All" }).click();
+  await expect(frame.getByText(/265 lights/i)).toBeVisible();
+  await expectNoSeriousAxeViolations(page);
+});
+
+test("mobile letter layout has no horizontal overflow", async ({ page }) => {
+  await page.goto("/counters/Subject00/");
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.document).toBe(dimensions.viewport);
+  await expect(page.getByRole("region", { name: "Letter" })).toBeVisible();
 });
 
 for (const route of REPRESENTATIVE_ROUTES) {

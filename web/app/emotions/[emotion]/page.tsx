@@ -24,82 +24,41 @@ export default async function EmotionPage({
   params: Promise<{ emotion: string }>;
 }) {
   const { emotion } = await params;
-  const corpus = loadCorpus();
-  const matching = corpus.subjects
-    .filter((subject) => subject.prediction?.dominant_emotion === emotion)
+  const matching = loadCorpus()
+    .subjects.filter(
+      (subject) => subject.prediction?.dominant_emotion === emotion,
+    )
     .sort((left, right) => left.subject_id.localeCompare(right.subject_id));
 
   return (
-    <main
-      style={{
-        padding: "40px 24px",
-        maxWidth: 720,
-        margin: "0 auto",
-        fontFamily: "Georgia, serif",
-      }}
-    >
-      <p
-        style={{
-          color: "#9aa",
-          fontFamily: "monospace",
-          marginBottom: 4,
-        }}
-      >
-        emotion / {emotion}
-      </p>
-      <h1 style={{ marginTop: 0, color: "#9fc" }}>{emotion}</h1>
-      <p style={{ color: "#bcb", lineHeight: 1.6 }}>
-        {matching.length === 0
-          ? `No participant's dominant predicted emotion was ${emotion}.`
-          : `${matching.length} participant${matching.length === 1 ? "" : "s"} whose dominant predicted emotion was ${emotion}.`}
-      </p>
-
-      {matching.length > 0 && (
-        <ul
-          style={{
-            listStyle: "none",
-            padding: 0,
-            columnCount: 2,
-            columnGap: 24,
-            marginTop: 24,
-          }}
-        >
-          {matching.map((subject) => (
-            <li
-              key={subject.corpus_id}
-              style={{
-                breakInside: "avoid",
-                padding: "4px 0",
-              }}
-            >
-              <Link
-                href={`/${subject.cohort}/${subject.subject_id}`}
-                style={{ color: "#9fc" }}
-              >
-                {subject.cohort}/{subject.subject_id}
-              </Link>
-              <span
-                style={{
-                  color: "#888",
-                  marginLeft: 8,
-                  fontSize: "0.85rem",
-                  fontFamily: "monospace",
-                }}
-              >
-                {(
-                  (subject.prediction?.mean_confidence ?? 0) * 100
-                ).toFixed(1)}%
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <nav style={{ marginTop: 32, fontFamily: "monospace", fontSize: "0.85rem" }}>
-        <Link href="/" style={{ color: "#9fc" }}>
-          ← back to the constellation
+    <main className="prose-shell index-page" id="main">
+      <header className="prose-hero">
+        <p className="eyebrow">Predicted emotion / not testimony</p>
+        <h1 className="page-title">{emotion}</h1>
+        <p className="lede">
+          The model used this word most often for {matching.length}{" "}
+          participant{matching.length === 1 ? "" : "s"}. The name belongs to the
+          classifier, not necessarily to them.
+        </p>
+      </header>
+      <ul className="archive-list">
+        {matching.map((subject) => (
+          <li className="archive-list__item" key={subject.corpus_id}>
+            <Link href={`/${subject.cohort}/${subject.subject_id}`}>
+              {subject.cohort} / {subject.subject_id}
+            </Link>
+            <span className="archive-list__meta">
+              {((subject.prediction?.mean_confidence ?? 0) * 100).toFixed(1)}%
+              confidence
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="index-page__return">
+        <Link className="text-link" href="/">
+          ← Return to the constellation
         </Link>
-      </nav>
+      </p>
     </main>
   );
 }

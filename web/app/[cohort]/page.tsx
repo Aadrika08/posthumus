@@ -11,21 +11,19 @@ const COHORT_LABELS: Record<string, string> = {
 
 const COHORT_INTROS: Record<string, string> = {
   counters:
-    "36 participants from PhysioNet eegmat 1.0.0; two 60-second recordings per subject during timed mental arithmetic.",
+    "Two minutes of mental arithmetic. The model watches numbers become signals, then mistakes the signal for an interior life.",
   imaginers:
-    "109 participants from PhysioNet eegmmidb 1.0.0; up to 14 recordings per subject across baseline, executed, and imagined fist movements.",
+    "Movement performed, movement imagined. A collection of gestures that happened only in the nervous system.",
   lonely:
-    "99 participants from OpenNeuro ds007827; roving auditory oddball with social and non-social complex tones.",
+    "A roving auditory experiment with social and non-social tones. Loneliness belongs to the study context—not to any letter we may invent.",
   listeners:
-    "21 unique subject IDs across the OpenNeuro ds002722 family (BCMI-MIdAS affective music series); multiple runs each.",
+    "Music entered the room. The classifier divided its residue into nine emotional names.",
 };
 
 export function generateStaticParams() {
-  const cohorts = new Set<string>();
-  for (const subject of loadCorpus().subjects) {
-    cohorts.add(subject.cohort);
-  }
-  return Array.from(cohorts).map((cohort) => ({ cohort }));
+  return Array.from(
+    new Set(loadCorpus().subjects.map((subject) => subject.cohort)),
+  ).map((cohort) => ({ cohort }));
 }
 
 export default async function CohortPage({
@@ -34,67 +32,66 @@ export default async function CohortPage({
   params: Promise<{ cohort: string }>;
 }) {
   const { cohort } = await params;
-  const corpus = loadCorpus();
-  const subjectList = corpus.subjects
-    .filter((subject) => subject.cohort === cohort)
+  const subjectList = loadCorpus()
+    .subjects.filter((subject) => subject.cohort === cohort)
     .sort((left, right) => left.subject_id.localeCompare(right.subject_id));
   const citation = subjectList[0]?.citation;
-  const label = COHORT_LABELS[cohort] ?? cohort;
-  const intro = COHORT_INTROS[cohort] ?? "";
 
   return (
-    <main style={{ padding: "40px 24px", maxWidth: 720, margin: "0 auto" }}>
-      <p style={{ color: "#9aa", fontFamily: "monospace", marginBottom: 4 }}>
-        cohort / {cohort}
-      </p>
-      <h1 style={{ marginTop: 0 }}>{label}</h1>
-      <p style={{ color: "#bcb", lineHeight: 1.6 }}>{intro}</p>
+    <main className={`cohort-page page-shell cohort-page--${cohort}`} id="main">
+      <header className="cohort-hero">
+        <div>
+          <p className="eyebrow">Cohort / {cohort}</p>
+          <h1 className="page-title">
+            {COHORT_LABELS[cohort] ?? cohort}
+          </h1>
+        </div>
+        <div className="cohort-hero__note">
+          <span>{subjectList.length}</span>
+          <p>{COHORT_INTROS[cohort] ?? ""}</p>
+        </div>
+      </header>
+
       {citation && (
-        <p
-          style={{
-            color: "#888",
-            fontSize: "0.85rem",
-            lineHeight: 1.5,
-            borderLeft: "2px solid #444",
-            paddingLeft: 12,
-            margin: "16px 0",
-          }}
-        >
-          {citation.pi}, {citation.institution}. {citation.publication}.<br />
+        <aside className="citation-strip" aria-label="Dataset citation">
+          <span>Source record</span>
+          <p>
+            {citation.pi}, {citation.institution}. {citation.publication}.
+          </p>
           <Link
             href={citation.dataset_url}
-            style={{ color: "#9fc" }}
             rel="noopener noreferrer"
             target="_blank"
           >
-            {citation.dataset_url}
-          </Link>{" "}
-          — {citation.license}
-          {citation.redistribution_note && (
-            <>
-              <br />
-              {citation.redistribution_note}
-            </>
-          )}
-        </p>
+            Dataset &amp; license ↗
+          </Link>
+        </aside>
       )}
 
-      <h2 style={{ marginTop: 32 }}>{subjectList.length} participants</h2>
-      <ul style={{ listStyle: "none", padding: 0, columnCount: 2, columnGap: 24 }}>
-        {subjectList.map((subject) => (
-          <li key={subject.subject_id} style={{ breakInside: "avoid", padding: "4px 0" }}>
-            <Link
-              href={`/${cohort}/${subject.subject_id}`}
-              style={{ color: "#9fc" }}
-            >
-              {subject.subject_id}
-            </Link>
-            <span style={{ color: "#888", marginLeft: 8, fontSize: "0.85rem" }}>
-              {subject.prediction?.dominant_emotion ?? "—"}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <section className="cohort-archive" aria-labelledby="participants-title">
+        <p className="rule-label" id="participants-title">
+          {subjectList.length} anonymous records
+        </p>
+        <ol>
+          {subjectList.map((subject, index) => (
+            <li key={subject.subject_id}>
+              <span>{String(index + 1).padStart(3, "0")}</span>
+              <Link href={`/${cohort}/${subject.subject_id}`}>
+                {subject.subject_id}
+              </Link>
+              <span>{subject.prediction?.dominant_emotion ?? "unread"}</span>
+              <span>
+                {((subject.prediction?.mean_confidence ?? 0) * 100).toFixed(1)}%
+              </span>
+              <span aria-hidden="true">↗</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Link className="text-link" href="/">
+        ← Return to the whole field
+      </Link>
     </main>
   );
 }

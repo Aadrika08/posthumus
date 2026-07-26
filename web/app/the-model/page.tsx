@@ -61,17 +61,17 @@ function renderMarkdown(source: string): string {
       }
       if (!inTable) {
         closeList();
-        rendered.push('<table style="width:100%;border-collapse:collapse;margin:12px 0;color:#cfcfcf;">');
+        rendered.push("<table>");
         rendered.push("<thead><tr>");
         cells.forEach((cell) =>
-          rendered.push(`<th style="text-align:left;padding:6px 8px;border-bottom:1px solid #444;">${escape(cell)}</th>`),
+          rendered.push(`<th>${escape(cell)}</th>`),
         );
         rendered.push("</tr></thead><tbody>");
         inTable = true;
       } else {
         rendered.push("<tr>");
         cells.forEach((cell) =>
-          rendered.push(`<td style="padding:6px 8px;border-bottom:1px solid #333;">${escape(cell)}</td>`),
+          rendered.push(`<td>${escape(cell)}</td>`),
         );
         rendered.push("</tr>");
       }
@@ -81,13 +81,13 @@ function renderMarkdown(source: string): string {
     }
     if (line.startsWith("# ")) {
       closeList();
-      rendered.push(`<h2 style="margin-top:32px;">${escape(line.slice(2))}</h2>`);
+      rendered.push(`<h2>${escape(line.slice(2))}</h2>`);
     } else if (line.startsWith("## ")) {
       closeList();
-      rendered.push(`<h3 style="margin-top:24px;">${escape(line.slice(3))}</h3>`);
+      rendered.push(`<h3>${escape(line.slice(3))}</h3>`);
     } else if (line.startsWith("- ")) {
       if (!inList) {
-        rendered.push('<ul style="line-height:1.6;">');
+        rendered.push("<ul>");
         inList = true;
       }
       rendered.push(`<li>${escape(line.slice(2))}</li>`);
@@ -95,7 +95,7 @@ function renderMarkdown(source: string): string {
       closeList();
     } else {
       closeList();
-      rendered.push(`<p style="line-height:1.6;">${escape(line)}</p>`);
+      rendered.push(`<p>${escape(line)}</p>`);
     }
   }
   closeList();
@@ -114,49 +114,25 @@ export default function TheModelPage() {
   const edgePolicy = readDoc("v0.4.0-edge-policy.md");
 
   return (
-    <main style={{ padding: "40px 24px", maxWidth: 720, margin: "0 auto" }}>
-      <p style={{ color: "#9aa", fontFamily: "monospace", marginBottom: 4 }}>
-        confession / model
-      </p>
-      <h1 style={{ marginTop: 0 }}>The Model</h1>
-      <p style={{ color: "#bcb", lineHeight: 1.6 }}>
-        Every letter on this site is downstream of the model card on this page.
-        The card names the training data, the evaluation, the known limits, and
-        the projection-domain dispositions the work relies on. Read it before
-        you read anything else.
-      </p>
+    <main className="model-shell page-shell" id="main">
+      <header className="model-hero">
+        <p className="eyebrow">The project&apos;s confession / model card</p>
+        <h1 className="page-title">The machine that tried to read them</h1>
+        <p className="lede">
+          Every letter is downstream of this model. Its training data,
+          evaluation, limits, and failures belong beside the work—not hidden
+          behind it.
+        </p>
+      </header>
 
-      <section
-        style={{
-          background: "#111",
-          padding: "24px",
-          borderRadius: 4,
-          border: "1px solid #2c2c2c",
-        }}
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV2) }}
-      />
-
-      <section
-        style={{
-          marginTop: 32,
-          background: "#0e0e0e",
-          padding: "24px",
-          borderRadius: 4,
-          border: "1px solid #222",
-        }}
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV1) }}
-      />
-
-      <section
-        style={{
-          marginTop: 32,
-          background: "#0e0e0e",
-          padding: "20px",
-          borderRadius: 4,
-          border: "1px solid #222",
-        }}
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(edgePolicy) }}
-      />
+      <div className="model-doc prose">
+        <p className="rule-label">Current model card</p>
+        <section dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV2) }} />
+        <p className="rule-label">Original model card</p>
+        <section dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV1) }} />
+        <p className="rule-label">Kinship edge policy</p>
+        <section dangerouslySetInnerHTML={{ __html: renderMarkdown(edgePolicy) }} />
+      </div>
     </main>
   );
 }
