@@ -1,7 +1,17 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import DotMeter from "@/components/DotMeter";
+
 const DOCS = join(process.cwd(), "..", "docs", "releases");
+
+// Reported in docs/releases/v0.3.0-model-card.md, leave-one-subject-out.
+const ACCURACY = 0.198;
+const CHANCE = 0.111;
+
+export const metadata = {
+  title: "The model",
+};
 
 function readDoc(filename: string): string {
   return readFileSync(join(DOCS, filename), "utf-8");
@@ -114,25 +124,48 @@ export default function TheModelPage() {
   const edgePolicy = readDoc("v0.4.0-edge-policy.md");
 
   return (
-    <main className="model-shell page-shell" id="main">
-      <header className="model-hero">
-        <p className="eyebrow">The project&apos;s confession / model card</p>
-        <h1 className="page-title">The machine that tried to read them</h1>
+    <main className="shell" id="main">
+      <section className="section--flush">
+        <p className="tag">The project&apos;s confession · model card</p>
+        <h1 className="head head--sm">The machine that tried to read them</h1>
         <p className="lede">
           Every letter is downstream of this model. Its training data,
-          evaluation, limits, and failures belong beside the work—not hidden
+          evaluation, limits and failures belong beside the work, not hidden
           behind it.
         </p>
-      </header>
+      </section>
 
-      <div className="model-doc prose">
-        <p className="rule-label">Current model card</p>
-        <section dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV2) }} />
-        <p className="rule-label">Original model card</p>
-        <section dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV1) }} />
-        <p className="rule-label">Kinship edge policy</p>
-        <section dangerouslySetInnerHTML={{ __html: renderMarkdown(edgePolicy) }} />
-      </div>
+      {/* The headline number, counted out rather than plotted: a hundred
+          guesses, and how few of them land. */}
+      <section className="section--tight" aria-label="Accuracy against chance">
+        <p className="meter meter--lead">
+          <span className="meter__label">Accuracy</span>
+          <span className="meter__dots">
+            <DotMeter value={ACCURACY} />
+          </span>
+          <span className="meter__value">{ACCURACY.toFixed(3)}</span>
+        </p>
+        <p className="meter">
+          <span className="meter__label">Chance</span>
+          <span className="meter__dots">
+            <DotMeter value={CHANCE} />
+          </span>
+          <span className="meter__value">{CHANCE.toFixed(3)}</span>
+        </p>
+        <p className="tag tag--spaced">
+          Nine classes. Twenty correct guesses in a hundred, against eleven from
+          pure chance. The margin is real and it is very small.
+        </p>
+      </section>
+
+      <section className="section prose">
+        <p className="tag">Current model card</p>
+        <div dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV2) }} />
+        <p className="tag tag--spaced">Original model card</p>
+        <div dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV1) }} />
+        <p className="tag tag--spaced">Kinship edge policy</p>
+        <div dangerouslySetInnerHTML={{ __html: renderMarkdown(edgePolicy) }} />
+      </section>
     </main>
   );
 }
