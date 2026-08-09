@@ -88,3 +88,31 @@ export function loadCorpus(): Corpus {
   // pipeline; JSON imports otherwise retain the shape of the last local file.
   return corpus as unknown as Corpus;
 }
+
+/** The threshold below which the model's own reading is not worth much. */
+export const UNCERTAIN_BELOW = 0.35;
+
+export interface CorpusStats {
+  subjects: number;
+  edges: number;
+  cohorts: number;
+  reviewed: number;
+  uncertain: number;
+  flagged: number;
+}
+
+/** Counted from the committed corpus so the chrome can never drift from it. */
+export function corpusStats(): CorpusStats {
+  const { subjects, edges } = loadCorpus();
+  return {
+    subjects: subjects.length,
+    edges: edges.length,
+    cohorts: new Set(subjects.map((subject) => subject.cohort)).size,
+    reviewed: subjects.filter((subject) => subject.letter?.reviewed === true).length,
+    uncertain: subjects.filter(
+      (subject) => (subject.prediction?.mean_confidence ?? 1) < UNCERTAIN_BELOW,
+    ).length,
+    flagged: subjects.filter((subject) => subject.letter?.qc_result?.passed === false)
+      .length,
+  };
+}

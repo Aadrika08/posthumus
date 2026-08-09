@@ -2,13 +2,6 @@ import Link from "next/link";
 
 import type { KinSummary } from "@/lib/corpus";
 
-const COHORT_LABELS: Record<string, string> = {
-  counters: "Counters",
-  imaginers: "Imaginers",
-  lonely: "Lonely",
-  listeners: "Listeners",
-};
-
 export default function KinSidebar({
   subjectId,
   topKin,
@@ -17,29 +10,31 @@ export default function KinSidebar({
   topKin: KinSummary[];
 }) {
   return (
-    <section className="kin-panel" aria-label={`Kin sidebar for ${subjectId}`}>
-      <p className="rule-label">Nearest algorithmic kin</p>
-      {!topKin || topKin.length === 0 ? (
-        <p className="kin-panel__empty">
-          No neighbours cleared the 0.85 cosine threshold for this light.
+    <section className="panel" aria-label="Nearest kin">
+      <p className="panel__title">Nearest by cosine</p>
+      {topKin.length === 0 ? (
+        <p>
+          No other participant came within the 0.85 cosine threshold of{" "}
+          {subjectId}. The model found nothing to file them beside.
         </p>
       ) : (
-        <ol>
-          {topKin.map((kin, index) => (
-            <li key={kin.corpus_id}>
-              <span className="kin-panel__index">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <Link href={`/${kin.cohort}/${kin.subject_id}`}>
-                {COHORT_LABELS[kin.cohort] ?? kin.cohort}
-                <strong>{kin.subject_id}</strong>
-              </Link>
-              <span className="kin-panel__score">
-                {(kin.similarity * 100).toFixed(1)}%
-              </span>
-            </li>
-          ))}
-        </ol>
+        <>
+          <ul className="kin">
+            {topKin.map((kin, index) => (
+              <li key={kin.corpus_id}>
+                <Link href={`/${kin.cohort}/${kin.subject_id}`}>
+                  <em>{String(index + 1).padStart(2, "0")}</em>
+                  {kin.subject_id}
+                  <span>{kin.similarity.toFixed(3)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p>
+            Proximity between two probability distributions, not between two
+            people. It says the classifier was confused in a similar way twice.
+          </p>
+        </>
       )}
     </section>
   );

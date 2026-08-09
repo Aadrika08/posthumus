@@ -1,8 +1,15 @@
 import Link from "next/link";
 
-import DistributionChart from "@/components/DistributionChart";
+import DotMeter from "@/components/DotMeter";
 import KinSidebar from "@/components/KinSidebar";
-import { loadCorpus } from "@/lib/corpus";
+import PortraitTile from "@/components/PortraitTile";
+import { UNCERTAIN_BELOW, loadCorpus } from "@/lib/corpus";
+import {
+  COHORT_LABELS,
+  COHORT_TEXTURES,
+  EMOTION_LABELS,
+  EMOTIONS,
+} from "@/lib/dither";
 
 export function generateStaticParams() {
   return loadCorpus().subjects.map((subject) => ({
@@ -11,115 +18,130 @@ export function generateStaticParams() {
   }));
 }
 
-const LOW_CONFIDENCE_THRESHOLD = 0.35;
-
 export default async function LetterPage({
   params,
 }: {
   params: Promise<{ cohort: string; id: string }>;
 }) {
   const { cohort, id } = await params;
-  const corpus = loadCorpus();
-  const cohortSubjects = corpus.subjects.filter(
+  const cohortSubjects = loadCorpus().subjects.filter(
     (subject) => subject.cohort === cohort,
   );
   const subject = cohortSubjects.find((item) => item.subject_id === id);
 
   if (!subject) {
     return (
-      <main className="prose-shell prose" id="main">
-        <p className="eyebrow">The archive / absence</p>
-        <h1 className="page-title page-title--small">No such light.</h1>
-        <p>
-          Participant <code>{id}</code> does not appear in cohort{" "}
-          <code>{cohort}</code>.
-        </p>
-        <Link className="text-link" href="/">
-          Return to the constellation
-        </Link>
+      <main className="shell" id="main">
+        <section className="section--flush">
+          <p className="tag">The archive · absence</p>
+          <h1 className="head head--sm">No such mark</h1>
+          <p className="lede">
+            Participant <code>{id}</code> does not appear in cohort{" "}
+            <code>{cohort}</code>.
+          </p>
+          <p className="tag tag--spaced">
+            <Link className="link" href="/">
+              Return to the field
+            </Link>
+          </p>
+        </section>
       </main>
     );
   }
 
-  const currentIndex = cohortSubjects.indexOf(subject);
+  const index = cohortSubjects.indexOf(subject);
   const previous =
-    cohortSubjects[
-      (currentIndex - 1 + cohortSubjects.length) % cohortSubjects.length
-    ];
-  const next = cohortSubjects[(currentIndex + 1) % cohortSubjects.length];
+    cohortSubjects[(index - 1 + cohortSubjects.length) % cohortSubjects.length];
+  const next = cohortSubjects[(index + 1) % cohortSubjects.length];
   const prediction = subject.prediction;
-  const isLowConfidence =
-    prediction !== undefined &&
-    prediction.mean_confidence < LOW_CONFIDENCE_THRESHOLD;
+  const confidence = prediction?.mean_confidence ?? 0;
+  const dominant = prediction?.dominant_emotion;
+  const uncertain = confidence < UNCERTAIN_BELOW;
   const provenance = subject.provenance as Record<string, unknown>;
+  const minutes = Math.round(subject.duration_seconds / 60);
 
   return (
-    <main className="letter-shell page-shell" id="main">
-      <header className="letter-hero">
-        <div>
-          <p className="breadcrumb">
-            <Link href="/">constellation</Link> /{" "}
-            <Link href={`/${cohort}`}>{cohort}</Link> / {id}
-          </p>
-          <h1 className="page-title">{id}</h1>
-        </div>
-        <dl className="letter-dateline">
-          <div>
-            <dt>Source</dt>
-            <dd>{subject.dataset}</dd>
-          </div>
-          <div>
-            <dt>Year</dt>
-            <dd>{subject.year ?? "unknown"}</dd>
-          </div>
-          <div>
-            <dt>Record</dt>
-            <dd>{currentIndex + 1} / {cohortSubjects.length}</dd>
-          </div>
-        </dl>
-      </header>
-
-      <section
-        className="disclosure letter-disclosure"
-        aria-label="Private preview disclosure"
-      >
-        <strong>Private preview — generated, unreviewed AI draft.</strong>
-        <p>
-          This is not participant testimony and is not publication-ready. To
-          request withdrawal or correction, contact{" "}
-          <a href="mailto:hello@aadrikas.space">hello@aadrikas.space</a>.
+    <main className="shell" id="main">
+      <section className="section--flush">
+        <p className="tag">
+          <Link className="link" href="/">
+            Field
+          </Link>{" "}
+          /{" "}
+          <Link className="link" href={`/${cohort}`}>
+            {cohort}
+          </Link>{" "}
+          / {id}
         </p>
+        <div className="tile-block">
+          <PortraitTile
+            cell={7}
+            cohort={cohort}
+            confidence={confidence}
+            emotion={dominant}
+            grid={16}
+          />
+          <div>
+            <h1 className="head head--sm">{id}</h1>
+            <p className="lede">
+              {COHORT_LABELS[cohort] ?? cohort} ·{" "}
+              {COHORT_TEXTURES[cohort] ?? "scatter"} texture ·{" "}
+              {EMOTION_LABELS[dominant ?? ""] ?? "unread"} at{" "}
+              {confidence.toFixed(3)} mean confidence
+              {uncertain ? ", below the threshold worth trusting" : ""}.
+            </p>
+            <p className="tag tag--spaced">
+              {subject.dataset} · {minutes} minute
+              {minutes === 1 ? "" : "s"} recorded · {subject.n_channels}{" "}
+              channels · record {index + 1} of {cohortSubjects.length}
+            </p>
+          </div>
+        </div>
       </section>
 
-      <div className="letter-layout">
+      <section className="section--tight" aria-label="Private preview disclosure">
+        <div className="disclose">
+          <strong>Private preview — generated, unreviewed AI draft.</strong>
+          <p>
+            This is not participant testimony and is not publication-ready. To
+            request withdrawal or correction, contact{" "}
+            <a className="link" href="mailto:hello@aadrikas.space">
+              hello@aadrikas.space
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      <div className="section letter-grid">
         <article>
-          <section className="letter-object" aria-label="Letter">
-            <p className="letter-object__address">To {id},</p>
+          <section className="letter" aria-label="Letter">
+            <p className="letter__to">To {id},</p>
             {subject.letter?.draft_text ? (
               <>
                 {subject.letter.qc_result?.passed === false && (
-                  <div className="editorial-warning" role="status">
-                    <strong>Held for editorial repair.</strong>
-                    <span>
-                      Automated checks flagged:{" "}
-                      {subject.letter.qc_result.errors?.join("; ")}. This draft
-                      cannot advance to publication.
-                    </span>
+                  <div className="warn" role="status">
+                    <strong>Held for editorial repair</strong>
+                    Automated checks flagged:{" "}
+                    {subject.letter.qc_result.errors?.join("; ")}. This draft
+                    cannot advance to publication.
                   </div>
                 )}
-                <div className="letter-object__body">
-                  {subject.letter.draft_text}
-                </div>
-                <p className="letter-object__signature">
-                  generated draft / unreviewed /{" "}
-                  {subject.letter.model_version ??
-                    "model recorded in provenance"}
+                <p className="letter__body">{subject.letter.draft_text}</p>
+                <p className="letter__sign">
+                  generated draft · unreviewed ·{" "}
+                  {subject.letter.model_version ?? "model recorded in provenance"}
+                  {subject.letter.qc_result?.word_count
+                    ? ` · ${subject.letter.qc_result.word_count} words`
+                    : ""}
                 </p>
               </>
             ) : (
               <>
-                <p>No generated draft is available for this participant yet.</p>
-                <p className="letter-object__quiet">
+                <p className="letter__body">
+                  No generated draft is available for this participant yet.
+                </p>
+                <p className="letter__sign">
                   This private preview remains explicitly unreviewed and does
                   not speak for the participant.
                 </p>
@@ -127,83 +149,117 @@ export default async function LetterPage({
             )}
           </section>
 
-          <nav className="letter-pagination" aria-label="Adjacent letters">
+          <nav className="pager" aria-label="Adjacent letters">
             <Link href={`/${cohort}/${previous.subject_id}`}>
-              <span>Previous light</span>
-              ← {previous.subject_id}
+              <span>Previous</span>
+              {previous.subject_id}
             </Link>
             <Link href={`/${cohort}/${next.subject_id}`}>
-              <span>Next light</span>
-              {next.subject_id} →
+              <span>Next</span>
+              {next.subject_id}
             </Link>
           </nav>
         </article>
 
-        <aside className="letter-aside">
+        <aside>
           {prediction && (
-            <section className="reading-panel" aria-label="Model prediction">
-              <p className="rule-label">The machine&apos;s reading</p>
-              <div className="reading-panel__dominant">
-                <span>{prediction.dominant_emotion}</span>
-                <strong>
-                  {(prediction.mean_confidence * 100).toFixed(1)}%
-                </strong>
+            <section className="panel" aria-label="Model prediction">
+              <p className="panel__title">The machine&apos;s reading</p>
+              <div className="reading">
+                <span className="reading__emotion">
+                  {EMOTION_LABELS[prediction.dominant_emotion] ??
+                    prediction.dominant_emotion}
+                </span>
+                <span className="reading__value">
+                  {confidence.toFixed(3)}
+                </span>
               </div>
-              <p className="reading-panel__note">
-                dominant predicted emotion / mean confidence
-                {isLowConfidence && " / uncertain"}
+              {EMOTIONS.map((emotion) => {
+                const share = prediction.distribution[emotion] ?? 0;
+                const lead = emotion === prediction.dominant_emotion;
+                return (
+                  <p
+                    className={lead ? "meter meter--lead" : "meter"}
+                    key={emotion}
+                  >
+                    <span className="meter__label">
+                      {EMOTION_LABELS[emotion]}
+                    </span>
+                    <span className="meter__dots">
+                      <DotMeter value={share} />
+                    </span>
+                    <span className="meter__value">
+                      {(share * 100).toFixed(1)}
+                    </span>
+                  </p>
+                );
+              })}
+              <p>
+                Nine numbers that sum to one, counted here in dots so they stay
+                countable. A probability distribution is not an account of what
+                this person felt.
               </p>
-              <DistributionChart
-                distribution={prediction.distribution}
-                dominant={prediction.dominant_emotion}
-              />
-              <p className="reading-panel__caveat">
-                A probability distribution is not an account of what this
-                person felt.
+              <p>
+                Highest single moment{" "}
+                {prediction.highest_confidence_moment.confidence.toFixed(3)} at{" "}
+                {Math.round(prediction.highest_confidence_moment.t_seconds)}s ·
+                lowest{" "}
+                {prediction.lowest_confidence_moment.confidence.toFixed(3)} at{" "}
+                {Math.round(prediction.lowest_confidence_moment.t_seconds)}s ·{" "}
+                {prediction.epoch_coverage.n_epochs} epochs,{" "}
+                {prediction.epoch_coverage.n_rejected} rejected.
               </p>
             </section>
           )}
 
-          <KinSidebar
-            subjectId={subject.subject_id}
-            topKin={subject.top_kin ?? []}
-          />
+          <KinSidebar subjectId={subject.subject_id} topKin={subject.top_kin ?? []} />
 
-          <details className="provenance-panel">
-            <summary>Provenance &amp; source</summary>
+          <details className="provenance">
+            <summary>Provenance and source</summary>
             <dl>
-              <dt>subject ID strategy</dt>
-              <dd>{String(provenance.subject_id_strategy ?? "unknown")}</dd>
-              <dt>dataset</dt>
+              <dt>Dataset</dt>
               <dd>{String(provenance.dataset ?? "unknown")}</dd>
-              <dt>task</dt>
+              <dt>Task</dt>
               <dd>{subject.task}</dd>
-              <dt>duration</dt>
+              <dt>Duration</dt>
               <dd>{Math.round(subject.duration_seconds)} seconds</dd>
-              <dt>channel policy</dt>
+              <dt>Sampling</dt>
+              <dd>
+                {subject.n_channels} channels at {subject.sampling_rate} Hz
+              </dd>
+              <dt>Channel policy</dt>
               <dd>{String(provenance.channel_policy ?? "unknown")}</dd>
+              <dt>Identifier</dt>
+              <dd>{String(provenance.subject_id_strategy ?? "unknown")}</dd>
+              {subject.letter?.text_sha256 && (
+                <>
+                  <dt>Draft hash</dt>
+                  <dd>{subject.letter.text_sha256}</dd>
+                </>
+              )}
             </dl>
             {subject.citation && (
               <p>
                 {subject.citation.pi}, {subject.citation.institution}.{" "}
-                {subject.citation.publication}.{" "}
+                {subject.citation.publication}. {subject.citation.license}.{" "}
                 <Link
+                  className="link"
                   href={subject.citation.dataset_url}
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  Open source record ↗
+                  Open the source record
                 </Link>
               </p>
             )}
           </details>
 
-          <section className="withdrawal-panel" aria-label="Opt-out">
-            <p className="rule-label">Claim / correct / withdraw</p>
+          <section className="panel" aria-label="Withdrawal">
+            <p className="panel__title">Claim, correct or withdraw</p>
             <p>
               If you are the participant behind {id}, or authorised to act for
-              them, email{" "}
-              <a href="mailto:hello@aadrikas.space">
+              them, write to{" "}
+              <a className="link" href="mailto:hello@aadrikas.space">
                 hello@aadrikas.space
               </a>
               . Takedowns are honoured before publication.

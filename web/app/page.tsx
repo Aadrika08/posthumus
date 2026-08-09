@@ -1,127 +1,149 @@
 import Link from "next/link";
 
-import Constellation from "@/components/Constellation";
-import { loadCorpus } from "@/lib/corpus";
+import Field from "@/components/Field";
+import PortraitTile from "@/components/PortraitTile";
+import { corpusStats, loadCorpus } from "@/lib/corpus";
+import {
+  COHORT_LABELS,
+  COHORT_TEXTURES,
+  COHORTS,
+  EMOTION_LABELS,
+  EMOTIONS,
+} from "@/lib/dither";
 
-const COHORT_LABELS: Record<string, string> = {
-  counters: "The Counters",
-  imaginers: "The Imaginers",
-  lonely: "The Lonely",
-  listeners: "The Listeners",
-};
-
-const COHORT_NOTES: Record<string, string> = {
+const COHORT_TASKS: Record<string, string> = {
   counters: "mental arithmetic",
   imaginers: "imagined movement",
-  lonely: "auditory attention",
   listeners: "affective music",
+  lonely: "auditory attention",
 };
 
 export default function Home() {
   const corpus = loadCorpus();
-  const constellation = {
-    subjects: corpus.subjects.map((subject) => ({
-      corpusId: subject.corpus_id,
-      subjectId: subject.subject_id,
-      cohort: subject.cohort,
-      dominant: subject.prediction?.dominant_emotion ?? null,
-      confidence: subject.prediction?.mean_confidence ?? 0,
-    })),
-    edges: corpus.edges.map((edge) => ({
-      source: edge.source,
-      target: edge.target,
-      similarity: edge.similarity,
-      edgeId: edge.edge_id,
-    })),
-  };
-  const cohorts = Array.from(
-    new Set(corpus.subjects.map((subject) => subject.cohort)),
-  ).sort();
-  const lowConfidenceCount = corpus.subjects.filter(
-    (subject) =>
-      subject.prediction !== undefined &&
-      subject.prediction.mean_confidence < 0.35,
-  ).length;
+  const stats = corpusStats();
+
+  const nodes = corpus.subjects.map((subject) => ({
+    corpusId: subject.corpus_id,
+    subjectId: subject.subject_id,
+    cohort: subject.cohort,
+    emotion: subject.prediction?.dominant_emotion ?? "neutral",
+    confidence: subject.prediction?.mean_confidence ?? 0,
+  }));
+
+  const edges = corpus.edges.map((edge) => ({
+    source: edge.source,
+    target: edge.target,
+    similarity: edge.similarity,
+  }));
 
   return (
     <main id="main">
-      <section className="home-hero page-shell" aria-labelledby="work-title">
-        <div className="home-hero__copy">
-          <p className="eyebrow">An archive of uncertain readings / 2026</p>
-          <h1 className="display-title" id="work-title">
-            In Memoriam <em>Anonymi</em>
-          </h1>
-        </div>
-        <div className="home-hero__aside">
-          <p className="lede">
-            A machine tried to read the inner lives of{" "}
-            <strong>{corpus.subjects.length} anonymous people</strong>. What
-            remains is a field of guesses, affinities, and letters addressed to
-            strangers.
-          </p>
-          <p className="home-hero__note">
-            Each light is a participant. Each line is a likeness invented by a
-            model. Enter gently.
-          </p>
-          <a className="text-link" href="#constellation">
-            Descend into the constellation ↓
-          </a>
-        </div>
+      <section className="shell section--flush">
+        <h1 className="tag">
+          Letters to the Thousand · {stats.subjects} anonymous participants ·{" "}
+          {stats.edges} inferred affinities · a classifier that is wrong four
+          times in five
+        </h1>
+        <Field edges={edges} nodes={nodes} />
       </section>
 
-      <section className="metric-row page-shell" aria-label="Archive at a glance">
-        <div className="metric">
-          <span className="metric__value">{corpus.subjects.length}</span>
-          <span className="metric__label">anonymous participants</span>
-        </div>
-        <div className="metric">
-          <span className="metric__value">{corpus.edges.length}</span>
-          <span className="metric__label">algorithmic kinships</span>
-        </div>
-        <div className="metric">
-          <span className="metric__value">{cohorts.length}</span>
-          <span className="metric__label">source cohorts</span>
-        </div>
-        <div className="metric">
-          <span className="metric__value">{lowConfidenceCount}</span>
-          <span className="metric__label">uncertain readings</span>
-        </div>
+      <section className="shell section">
+        <h2 className="head">
+          Every mark
+          <br />
+          is a guess
+        </h2>
+        <p className="lede">
+          These {stats.subjects} people contributed their recordings to open
+          science and were never asked about any of this. A deliberately weak
+          emotion classifier read those recordings, assigned each person a
+          feeling it had no way to know, and then wrote them a letter about it.
+        </p>
+        <p className="lede">
+          The field above draws what the machine actually has. Density is
+          confidence, so the {stats.uncertain} participants it could barely read
+          are nearly all empty space. Texture is the cohort they were filed
+          under. The mark itself is the emotion it settled on. There is no
+          colour, because the model cannot tell these people apart.
+        </p>
       </section>
 
-      <section className="constellation-section" id="constellation">
-        <div className="constellation-heading page-shell">
-          <div>
-            <p className="eyebrow">The field / interactive archive</p>
-            <h2>Kinships, according to a machine</h2>
+      <section className="shell section" aria-labelledby="legend-title">
+        <p className="tag" id="legend-title">
+          How to read a mark
+        </p>
+        <div className="legend">
+          <div className="legend__group">
+            <p className="legend__title">Nine marks, nine predicted emotions</p>
+            <ul className="legend__list">
+              {EMOTIONS.map((emotion) => (
+                <li key={emotion}>
+                  <PortraitTile
+                    cell={14}
+                    cohort="counters"
+                    confidence={1}
+                    emotion={emotion}
+                    grid={1}
+                    title={`${EMOTION_LABELS[emotion]} mark`}
+                  />
+                  {EMOTION_LABELS[emotion]}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p>
-            Move through the field. Hover to identify a light; click to open its
-            letter. Filter by cohort to see one experiment at a time.
-          </p>
+          <div className="legend__group">
+            <p className="legend__title">Four textures, four source datasets</p>
+            <ul className="legend__list">
+              {COHORTS.map((cohort) => (
+                <li key={cohort}>
+                  <PortraitTile
+                    cell={5}
+                    cohort={cohort}
+                    confidence={0.5}
+                    emotion="neutral"
+                    grid={8}
+                    title={`${COHORT_TEXTURES[cohort]} texture`}
+                  />
+                  {COHORT_TEXTURES[cohort]}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <Constellation corpus={constellation} />
       </section>
 
-      <section className="cohort-index page-shell" aria-labelledby="cohort-title">
-        <p className="rule-label" id="cohort-title">
+      <section className="shell section" aria-labelledby="cohorts-title">
+        <p className="tag" id="cohorts-title">
           Four rooms in the archive
         </p>
-        <div className="cohort-grid">
-          {cohorts.map((cohort, index) => {
-            const count = corpus.subjects.filter(
+        <div className="cohorts">
+          {COHORTS.map((cohort) => {
+            const members = corpus.subjects.filter(
               (subject) => subject.cohort === cohort,
-            ).length;
+            );
+            const mean =
+              members.reduce(
+                (sum, subject) => sum + (subject.prediction?.mean_confidence ?? 0),
+                0,
+              ) / Math.max(1, members.length);
             return (
-              <Link className={`cohort-card cohort-card--${cohort}`} href={`/${cohort}`} key={cohort}>
-                <span className="cohort-card__number">0{index + 1}</span>
-                <span className="cohort-card__title">
-                  {COHORT_LABELS[cohort] ?? cohort}
-                </span>
-                <span className="cohort-card__meta">
-                  {count} people · {COHORT_NOTES[cohort]}
-                </span>
-                <span className="cohort-card__arrow" aria-hidden="true">
-                  ↗
+              <Link className="cohort" href={`/${cohort}`} key={cohort}>
+                <PortraitTile
+                  cell={5}
+                  cohort={cohort}
+                  confidence={mean}
+                  emotion="neutral"
+                  grid={8}
+                  title={`${COHORT_TEXTURES[cohort]} texture at ${(mean * 100).toFixed(0)} per cent mean confidence`}
+                />
+                <span>
+                  <span className="cohort__name">
+                    {COHORT_LABELS[cohort] ?? cohort}
+                  </span>
+                  <span className="cohort__meta">
+                    {members.length} people · {COHORT_TASKS[cohort]} · mean
+                    confidence {mean.toFixed(3)}
+                  </span>
                 </span>
               </Link>
             );
@@ -129,25 +151,25 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-coda page-shell">
-        <p className="home-coda__mark" aria-hidden="true">
-          *
+      <section className="shell section">
+        <p className="lede">
+          The map is not a portrait. The confidence score is not a feeling. The
+          letter is an address sent into uncertainty, and none of the{" "}
+          {stats.subjects} people it is addressed to can answer it.
         </p>
-        <blockquote>
-          “The map is not a portrait. The confidence score is not a feeling.
-          The letter is an address sent into uncertainty.”
-        </blockquote>
-        <div className="home-coda__links">
-          <Link className="text-link" href="/the-model">
-            Read the model&apos;s confession
+        <p className="tag tag--spaced">
+          <Link className="link" href="/the-model">
+            The model&apos;s confession
+          </Link>{" "}
+          ·{" "}
+          <Link className="link" href="/uncertain">
+            The {stats.uncertain} it could barely read
+          </Link>{" "}
+          ·{" "}
+          <Link className="link" href="/about">
+            Method, ethics and withdrawal
           </Link>
-          <Link className="text-link" href="/uncertain">
-            Visit the least certain
-          </Link>
-          <Link className="text-link" href="/about">
-            Method, ethics &amp; withdrawal
-          </Link>
-        </div>
+        </p>
       </section>
     </main>
   );

@@ -6,18 +6,18 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "In Memoriam Anonymi",
-    template: "%s — In Memoriam Anonymi",
+    default: "Letters to the Thousand",
+    template: "%s — Letters to the Thousand",
   },
   description:
-    "A constellation of 265 anonymous participants and the limits of machine interpretation.",
+    "265 anonymous participants in open EEG datasets, drawn at one bit, and the unreviewed letters a weak classifier addressed to them.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <a className="skip-link" href="#main">
+        <a className="skip" href="#main">
           Skip to the work
         </a>
         <SiteHeader />
