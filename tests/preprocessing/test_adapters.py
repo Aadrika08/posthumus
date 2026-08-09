@@ -115,8 +115,16 @@ def test_listeners_channel_normalization_orders_target(listeners_raw):
     assert target_units == {channel: "µV" for channel in TARGET_CHANNELS}
 
 
+FACED_ARCHIVE = Path("pipeline/data/raw/faced/Data.zip")
+requires_faced = pytest.mark.skipif(
+    not FACED_ARCHIVE.exists(),
+    reason="ignored FACED archive is unavailable",
+)
+
+
+@requires_faced
 def test_faced_discovery_returns_subject_bdfs_inside_zip():
-    paths = FacedAdapter().discover(Path("pipeline/data/raw/faced"))
+    paths = FacedAdapter().discover(FACED_ARCHIVE.parent)
 
     assert len(paths) == 123
     assert paths[0].as_posix() == "Data/sub000/data.bdf"
