@@ -1,4 +1,4 @@
-# Letters to the Thousand
+# Posthumous
 
 *A project manual.*
 
@@ -33,7 +33,7 @@ For half a century, neuroscientists have asked strangers to sit in rooms and hav
 
 We now have machine-learning models that claim to read emotion from those signals. The models are wrong, often. They are also unfailingly confident. Trained on a few dozen students watching short films, they will tell you that a stranger sleeping in the Netherlands in 1989 felt grief at 03:47. They will say it without hedging.
 
-*Letters to the Thousand* takes that algorithmic overconfidence and treats it as a séance. We run modern emotion classifiers across every available participant in a chosen archive of open EEG datasets, and for each subject we generate a one-page letter that uses only what we actually know — the dataset, the year, the task they were given, the duration of their recording, the predicted emotion the model assigned, and the confidence with which it lied. The letters do not invent biography. They do not give the strangers names. They address them by the only identifier history left behind: *Subject 037. Participant 023. S-014.*
+*Posthumous* takes that algorithmic overconfidence and treats it as a séance. We run modern emotion classifiers across every available participant in a chosen archive of open EEG datasets, and for each subject we generate a one-page letter that uses only what we actually know — the dataset, the year, the task they were given, the duration of their recording, the predicted emotion the model assigned, and the confidence with which it lied. The letters do not invent biography. They do not give the strangers names. They address them by the only identifier history left behind: *Subject 037. Participant 023. S-014.*
 
 What emerges is not science. It is an inverted memorial — a way of dignifying anonymous human data by pointing at exactly what was done to it, including by us. The project is honest precisely because it admits its own ghosts.
 
@@ -43,9 +43,9 @@ What emerges is not science. It is an inverted memorial — a way of dignifying 
 
 This work sits at the intersection of four traditions worth naming explicitly:
 
-The literary-archival: Edgar Lee Masters's *Spoon River Anthology* gave a one-page voice to each gravestone in a fictional cemetery. W.G. Sebald built whole novels around anonymous archival photographs. Christian Boltanski piled thousands of strangers' photographs into installations that became elegies through accumulation. *Letters to the Thousand* is their grandchild in code.
+The literary-archival: Edgar Lee Masters's *Spoon River Anthology* gave a one-page voice to each gravestone in a fictional cemetery. W.G. Sebald built whole novels around anonymous archival photographs. Christian Boltanski piled thousands of strangers' photographs into installations that became elegies through accumulation. *Posthumous* is their grandchild in code.
 
-The brain-art lineage: Refik Anadol turned EEG into data sculptures (*Melting Memories*). Lisa Park used brainwave sensors to vibrate water in *Eunoia*, organizing her work around Spinoza's 48 categories of emotion. Luciana Haill has spent two decades making EEG into surrealist material. *Letters to the Thousand* differs by working entirely from data the artist did not collect — the subjects are not present, never were, never will be.
+The brain-art lineage: Refik Anadol turned EEG into data sculptures (*Melting Memories*). Lisa Park used brainwave sensors to vibrate water in *Eunoia*, organizing her work around Spinoza's 48 categories of emotion. Luciana Haill has spent two decades making EEG into surrealist material. *Posthumous* differs by working entirely from data the artist did not collect — the subjects are not present, never were, never will be.
 
 The ethics-of-data tradition: artists like Mimi Onuoha (*The Library of Missing Datasets*) and Stephanie Dinkins have made the politics of data visible. This project asks: what does it mean to inherit a stranger's brainwaves from an open repository? What do we owe them?
 
@@ -296,7 +296,7 @@ available below the graph for every visitor.
 Routes that ship in v0.5 / v0.7:
 
 ```
-letters-to-the-thousand.org/
+posthumous.org/
   /                              ← the constellation (v0.5: react-force-graph-2d)
   /the-model                     ← public model card (v0.5; the project's confession)
   /about                         ← method, ethics, limits, opt-out (v0.7)

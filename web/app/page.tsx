@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <main className="field-page" id="main">
       <h1 className="visually-hidden">
-        Letters to the Thousand — {points.length} anonymous participants, drawn
+        Posthumous — {points.length} anonymous participants, drawn
         as a landscape of the model&apos;s own uncertainty
       </h1>
       <Terrain links={links} points={points} />

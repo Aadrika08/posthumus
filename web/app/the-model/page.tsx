@@ -134,9 +134,8 @@ export default function TheModelPage() {
         <p className="tag">The project&apos;s confession · model card</p>
         <h1 className="head head--sm">The machine that tried to read them</h1>
         <p className="lede">
-          Every letter is downstream of this model. Its training data,
-          evaluation, limits and failures belong beside the work, not hidden
-          behind it.
+          Every letter is downstream of this model. The full card is reproduced
+          below, unedited, from the same document the repository ships.
         </p>
       </section>
 
@@ -157,16 +156,22 @@ export default function TheModelPage() {
           </span>
           <span className="meter__value">{CHANCE.toFixed(3)}</span>
         </p>
+        {/* The one thing the rendered document cannot do: show the margin at a
+            glance. Counted out in dots rather than plotted, so the reader can
+            check it rather than trust it. The card carries the numbers. */}
         <p className="tag tag--spaced">
-          Nine classes. Twenty correct guesses in a hundred, against eleven from
-          pure chance. The margin is real and it is very small.
+          One dot per guess in a hundred, over nine classes.
         </p>
       </section>
 
+      {/* Both documents title themselves with their own heading, so neither a
+          label above them nor an aria-label is added — either would announce
+          the same words twice before the content that carries them. */}
       <section className="section prose">
-        <p className="tag">Model card</p>
         <div dangerouslySetInnerHTML={{ __html: renderMarkdown(modelCard) }} />
-        <p className="tag tag--spaced">Kinship edge policy</p>
+      </section>
+
+      <section className="section prose">
         <div dangerouslySetInnerHTML={{ __html: renderMarkdown(edgePolicy) }} />
       </section>
     </main>

@@ -31,13 +31,16 @@ export default function UncertainPage() {
         <h1 className="head head--coarse">The ones it could barely read</h1>
         <p className="lede">
           This is not an exception the archive tucks away. It is {share} per
-          cent of everyone here. A model that is right about one guess in five
-          spends most of its time in this list, and every letter downstream of
-          it was written from a reading this thin.
+          cent of everyone here — the ordinary case, not the edge case. Every
+          letter downstream of these readings was written from one this thin.
         </p>
         <p className="lede">
           Ordered from the quietest guess upward. The rows fade because the
-          confidence does.
+          confidence does. What the number means, and why it is this low, is on{" "}
+          <Link className="link" href="/the-model">
+            the model
+          </Link>
+          .
         </p>
       </section>
 

@@ -1,1 +1,1 @@
-"""Letters to the Thousand — EEG pipeline + corpus tooling."""
+"""Posthumous — EEG pipeline + corpus tooling."""

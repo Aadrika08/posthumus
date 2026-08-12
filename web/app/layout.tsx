@@ -6,8 +6,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Letters to the Thousand",
-    template: "%s — Letters to the Thousand",
+    default: "Posthumous",
+    template: "%s — Posthumous",
   },
   description:
     "265 anonymous participants in open EEG datasets, drawn at one bit, and the unreviewed letters a weak classifier addressed to them.",

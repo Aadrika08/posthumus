@@ -91,7 +91,7 @@ export default function AboutPage() {
       <section className="section prose">
         <h2>What this is</h2>
         <p>
-          Letters to the Thousand applies a machine-learning emotion classifier,
+          Posthumous applies a machine-learning emotion classifier,
           trained on one small university EEG study, to anonymous recordings
           from four open datasets. Its predictions become a field of marks and
           one letter per participant. The work is honest only when it admits

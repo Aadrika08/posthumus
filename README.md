@@ -1,4 +1,4 @@
-# Letters to the Thousand
+# Posthumous
 
 A digital archive of letters written to anonymous participants in open EEG
 datasets, by a machine that cannot know them.

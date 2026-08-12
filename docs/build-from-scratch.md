@@ -1,4 +1,4 @@
-# Building *Letters to the Thousand* from scratch
+# Building *Posthumous* from scratch
 
 A knowledge-transfer document. It assumes you have the repository and nothing
 else: no datasets, no model bundle, no corpus, no intuition about why any of the

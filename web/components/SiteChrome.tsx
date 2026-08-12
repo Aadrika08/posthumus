@@ -26,7 +26,7 @@ export function SiteHeader() {
     <header className="shell">
       <div className="rail">
         <Link className="rail__id" href="/">
-          Letters to the Thousand
+          Posthumous
         </Link>
         <span className="rail__meta">
           <span>

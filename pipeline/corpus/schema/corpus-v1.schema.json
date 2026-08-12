@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "letters-to-the-thousand/corpus-v1",
+  "$id": "posthumous/corpus-v1",
   "type": "object",
   "required": ["schema_version", "subjects", "edges"],
   "additionalProperties": false,
