@@ -1,9 +1,10 @@
+import csv
 import json
 
 import pytest
 
 from letters.inputs import build_input_packet, sha256_text
-from pipeline.corpus.letters import build_preview
+from pipeline.corpus.letters import build_preview, write_review_queue
 from pipeline.corpus.validator import SCHEMA_VERSION, validate_semantics
 
 
@@ -176,3 +177,77 @@ def test_preview_merge_marks_shared_twelve_word_span_for_review(tmp_path):
         for subject in preview["subjects"]
     )
     assert all(row["qc_status"] == "needs-human" for row in queue)
+
+
+def _queue_rows(path):
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def test_regenerating_the_queue_preserves_recorded_review(tmp_path):
+    """Human review survives a rerun. It is the one thing a rerun cannot redo."""
+    queue_path = tmp_path / "queue.csv"
+    rows = [
+        {
+            "corpus_id": "lonely/sub-01",
+            "cohort": "lonely",
+            "subject_id": "sub-01",
+            "text_sha256": "a" * 64,
+            "qc_status": "pass",
+            "review_status": "unreviewed",
+            "primary_reviewer": "",
+            "secondary_reviewer": "",
+            "second_read_required": True,
+        }
+    ]
+    write_review_queue([dict(row) for row in rows], queue_path)
+
+    # A reviewer records their read directly in the queue.
+    recorded = _queue_rows(queue_path)
+    recorded[0]["review_status"] = "primary-reviewed"
+    recorded[0]["primary_reviewer"] = "a reviewer"
+    with queue_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(recorded[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(recorded)
+
+    # Merging again must not silently erase that.
+    write_review_queue([dict(row) for row in rows], queue_path)
+    after = _queue_rows(queue_path)
+    assert after[0]["review_status"] == "primary-reviewed"
+    assert after[0]["primary_reviewer"] == "a reviewer"
+    assert after[0]["qc_status"] == "pass"
+
+
+def test_regenerating_the_queue_resets_review_when_the_text_changed(tmp_path):
+    """An edited draft is a different draft, so its approval does not carry."""
+    queue_path = tmp_path / "queue.csv"
+    base = {
+        "corpus_id": "lonely/sub-01",
+        "cohort": "lonely",
+        "subject_id": "sub-01",
+        "text_sha256": "a" * 64,
+        "qc_status": "pass",
+        "review_status": "reviewed",
+        "primary_reviewer": "a reviewer",
+        "secondary_reviewer": "another reviewer",
+        "second_read_required": True,
+    }
+    write_review_queue([dict(base)], queue_path)
+
+    # What a real regeneration supplies: same subject, new text hash, and the
+    # unreviewed defaults that build_preview always emits.
+    regenerated = dict(
+        base,
+        text_sha256="b" * 64,
+        review_status="unreviewed",
+        primary_reviewer="",
+        secondary_reviewer="",
+    )
+    write_review_queue([regenerated], queue_path)
+
+    after = _queue_rows(queue_path)
+    assert after[0]["text_sha256"] == "b" * 64
+    assert after[0]["review_status"] == "unreviewed"
+    assert after[0]["primary_reviewer"] == ""
+    assert after[0]["secondary_reviewer"] == ""

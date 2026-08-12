@@ -227,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--model-card",
         type=Path,
-        default=Path("docs/releases/v0.3.0-model-card.md"),
+        default=Path("pipeline/artifacts/model-card-generated.md"),
     )
     parser.add_argument(
         "--bundle-dir",
@@ -237,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--manifest",
         type=Path,
-        default=Path("docs/releases/v0.3.0-model-bundle-manifest.json"),
+        default=Path("pipeline/artifacts/model-bundle-manifest.json"),
     )
     args = parser.parse_args(argv)
     return train_and_report(

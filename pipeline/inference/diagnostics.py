@@ -123,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("docs/releases/v0.4.0-domain-diagnostics.json"),
+        default=Path("pipeline/artifacts/domain-diagnostics.json"),
     )
     args = parser.parse_args(argv)
 

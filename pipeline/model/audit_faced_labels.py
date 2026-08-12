@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("docs/releases/v0.3.0-label-audit.md"),
+        default=Path("pipeline/artifacts/label-audit.md"),
     )
     args = parser.parse_args(argv)
     result = run_label_audit(args.raw_root, args.code_zip, args.output)

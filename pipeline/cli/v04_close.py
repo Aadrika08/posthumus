@@ -181,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
             "min_kin": args.min_kin,
             "max_kin": args.max_kin,
             "edge_id_format": "{low}--{high}",
-            "reference": "docs/releases/v0.4.0-edge-policy.md",
+            "reference": "docs/edge-policy.md",
         }
 
     close_report = CloseReport(

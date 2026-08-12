@@ -1,7 +1,7 @@
 """v0.5 constellation edges and per-subject kin lists.
 
 Implements the deterministic edge policy recorded in
-``docs/releases/v0.4.0-edge-policy.md``: cosine similarity on the locked
+``docs/edge-policy.md``: cosine similarity on the locked
 nine-dimensional distribution, ``threshold >= 0.85``, at most five kin
 per subject, ``edge_id = "{low}--{high}"`` from lexically sorted global
 corpus IDs, no self-edges, all-zero / fully uniform subjects skipped with
