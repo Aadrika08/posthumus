@@ -28,17 +28,28 @@ async function expectNoSeriousAxeViolations(page: Page) {
   expect(serious, JSON.stringify(serious, null, 2)).toEqual([]);
 }
 
-test("reduced-motion visitors get a static keyboard navigator", async ({
+// Reduced motion drops the loop, the damping and the drift — not the picture.
+// A still landscape is not motion, so the canvas stays and the participant
+// index comes on screen instead of waiting behind a Tab press.
+test("reduced-motion visitors get a still field and a visible index", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page.waitForTimeout(1500);
 
-  await expect(page.getByText("Motion is reduced.")).toBeVisible();
-  await expect(
-    page.getByText(/Browse all 265 participants by keyboard/).first(),
-  ).toBeVisible();
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator("canvas")).toHaveCount(1);
+
+  const index = page.getByRole("navigation", { name: /All 265 participants/ });
+  await expect(index).toBeVisible();
+  await expect(index.getByRole("link")).toHaveCount(265);
+
+  // Nothing may be animating: two samples a beat apart must be identical.
+  const first = await page.locator("canvas").screenshot();
+  await page.waitForTimeout(600);
+  const second = await page.locator("canvas").screenshot();
+  expect(Buffer.compare(first, second)).toBe(0);
+
   await expectNoSeriousAxeViolations(page);
 });
 
@@ -52,70 +63,143 @@ test("about page exposes the takedown contact", async ({ page }) => {
   await expectNoSeriousAxeViolations(page);
 });
 
-test("the field fills its frame and filters the live population", async ({
+test("the field fills the viewport and carries one visible link", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
+  await page.waitForTimeout(1500);
 
-  const frame = page.locator(".field");
-  const canvas = frame.locator("canvas");
+  const canvas = page.locator(".field canvas");
   await expect(canvas).toBeVisible();
 
-  // The canvas must track the frame exactly; a drifting canvas was the
-  // regression that motivated this check in the first place.
-  const [frameBox, canvasBox] = await Promise.all([
-    frame.boundingBox(),
-    canvas.boundingBox(),
-  ]);
-  expect(frameBox).not.toBeNull();
-  expect(canvasBox).not.toBeNull();
-  expect(Math.abs((frameBox?.width ?? 0) - (canvasBox?.width ?? 0))).toBeLessThan(
-    3,
+  // Edge to edge. A canvas that drifts off its frame was the regression that
+  // motivated this check in the first place; now the frame is the viewport.
+  const box = await canvas.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box).not.toBeNull();
+  expect(Math.abs((box?.width ?? 0) - (viewport?.width ?? 0))).toBeLessThan(3);
+  expect(Math.abs((box?.height ?? 0) - (viewport?.height ?? 0))).toBeLessThan(3);
+
+  // The archive panel is the only chrome the field is allowed: no header, no
+  // footer, no filter toggles, no stats bar.
+  await expect(page.locator("header")).toHaveCount(0);
+  await expect(page.locator("footer")).toHaveCount(0);
+  await expect(page.getByRole("button")).toHaveCount(0);
+
+  const chrome = page.getByRole("navigation", { name: "The archive" });
+  await expect(chrome.getByRole("link", { name: "About" })).toHaveAttribute(
+    "href",
+    "/about/",
   );
-  expect(
-    Math.abs((frameBox?.height ?? 0) - (canvasBox?.height ?? 0)),
-  ).toBeLessThan(3);
+  await expect(chrome.getByRole("link", { name: "The model" })).toHaveAttribute(
+    "href",
+    "/the-model/",
+  );
+  await expect(
+    chrome.getByRole("link", { name: "The uncertain" }),
+  ).toHaveAttribute("href", "/uncertain/");
+  await expect(chrome.getByRole("link", { name: "A stranger" })).toHaveAttribute(
+    "href",
+    "/random/",
+  );
+  await expect(
+    chrome.getByRole("link", { name: "hello@aadrikas.space" }),
+  ).toHaveAttribute("href", "mailto:hello@aadrikas.space");
 
-  await page.getByRole("button", { name: "counters", exact: true }).click();
-  await expect(frame.getByText(/36 marks/i)).toBeVisible();
-
-  // 245 of 265 sit below the threshold, so the filter is nearly the whole
-  // corpus. If that ever stops being true the copy has to change with it.
-  await page.getByRole("button", { name: "All", exact: true }).click();
-  await page.getByRole("button", { name: "Under 0.35" }).click();
-  await expect(frame.getByText(/245 marks/i)).toBeVisible();
-
-  await page.getByRole("button", { name: "Under 0.35" }).click();
-  await expect(frame.getByText(/265 marks/i)).toBeVisible();
   await expectNoSeriousAxeViolations(page);
 });
 
-test("the field opens a letter when a mark is clicked", async ({ page }) => {
+// The whole point of the panel: it belongs to the camera, not to the corner.
+test("the archive panel resolves as the camera pulls back", async ({ page }) => {
+  // Two WebGL scenes rendering under software GL on the same machine, so the
+  // damping settles slower here than it does in isolation.
+  test.setTimeout(60_000);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
 
-  // Narrow to the smallest cohort, then sweep a coarse lattice until a click
-  // lands on a mark. Marks sit on a phyllotaxis spiral, so no single point is
-  // guaranteed to be over one — but 21 of them in a fitted frame means the
-  // sweep finds one quickly, and a miss is a genuine hit-testing failure.
-  await page.getByRole("button", { name: "listeners", exact: true }).click();
-  const box = await page.locator(".field canvas").boundingBox();
-  expect(box).not.toBeNull();
+  const chrome = page.locator(".field-chrome");
+  const opacity = () =>
+    chrome.evaluate((node) => Number(getComputedStyle(node).opacity));
 
-  const STEPS = 12;
-  for (let row = 1; row < STEPS && page.url().endsWith("/"); row += 1) {
-    for (let column = 1; column < STEPS; column += 1) {
-      await page.mouse.click(
-        (box?.x ?? 0) + ((box?.width ?? 0) * column) / STEPS,
-        (box?.y ?? 0) + ((box?.height ?? 0) * row) / STEPS,
-      );
-      if (!page.url().endsWith("/")) break;
+  // Faint but present on arrival, so there is always a visible way out.
+  await expect.poll(opacity, { timeout: 15_000 }).toBeGreaterThan(0.15);
+  const onLoad = await opacity();
+  expect(onLoad).toBeLessThan(0.8);
+
+  // Centre of whatever viewport this project uses — a hardcoded point lands
+  // outside the frame on the phone and the wheel never reaches the canvas.
+  const size = page.viewportSize()!;
+  await page.mouse.move(size.width / 2, size.height / 2);
+  for (let i = 0; i < 20; i += 1) await page.mouse.wheel(0, 240);
+  await expect.poll(opacity, { timeout: 15_000 }).toBeGreaterThan(0.9);
+
+  for (let i = 0; i < 40; i += 1) await page.mouse.wheel(0, -240);
+  await expect.poll(opacity, { timeout: 15_000 }).toBeLessThan(0.05);
+
+  // Even fully dissolved it stays on the keyboard path out of the field.
+  await chrome.getByRole("link", { name: "About" }).focus();
+  await expect.poll(opacity, { timeout: 5_000 }).toBeGreaterThan(0.9);
+});
+
+test("the field neither scrolls nor grows a second screen", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForTimeout(1200);
+  const overflow = await page.evaluate(() => ({
+    x: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    y: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+  }));
+  expect(overflow).toEqual({ x: 0, y: 0 });
+});
+
+test("hovering a participant reads them out, and clicking opens the letter", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator(".field canvas")).toBeVisible();
+  await page.waitForTimeout(1500);
+
+  const size = page.viewportSize()!;
+  const readout = page.locator(".field__read");
+
+  // Participants are meant to be hard to find by eye, so sweep a lattice until
+  // one resolves. A sweep that finds nobody is a hit-testing failure. Kept
+  // coarse deliberately: every probe is a round trip, and with a 22px hit
+  // radius around 265 marks a hit lands within the first handful.
+  let hit: { x: number; y: number } | null = null;
+  for (let row = 2; row < 14 && !hit; row += 1) {
+    for (let column = 2; column < 18; column += 1) {
+      const x = (size.width * column) / 19;
+      const y = (size.height * row) / 15;
+      await page.mouse.move(x, y);
+      if (await readout.count()) {
+        hit = { x, y };
+        break;
+      }
     }
   }
+  expect(hit, "no participant was hoverable anywhere in the frame").not.toBeNull();
 
-  await expect(page).toHaveURL(/\/listeners\/[^/]+\/?$/);
+  // Minimal, and made of real fields: id, emotion, confidence, cohort.
+  await expect(readout).toContainText(/confidence \d\.\d{3}/i);
+
+  // It must leave the moment the pointer does.
+  await page.mouse.move(2, 2);
+  await expect(readout).toHaveCount(0);
+
+  await page.mouse.move(hit!.x, hit!.y);
+  await page.mouse.click(hit!.x, hit!.y);
+  await expect(page).toHaveURL(
+    /\/(counters|imaginers|listeners|lonely)\/[^/]+\/?$/,
+  );
   await expect(page.getByRole("region", { name: "Letter" })).toBeVisible();
+
+  // And back returns to the field, not to a blank page.
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".field canvas")).toBeVisible();
 });
 
 test("mobile letter layout has no horizontal overflow", async ({ page }) => {
@@ -128,9 +212,8 @@ test("mobile letter layout has no horizontal overflow", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Letter" })).toBeVisible();
 });
 
-// The field carries overlaid chrome that is easy to let run past the frame,
-// so the home page needs its own overflow guard, not just the letter page.
-for (const route of ["/", "/uncertain/", "/counters/"]) {
+// Long index pages are easy to let run past the frame on a phone.
+for (const route of ["/uncertain/", "/counters/"]) {
   test(`${route} does not scroll sideways`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(route);
