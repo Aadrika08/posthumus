@@ -326,134 +326,266 @@ body {
   margin: 0 0 var(--c1);
 }
 
+
 /* ---------------------------------------------------------------- the field */
 
+/* The home page is the field and nothing else: exactly one viewport, no
+   document scroll in either axis, no chrome. Fixed rather than 100dvh alone
+   so a mobile URL bar collapsing cannot expose a seam of page underneath. */
+.field-page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--void);
+}
+
 .field {
-  position: relative;
-  width: 100%;
-  max-width: min(72vh, 100%);
-  margin-inline: auto;
-  aspect-ratio: 1;
-  border: 1px solid var(--ink-12);
+  position: absolute;
+  inset: 0;
 }
 
 .field__canvas {
   display: block;
   width: 100%;
   height: 100%;
-  cursor: grab;
+  /* The field is navigated, not scrolled. */
   touch-action: none;
 }
-.field__canvas:active {
-  cursor: grabbing;
-}
 
-.field__bar {
-  position: absolute;
+/* The readout is a label, not a card: no border, no panel, no paragraph. */
+.field__read {
+  position: fixed;
   z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--c1);
-  align-items: center;
+  display: grid;
+  margin: 0;
+  gap: 1px;
+  color: var(--ink-60);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
   pointer-events: none;
 }
-.field__bar > * {
+/* Opaque behind the glyphs only. Not a card and not a panel — the same trick
+   the rest of the archive uses to keep small type legible over a mark. */
+.field__read span {
+  padding: 1px 5px;
+  background: var(--void);
+  width: fit-content;
+}
+.field__read span:first-child {
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* The way out of the field.
+
+   Tied to the camera rather than pinned: --field-reveal is written every frame
+   by Terrain from the distance to the target, so pulling back resolves the
+   panel and pushing in dissolves it. The fallback covers the first paint,
+   before a frame has landed, and the case where the script never runs. */
+.field-chrome {
+  position: fixed;
+  z-index: 4;
+  right: 0;
+  bottom: var(--c5);
+  left: 0;
+  display: grid;
+  gap: var(--c2);
+  justify-items: center;
+  opacity: var(--field-reveal, 0.37);
+  /* The links take their own pointer events back only once the panel is
+     legible enough to aim at — see [data-field-chrome]. */
+  pointer-events: none;
+}
+
+/* Focus always resolves it. Tabbing to a link you cannot see would otherwise
+   be the whole keyboard path out of the field. Beats the rule above on
+   specificity, so no !important is needed. */
+.field-chrome:focus-within {
+  opacity: 1;
+}
+
+/* No WebGL means no camera to read a distance from, so the panel cannot
+   depend on one — including for its pointer events, since the frame loop that
+   would normally raise the [data-field-chrome] flag never runs at all. */
+[data-field-fallback="yes"] .field-chrome {
+  /* With no field there is nothing to float over, and staying fixed would
+     park the panel on top of the participant index and swallow its clicks. */
+  position: static;
+  padding: var(--c5) var(--c2) var(--c3);
+  opacity: 1;
+}
+
+[data-field-chrome="on"] .field-chrome a,
+[data-field-fallback="yes"] .field-chrome a,
+.field-chrome:focus-within a {
   pointer-events: auto;
 }
 
-.field__bar--top {
+/* Departure Mono is a bitmap face, so it wants whole pixels and room to
+   breathe. Set larger and looser than the 11px uppercase used elsewhere for
+   instrument chrome: at the far end of the zoom this is a title card, not a
+   readout. */
+.field-chrome__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--c2) var(--c5);
+  justify-content: center;
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+.field-chrome__links a {
+  color: var(--ink-60);
+  text-decoration: none;
+}
+.field-chrome__links a:hover,
+.field-chrome__links a:focus-visible {
+  color: var(--ink);
+}
+
+.field-chrome__credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--c1) var(--c2);
+  justify-content: center;
+  margin: 0;
+  color: var(--ink-30);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.field-chrome__credit a {
+  color: inherit;
+  text-decoration: none;
+}
+.field-chrome__credit a:hover,
+.field-chrome__credit a:focus-visible {
+  color: var(--ink);
+}
+
+@media (max-width: 620px) {
+  .field-chrome {
+    bottom: var(--c3);
+    gap: var(--c1);
+    padding-inline: var(--c2);
+  }
+  .field-chrome__links {
+    gap: var(--c1) var(--c3);
+    font-size: 13px;
+  }
+}
+
+/* Clipped out of the picture, but present for assistive technology and for
+   the keyboard. Focusing anything inside brings the whole index back. */
+.field-index {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.field-index:focus-within {
+  width: min(100%, 640px);
+  max-height: 100dvh;
+  height: auto;
+  padding: var(--c2);
+  overflow-y: auto;
+  border-right: 1px solid var(--ink-30);
+  background: var(--void);
+  clip-path: none;
+  white-space: normal;
+}
+
+.field-index__lead {
+  max-width: 52ch;
+  margin: 0 0 var(--c2);
+  color: var(--ink-60);
+}
+
+.field-index__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--c1);
+  margin: 0 0 var(--c2);
+  padding: 0;
+  list-style: none;
+}
+.field-index__list a {
+  display: inline-block;
+  padding: 2px 4px;
+  color: var(--ink-60);
+  text-decoration: none;
+}
+.field-index__list a:hover,
+.field-index__list a:focus-visible {
+  background: var(--ink);
+  color: var(--void);
+}
+
+/* No WebGL context: the landscape is gone, so the index is all there is. */
+.field__absent {
+  position: absolute;
   top: var(--c2);
   right: var(--c2);
-  left: var(--c2);
-  justify-content: space-between;
-}
-
-.field__bar--bottom {
-  right: var(--c2);
-  bottom: var(--c2);
-  left: var(--c2);
-  justify-content: space-between;
-}
-
-.field__focus {
-  position: absolute;
-  z-index: 3;
-  top: var(--c5);
-  right: var(--c2);
-  max-width: 40ch;
+  max-width: 44ch;
   margin: 0;
   color: var(--ink-60);
   font-size: 11px;
   letter-spacing: 0.1em;
   text-align: right;
   text-transform: uppercase;
-  pointer-events: none;
-}
-.field__focus strong {
-  display: block;
-  color: var(--ink);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: none;
 }
 
-/* Wraps rather than pushing the page sideways: this sits inside a frame that
-   is only as wide as the viewport on a phone. */
-.field__count {
-  max-width: 100%;
-  padding: 4px var(--c1);
-  background: var(--void);
-  color: var(--ink-60);
+[data-field-fallback="yes"] .field-index {
+  /* In flow, not floating: with no canvas this page is an ordinary document,
+     and an out-of-flow index lands on top of the chrome below it. */
+  position: static;
+  width: min(100%, 640px);
+  height: auto;
+  max-height: none;
+  padding: var(--c2);
+  overflow: visible;
+  border: 0;
+  clip-path: none;
+  white-space: normal;
+}
+[data-field-fallback="yes"] .field-page {
+  position: static;
+  overflow: visible;
+}
+[data-field-fallback="yes"] .field {
+  position: relative;
+  min-height: var(--c21);
 }
 
-.field__loading {
-  display: grid;
-  height: 100%;
-  margin: 0;
-  padding: var(--c5);
-  place-content: center;
-  color: var(--ink-60);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-align: center;
-  text-transform: uppercase;
+/* Reduced motion: the still field is fine, but discovery-by-hover is not, so
+   the index is on the page from the start rather than hidden behind a Tab. */
+@media (prefers-reduced-motion: reduce) {
+  .field-index {
+    width: min(100%, 420px);
+    height: auto;
+    max-height: 100dvh;
+    padding: var(--c2);
+    overflow-y: auto;
+    background: color-mix(in srgb, var(--void) 88%, transparent);
+    clip-path: none;
+    white-space: normal;
+  }
 }
 
-.field__still {
-  max-width: 46ch;
-  margin-inline: auto;
-  line-height: 2;
-}
-
-/* Emphasis is inversion: an active filter is a print negative. */
-/* Opaque, so a control never sits half-legible on top of a participant. */
-.toggle {
-  padding: 5px var(--c1);
-  border: 1px solid var(--ink-30);
-  background: var(--void);
-  color: var(--ink-60);
-  font: inherit;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.toggle:hover {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-.toggle--on {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--void);
-}
-
-.toggles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--c1);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ------------------------------------------------------------------- tiles */
@@ -916,46 +1048,6 @@ body {
   content: "";
 }
 
-/* -------------------------------------------------------------- navigator */
-
-.navigator {
-  border-top: 1px solid var(--ink-12);
-}
-.navigator > summary {
-  padding: var(--c2) 0;
-  color: var(--ink-60);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.navigator__group {
-  margin-bottom: var(--c5);
-}
-
-.navigator__list {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  flex-wrap: wrap;
-  gap: 2px;
-  list-style: none;
-}
-.navigator__list a {
-  display: block;
-  padding: 3px var(--c1);
-  border: 1px solid var(--ink-12);
-  color: var(--ink-60);
-  font-size: 11px;
-  text-decoration: none;
-}
-.navigator__list a:hover,
-.navigator__list a:focus-visible {
-  background: var(--ink);
-  color: var(--void);
-  outline: none;
-}
 
 /* ------------------------------------------------------------------ solo */
 

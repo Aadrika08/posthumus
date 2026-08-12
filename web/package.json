@@ -13,13 +13,15 @@
   "dependencies": {
     "next": "^16.2.12",
     "react": "^19",
-    "react-dom": "^19"
+    "react-dom": "^19",
+    "three": "^0.185.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "^1.62.0",
     "@types/node": "^24",
     "@types/react": "^19",
+    "@types/three": "^0.185.4",
     "typescript": "^5"
   },
   "overrides": {

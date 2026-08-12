@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { corpusStats } from "@/lib/corpus";
 
@@ -7,8 +10,17 @@ import { corpusStats } from "@/lib/corpus";
 const ACCURACY = "0.198";
 const CHANCE = "0.111";
 
+// The field is the whole viewport and carries exactly one link. Every other
+// page keeps its header, its nav and its disclosure footer.
+function isField(pathname: string): boolean {
+  return pathname === "/" || pathname === "";
+}
+
 export function SiteHeader() {
+  const pathname = usePathname();
   const stats = corpusStats();
+
+  if (isField(pathname)) return null;
 
   return (
     <header className="shell">
@@ -48,6 +60,10 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const pathname = usePathname();
+
+  if (isField(pathname)) return null;
+
   return (
     <footer className="shell">
       <div className="foot">
