@@ -249,18 +249,21 @@ for (const route of INDEX_ROUTES) {
 }
 
 for (const route of REPRESENTATIVE_ROUTES) {
-  test(`${route} discloses generated and unreviewed status`, async ({
+  test(`${route} discloses that a machine wrote it and a human read it`, async ({
     page,
   }) => {
     await page.goto(route);
 
     await expect(
-      page.getByText("Private preview — generated, unreviewed AI draft."),
+      page.getByText(/Generated AI draft, read and approved by a human/),
     ).toBeVisible();
     await expect(page.getByText(/not participant testimony/).first()).toBeVisible();
-    const disclosure = page.getByRole("region", {
-      name: "Private preview disclosure",
-    });
+
+    // "unreviewed" was true of every page until a human read all 265. It is
+    // now false, so it must not survive anywhere.
+    await expect(page.getByText(/unreviewed/i)).toHaveCount(0);
+
+    const disclosure = page.getByRole("region", { name: "Draft disclosure" });
     await expect(
       disclosure.getByRole("link", { name: "hello@aadrikas.space" }),
     ).toHaveAttribute("href", "mailto:hello@aadrikas.space");
@@ -270,3 +273,26 @@ for (const route of REPRESENTATIVE_ROUTES) {
     await expectNoSeriousAxeViolations(page);
   });
 }
+
+// The 22 drafts carrying an automated finding are reviewed but not cleared.
+// A page must never assert both states.
+test("a flagged draft is reviewed without claiming to be cleared", async ({
+  page,
+}) => {
+  await page.goto("/lonely/sub-42/");
+  await expect(page.getByText("Held for editorial repair")).toBeVisible();
+  await expect(
+    page.getByText(/not cleared for publication as written/),
+  ).toBeVisible();
+});
+
+test("a clean draft claims clearance without claiming testimony", async ({
+  page,
+}) => {
+  await page.goto("/counters/Subject00/");
+  await expect(page.getByText("Held for editorial repair")).toHaveCount(0);
+  await expect(
+    page.getByText(/not cleared for publication as written/),
+  ).toHaveCount(0);
+  await expect(page.getByText(/not participant testimony/).first()).toBeVisible();
+});

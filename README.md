@@ -12,9 +12,11 @@ addressed to a subject ID that cannot answer, and a landscape you can explore.
 The classifier scores **0.198 accuracy against a nine-class chance baseline of
 0.111**. That is not a defect being worked around. It is the subject.
 
-> **Private preview.** All 265 letters are generated, unreviewed AI drafts. They
-> are not participant testimony and are not publication-ready. No human curation
-> has happened. Takedown and correction requests: **hello@aadrikas.space**.
+> **Every letter is a generated AI draft that a human has read.** 243 are
+> cleared for publication; the 22 carrying an automated finding are not, and say
+> so on the page. None of it is participant testimony — the people written to
+> are anonymous dataset contributors who never consented to any of this and
+> cannot answer. Takedown and correction: **hello@aadrikas.space**.
 
 ## Start here
 
@@ -56,9 +58,11 @@ Confidence runs 0.196 to 0.826, median 0.255 — **245 of 265 sit below 0.35**.
 910 deterministic affinity edges, cosine ≥ 0.85 on the nine-dimensional
 prediction distribution, at most five kin each.
 
-Letter QC: **243 clean, 22 flagged** (8 shape/fact, 14 corpus-originality). The
-flagged drafts still ship, carrying a visible editorial-repair warning. Hiding
-them would defeat the point.
+Letter QC: **243 clean, 22 flagged** (8 shape/fact, 14 corpus-originality). All
+265 have been read by a human — the 99 Lonely drafts by a distinct second reader
+as the project commits. The 243 clean drafts are cleared for publication; the 22
+flagged ones are reviewed but held, and ship carrying a visible repair warning.
+Hiding them would defeat the point.
 
 ## Quickstart
 
@@ -109,6 +113,11 @@ uv run python -m letters.generate --all --model minimax/MiniMax-M3 \
   --workers 1 --timeout 60 --transport-retries 1 --delay 3
 uv run python -m letters.qc
 uv run python -m pipeline.corpus.letters --mode private-preview --require-all-generated
+
+# Record completed human review in the corpus. Refuses unless the review queue
+# shows a primary read for all 265, a distinct second read for every Lonely
+# draft, and an approval hash matching the current text.
+uv run python -m pipeline.corpus.letters --mode publication --require-all-generated
 ```
 
 Generation inputs are allowlisted, not free-form: dataset, task, duration,

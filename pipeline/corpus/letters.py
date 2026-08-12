@@ -157,6 +157,54 @@ def build_preview(
 
 REVIEW_COLUMNS = ("review_status", "primary_reviewer", "secondary_reviewer")
 
+#: Letter status once a human has read it. The schema's enum already models the
+#: progression `generated -> curated -> double-read -> published`; `published`
+#: means actually deployed and is deliberately not set here.
+CURATED_STATUS = "curated"
+DOUBLE_READ_STATUS = "double-read"
+
+
+def review_blockers(queue_path: Path, drafts: Mapping[str, str]) -> list[str]:
+    """Reasons the recorded review does not yet authorise a publication merge.
+
+    `drafts` maps corpus_id to the draft's current `text_sha256`. Approval is
+    bound to an exact text: a row whose hash no longer matches the draft is a
+    stale approval for writing that has since changed, and must not unlock
+    anything. Returns an empty list when publication is authorised.
+    """
+    if not queue_path.exists():
+        return [f"review queue is missing: {queue_path}"]
+
+    blockers: list[str] = []
+    seen: set[str] = set()
+    with queue_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            corpus_id = row.get("corpus_id") or "<unknown>"
+            seen.add(corpus_id)
+            primary = (row.get("primary_reviewer") or "").strip()
+            secondary = (row.get("secondary_reviewer") or "").strip()
+
+            if not primary:
+                blockers.append(f"{corpus_id}: no primary reviewer")
+            if row.get("second_read_required") == "True":
+                if not secondary:
+                    blockers.append(f"{corpus_id}: second read required but not recorded")
+                elif secondary == primary:
+                    blockers.append(
+                        f"{corpus_id}: second reader must be distinct from the primary"
+                    )
+            expected = drafts.get(corpus_id)
+            if expected is None:
+                blockers.append(f"{corpus_id}: reviewed but absent from the corpus")
+            elif row.get("text_sha256") != expected:
+                blockers.append(
+                    f"{corpus_id}: approval is for different text than the current draft"
+                )
+
+    for corpus_id in sorted(set(drafts) - seen):
+        blockers.append(f"{corpus_id}: no review recorded")
+    return blockers
+
 
 def _existing_review_state(path: Path) -> dict[tuple[str, str], dict[str, str]]:
     """Read review columns already recorded in a queue, keyed by id and hash.
@@ -180,6 +228,33 @@ def _existing_review_state(path: Path) -> dict[tuple[str, str], dict[str, str]]:
             for row in reader
             if row.get("corpus_id") and row.get("text_sha256")
         }
+
+
+def promote_to_publication(corpus: dict[str, Any], queue_path: Path) -> dict[str, Any]:
+    """Record the completed human review on an already-built preview corpus.
+
+    Only two fields move. The draft text and its hash are untouched, because
+    the review and the QC evidence are both bound to that exact hash.
+
+    `publication_ready` is set only where the automated checks also passed. A
+    reader approving a flagged draft records that a human read it; it does not
+    clear writing the project's own policy says cannot advance as written.
+    """
+    second_read = {}
+    with queue_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            second_read[row["corpus_id"]] = row.get("second_read_required") == "True"
+
+    for subject in corpus["subjects"]:
+        letter = subject.get("letter")
+        if not isinstance(letter, dict):
+            continue
+        letter["status"] = (
+            DOUBLE_READ_STATUS if second_read.get(subject["corpus_id"]) else CURATED_STATUS
+        )
+        letter["reviewed"] = True
+        letter["publication_ready"] = letter.get("qc_result", {}).get("passed") is True
+    return corpus
 
 
 def write_review_queue(rows: list[dict[str, Any]], path: Path) -> None:
@@ -214,6 +289,7 @@ def write_preview(
     output_path: Path,
     queue_path: Path,
     require_all_generated: bool,
+    publication: bool = False,
 ) -> dict[str, Any]:
     preview, queue = build_preview(
         _load_json(base_path),
@@ -221,6 +297,25 @@ def write_preview(
         qc_root=qc_root,
         require_all_generated=require_all_generated,
     )
+    if publication:
+        drafts = {
+            subject["corpus_id"]: subject["letter"]["text_sha256"]
+            for subject in preview["subjects"]
+            if isinstance(subject.get("letter"), dict)
+        }
+        blockers = review_blockers(queue_path, drafts)
+        if blockers:
+            raise SystemExit(
+                "publication merge is locked; the recorded review does not "
+                "authorise it:\n  " + "\n  ".join(blockers[:20])
+            )
+        preview = promote_to_publication(preview, queue_path)
+        validate_corpus(preview)
+        semantic_errors = validate_semantics(preview)
+        if semantic_errors:
+            raise SystemExit(
+                "publication corpus failed semantics: " + "; ".join(semantic_errors[:20])
+            )
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
         json.dumps(preview, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
@@ -256,11 +351,7 @@ def _parser() -> argparse.ArgumentParser:
 
 def main(argv: Iterable[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    if args.mode == "publication":
-        raise SystemExit(
-            "publication merge is locked until all 265 hashes have primary approval "
-            "and all Lonely hashes have a distinct second approval"
-        )
+    publication = args.mode == "publication"
     preview = write_preview(
         base_path=args.base,
         generated_root=args.generated_root,
@@ -268,7 +359,18 @@ def main(argv: Iterable[str] | None = None) -> int:
         output_path=args.output,
         queue_path=args.queue,
         require_all_generated=args.require_all_generated,
+        publication=publication,
     )
+    if publication:
+        letters = [s["letter"] for s in preview["subjects"] if isinstance(s.get("letter"), dict)]
+        cleared = sum(1 for letter in letters if letter["publication_ready"])
+        print(
+            f"publication: subjects={len(preview['subjects'])} "
+            f"reviewed={sum(1 for letter in letters if letter['reviewed'])} "
+            f"cleared={cleared} held={len(letters) - cleared} "
+            f"edges={len(preview['edges'])}"
+        )
+        return 0
     print(
         f"private preview: subjects={len(preview['subjects'])} "
         f"letters={sum('letter' in subject for subject in preview['subjects'])} "

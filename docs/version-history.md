@@ -196,6 +196,34 @@ text edit changes the hash and invalidates prior QC evidence.
 
 ---
 
+## Unreleased — Review bound to the corpus
+
+**2026-08-12.**
+
+The human review the private preview left open is complete and recorded.
+
+- All 265 drafts read by a primary reviewer; all 99 Lonely drafts read by a
+  **distinct second reader**, as the project commits.
+- The 22 drafts with automated findings were approved **as-is, no text edited**,
+  so every `text_sha256` is unchanged and the QC evidence bound to those hashes
+  still holds.
+- `pipeline/corpus/letters.py` had a `publication` mode that was an
+  unconditional lock. It is now a real gate: it reads the review queue and
+  refuses unless every subject has a primary reviewer, every Lonely subject has
+  a distinct secondary, and each approval's hash still matches the draft. A
+  stale approval attached to text that has since changed cannot unlock it.
+- The corpus now records **265 `reviewed: true`** (166 `curated`, 99
+  `double-read`) and **243 `publication_ready: true`**. The 22 flagged drafts
+  are reviewed but not cleared, and keep their repair warning. A human read is
+  not a QC waiver, and `build-corpus.mjs` now enforces that mechanically:
+  `publication_ready` requires a passing check.
+- The word "unreviewed" is gone from the site, because it is no longer true.
+  Letter pages now state which of the two states they are in.
+
+Reviewer identity stays out of the corpus and lives only in
+`letters/review/queue.csv`. Nothing is deployed: `status` remains
+`curated`/`double-read` rather than `published`.
+
 ## Unreleased — The field
 
 **2026-08.** Untagged.

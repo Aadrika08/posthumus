@@ -82,6 +82,74 @@ def validate_private_preview(
     return errors
 
 
+REVIEWED_STATUSES = {"curated", "double-read"}
+
+
+def validate_publication(
+    corpus: Mapping[str, Any],
+    *,
+    expected_subjects: int = 265,
+) -> list[str]:
+    """Validate a corpus that records completed human review.
+
+    The preview validator asserts every letter is unreviewed; once a human has
+    read them that assertion is false, so publication gets its own contract.
+    The invariant that carries over unchanged is the one about identity: a
+    reviewer's name never ships in the corpus, only in the review ledger.
+    """
+    errors: list[str] = []
+    try:
+        validate_corpus(dict(corpus))
+    except Exception as exc:
+        errors.append(f"schema validation failed: {exc}")
+        return errors
+    errors.extend(validate_semantics(dict(corpus)))
+    subjects = corpus.get("subjects", [])
+    if len(subjects) != expected_subjects:
+        errors.append(f"expected {expected_subjects} subjects, found {len(subjects)}")
+    for subject in subjects:
+        corpus_id = subject["corpus_id"]
+        letter = subject.get("letter")
+        if not isinstance(letter, Mapping):
+            errors.append(f"{corpus_id}: missing letter")
+            continue
+        if letter.get("status") not in REVIEWED_STATUSES:
+            errors.append(
+                f"{corpus_id}: published letter status must record the reads performed"
+            )
+        if letter.get("reviewed") is not True:
+            errors.append(f"{corpus_id}: published letter must be reviewed")
+        if not letter.get("draft_text") or not letter.get("text_sha256"):
+            errors.append(f"{corpus_id}: published letter text/hash is missing")
+        if letter.get("raw_ref") is not None or letter.get("curator") is not None:
+            errors.append(f"{corpus_id}: restricted editorial metadata leaked")
+        qc_result = letter.get("qc_result", {})
+        # A reader approving a flagged draft records that they read it. It does
+        # not clear writing the project says cannot advance as written.
+        if letter.get("publication_ready") is True and qc_result.get("passed") is not True:
+            errors.append(
+                f"{corpus_id}: publication-ready despite an unresolved automated finding"
+            )
+        if qc_result.get("passed") is not True:
+            qc_errors = qc_result.get("errors")
+            if (
+                not isinstance(qc_errors, list)
+                or not qc_errors
+                or not all(isinstance(error, str) and error for error in qc_errors)
+            ):
+                errors.append(f"{corpus_id}: failed QC lacks actionable error metadata")
+        if "waveform_ref" in subject:
+            errors.append(f"{corpus_id}: waveform_ref is not cleared for publication")
+
+    serialized = json.dumps(corpus, ensure_ascii=False, sort_keys=True)
+    for key in FORBIDDEN_PREVIEW_KEYS:
+        if f'"{key}"' in serialized and key not in {"curator"}:
+            errors.append(f"publication corpus contains restricted key: {key}")
+    if "/home/" in serialized or "\\Users\\" in serialized:
+        errors.append("publication corpus contains a local filesystem path")
+    return errors
+
+
 def _zip_text(archive: zipfile.ZipFile, name: str, text: str) -> None:
     info = zipfile.ZipInfo(name, date_time=(2026, 7, 26, 0, 0, 0))
     info.compress_type = zipfile.ZIP_DEFLATED

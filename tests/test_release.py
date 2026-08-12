@@ -2,7 +2,7 @@ from copy import deepcopy
 
 from letters.inputs import sha256_text
 from pipeline.corpus.fixtures.fake_corpus import build_fake_corpus
-from pipeline.release import validate_private_preview
+from pipeline.release import validate_private_preview, validate_publication
 
 
 def _preview_fixture():
@@ -64,3 +64,40 @@ def test_private_preview_rejects_failed_qc_without_error_metadata():
 
     errors = validate_private_preview(corpus, expected_subjects=3)
     assert any("actionable error metadata" in error for error in errors)
+
+
+def _reviewed_fixture(*, passed=True):
+    corpus = _preview_fixture()
+    for subject in corpus["subjects"]:
+        subject["letter"]["status"] = "curated"
+        subject["letter"]["reviewed"] = True
+        subject["letter"]["publication_ready"] = passed
+        subject["letter"]["qc_result"]["passed"] = passed
+        if not passed:
+            subject["letter"]["qc_result"]["errors"] = ["word count out of contract"]
+    return corpus
+
+
+def test_publication_validator_accepts_a_reviewed_corpus():
+    assert validate_publication(_reviewed_fixture(), expected_subjects=3) == []
+
+
+def test_publication_validator_rejects_an_unreviewed_corpus():
+    errors = validate_publication(_preview_fixture(), expected_subjects=3)
+    assert any("must be reviewed" in error for error in errors)
+
+
+def test_publication_validator_rejects_clearing_a_flagged_draft():
+    """The gate that stops a human read being mistaken for a QC waiver."""
+    corpus = _reviewed_fixture(passed=False)
+    for subject in corpus["subjects"]:
+        subject["letter"]["publication_ready"] = True
+    errors = validate_publication(corpus, expected_subjects=3)
+    assert any("unresolved automated finding" in error for error in errors)
+
+
+def test_publication_validator_still_forbids_reviewer_identity():
+    corpus = _reviewed_fixture()
+    corpus["subjects"][0]["letter"]["curator"] = "a reviewer"
+    errors = validate_publication(corpus, expected_subjects=3)
+    assert any("editorial metadata leaked" in error for error in errors)

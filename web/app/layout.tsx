@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s — Posthumous",
   },
   description:
-    "265 anonymous participants in open EEG datasets, drawn at one bit, and the unreviewed letters a weak classifier addressed to them.",
+    "265 anonymous participants in open EEG datasets, drawn at one bit, and the letters a weak classifier addressed to them.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

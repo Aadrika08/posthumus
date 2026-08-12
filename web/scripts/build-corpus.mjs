@@ -85,14 +85,20 @@ for (const subject of corpus.subjects) {
   }
   seenCorpusIds.add(subject.corpus_id);
   const letter = subject.letter;
+  // The review state a letter is allowed to be in. `generated` must still be
+  // unreviewed; once a human has read it the status carries which reads
+  // happened, and the schema's `published` is reserved for actual deployment.
+  const reviewedStatuses = new Set(["curated", "double-read"]);
+  const statusAgreesWithReview =
+    (letter?.status === "generated" && letter.reviewed === false) ||
+    (reviewedStatuses.has(letter?.status) && letter.reviewed === true);
   if (
     !letter ||
-    letter.status !== "generated" ||
+    !statusAgreesWithReview ||
     typeof letter.draft_text !== "string" ||
     letter.draft_text.length === 0 ||
     !/^[0-9a-f]{64}$/.test(letter.text_sha256 ?? "") ||
-    letter.reviewed !== false ||
-    letter.publication_ready !== false ||
+    typeof letter.publication_ready !== "boolean" ||
     typeof letter.qc_result?.passed !== "boolean" ||
     (letter.qc_result.passed === false &&
       (!Array.isArray(letter.qc_result.errors) ||
@@ -101,7 +107,18 @@ for (const subject of corpus.subjects) {
           (error) => typeof error !== "string" || error.length === 0,
         )))
   ) {
-    previewFailures.push(`${expectedCorpusId}: incomplete or unsafe preview letter`);
+    previewFailures.push(`${expectedCorpusId}: incomplete or unsafe letter`);
+  }
+  // The gate that matters most: a draft the automated checks rejected can
+  // never be marked cleared for publication, whatever a merge claims. A human
+  // approving it records that they read it, not that the finding went away.
+  if (
+    letter?.publication_ready === true &&
+    (letter.reviewed !== true || letter.qc_result?.passed !== true)
+  ) {
+    previewFailures.push(
+      `${expectedCorpusId}: marked publication-ready without review and a passing check`,
+    );
   }
   if ("waveform_ref" in subject || "source_recordings" in (subject.provenance ?? {})) {
     previewFailures.push(`${expectedCorpusId}: restricted source/waveform metadata leaked`);

@@ -4,7 +4,12 @@ import json
 import pytest
 
 from letters.inputs import build_input_packet, sha256_text
-from pipeline.corpus.letters import build_preview, write_review_queue
+from pipeline.corpus.letters import (
+    build_preview,
+    promote_to_publication,
+    review_blockers,
+    write_review_queue,
+)
 from pipeline.corpus.validator import SCHEMA_VERSION, validate_semantics
 
 
@@ -251,3 +256,86 @@ def test_regenerating_the_queue_resets_review_when_the_text_changed(tmp_path):
     assert after[0]["review_status"] == "unreviewed"
     assert after[0]["primary_reviewer"] == ""
     assert after[0]["secondary_reviewer"] == ""
+
+
+def _queue_file(tmp_path, rows):
+    path = tmp_path / "queue.csv"
+    fields = [
+        "corpus_id", "cohort", "subject_id", "text_sha256", "qc_status",
+        "review_status", "primary_reviewer", "secondary_reviewer",
+        "second_read_required",
+    ]
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return path
+
+
+def _row(**overrides):
+    row = {
+        "corpus_id": "lonely/sub-01", "cohort": "lonely", "subject_id": "sub-01",
+        "text_sha256": "a" * 64, "qc_status": "pass", "review_status": "reviewed",
+        "primary_reviewer": "reader one", "secondary_reviewer": "reader two",
+        "second_read_required": "True",
+    }
+    row.update(overrides)
+    return row
+
+
+def test_publication_gate_opens_when_every_read_is_recorded(tmp_path):
+    queue = _queue_file(tmp_path, [_row()])
+    assert review_blockers(queue, {"lonely/sub-01": "a" * 64}) == []
+
+
+def test_publication_gate_requires_a_second_read_for_lonely(tmp_path):
+    queue = _queue_file(tmp_path, [_row(secondary_reviewer="")])
+    blockers = review_blockers(queue, {"lonely/sub-01": "a" * 64})
+    assert any("second read required" in blocker for blocker in blockers)
+
+
+def test_publication_gate_requires_the_second_reader_to_be_distinct(tmp_path):
+    """The commitment is a second *reader*, not a second signature."""
+    queue = _queue_file(tmp_path, [_row(secondary_reviewer="reader one")])
+    blockers = review_blockers(queue, {"lonely/sub-01": "a" * 64})
+    assert any("distinct" in blocker for blocker in blockers)
+
+
+def test_publication_gate_rejects_an_approval_for_different_text(tmp_path):
+    """Approval is bound to an exact hash; edited text voids it."""
+    queue = _queue_file(tmp_path, [_row()])
+    blockers = review_blockers(queue, {"lonely/sub-01": "b" * 64})
+    assert any("different text" in blocker for blocker in blockers)
+
+
+def test_publication_gate_rejects_an_unreviewed_subject(tmp_path):
+    queue = _queue_file(tmp_path, [_row()])
+    blockers = review_blockers(queue, {"lonely/sub-01": "a" * 64, "counters/S0": "c" * 64})
+    assert any("no review recorded" in blocker for blocker in blockers)
+
+
+def test_promotion_clears_only_drafts_that_also_passed_qc(tmp_path):
+    """A human approving a flagged draft is a read, not a waiver."""
+    queue = _queue_file(tmp_path, [
+        _row(),
+        _row(corpus_id="counters/S0", cohort="counters", subject_id="S0",
+             second_read_required="False", secondary_reviewer=""),
+    ])
+    corpus = {"subjects": [
+        {"corpus_id": "lonely/sub-01",
+         "letter": {"status": "generated", "reviewed": False,
+                    "publication_ready": False, "qc_result": {"passed": False}}},
+        {"corpus_id": "counters/S0",
+         "letter": {"status": "generated", "reviewed": False,
+                    "publication_ready": False, "qc_result": {"passed": True}}},
+    ]}
+    promoted = promote_to_publication(corpus, queue)
+    flagged, clean = (s["letter"] for s in promoted["subjects"])
+
+    assert flagged["status"] == "double-read"      # both reads happened
+    assert flagged["reviewed"] is True
+    assert flagged["publication_ready"] is False   # but the finding stands
+
+    assert clean["status"] == "curated"
+    assert clean["reviewed"] is True
+    assert clean["publication_ready"] is True

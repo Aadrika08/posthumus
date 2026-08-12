@@ -94,6 +94,7 @@ for (const cohort of cohorts) {
   check(`/${cohort}`, `cohort:${cohort}`);
 }
 
+let heldPages = 0;
 for (const subject of subjects) {
   const route = posix.join("/", subject.cohort, subject.subject_id);
   check(route, `subject:${subject.subject_id}`);
@@ -101,10 +102,12 @@ for (const subject of subjects) {
   if (!outputFile) continue;
 
   const page = readFileSync(outputFile, "utf-8").toLowerCase();
+  // What must be true of every letter regardless of review state. "unreviewed"
+  // was here until a human read all 265; asserting it now would require the
+  // pages to state something false. What replaces it is narrower and still
+  // holds: a machine wrote it, it is a draft, and it is not testimony.
   const requiredDisclosure = [
-    "private preview",
     "generated",
-    "unreviewed",
     "ai draft",
     "not participant testimony",
     "hello@aadrikas.space",
@@ -119,11 +122,34 @@ for (const subject of subjects) {
     "forthcoming",
     "placeholder",
     "a letter will be written",
+    // No longer true of any letter, so it must not appear anywhere.
+    "unreviewed",
   ]) {
     if (page.includes(forbiddenPhrase)) {
       contractFailures.push(`${route}: contains forbidden placeholder copy: ${forbiddenPhrase}`);
     }
   }
+
+  // The 22 flagged drafts are reviewed but not cleared. A page must never
+  // assert both, and the split has to match the corpus rather than the copy.
+  const held = page.includes("held for editorial repair");
+  const claimsUncleared = page.includes("not cleared for publication");
+  if (subject.letter?.publication_ready === true && (held || claimsUncleared)) {
+    contractFailures.push(`${route}: cleared for publication but shows a hold`);
+  }
+  if (subject.letter?.publication_ready !== true && !claimsUncleared) {
+    contractFailures.push(`${route}: not cleared for publication but does not say so`);
+  }
+  if (held) heldPages += 1;
+}
+
+const expectedHeld = subjects.filter(
+  (subject) => subject.letter?.publication_ready !== true,
+).length;
+if (heldPages !== expectedHeld) {
+  contractFailures.push(
+    `expected ${expectedHeld} pages held for repair, found ${heldPages}`,
+  );
 }
 
 if (missing.length > 0 || contractFailures.length > 0) {

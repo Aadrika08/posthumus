@@ -57,6 +57,9 @@ export default async function LetterPage({
   const confidence = prediction?.mean_confidence ?? 0;
   const dominant = prediction?.dominant_emotion;
   const uncertain = confidence < UNCERTAIN_BELOW;
+  // Cleared for publication: a human read it *and* the automated checks passed.
+  // A reader approving a flagged draft records the read, not a waiver.
+  const cleared = subject.letter?.publication_ready === true;
   const provenance = subject.provenance as Record<string, unknown>;
   const minutes = Math.round(subject.duration_seconds / 60);
 
@@ -99,12 +102,20 @@ export default async function LetterPage({
         </div>
       </section>
 
-      <section className="section--tight" aria-label="Private preview disclosure">
+      {/* One sentence can no longer cover both groups. A human has now read
+          every draft, but 22 carry an automated finding and are not cleared as
+          written — so the disclosure states which of the two this page is. */}
+      <section className="section--tight" aria-label="Draft disclosure">
         <div className="disclose">
-          <strong>Private preview — generated, unreviewed AI draft.</strong>
+          <strong>
+            Generated AI draft, read and approved by a human
+            {cleared ? "." : ", not cleared for publication as written."}
+          </strong>
           <p>
-            This is not participant testimony and is not publication-ready. To
-            request withdrawal or correction, contact{" "}
+            A machine wrote this and a person read it. That is not the same as
+            {" "}
+            {subject.subject_id} having written or agreed to it: it is not
+            participant testimony. To request withdrawal or correction, contact{" "}
             <a className="link" href="mailto:hello@aadrikas.space">
               hello@aadrikas.space
             </a>
@@ -129,7 +140,7 @@ export default async function LetterPage({
                 )}
                 <p className="letter__body">{subject.letter.draft_text}</p>
                 <p className="letter__sign">
-                  generated draft · unreviewed ·{" "}
+                  generated draft · {cleared ? "reviewed" : "reviewed, held"} ·{" "}
                   {subject.letter.model_version ?? "model recorded in provenance"}
                   {subject.letter.qc_result?.word_count
                     ? ` · ${subject.letter.qc_result.word_count} words`
@@ -142,8 +153,7 @@ export default async function LetterPage({
                   No generated draft is available for this participant yet.
                 </p>
                 <p className="letter__sign">
-                  This private preview remains explicitly unreviewed and does
-                  not speak for the participant.
+                  Nothing here speaks for the participant.
                 </p>
               </>
             )}

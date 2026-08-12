@@ -68,9 +68,8 @@ export function SiteFooter() {
     <footer className="shell">
       <div className="foot">
         <p>
-          Private preview. Every letter here is a generated, unreviewed AI
-          draft. It is not participant testimony, not a diagnosis, and not
-          publication-ready.
+          Every letter here is a generated AI draft that a human has read. It
+          is not participant testimony, and it is not a diagnosis.
         </p>
         <p>
           Participants are anonymous contributors to open EEG datasets and did

@@ -53,9 +53,12 @@ export interface Subject {
     };
   };
   letter?: {
+    /** generated | curated | double-read | published | withdrawn | suppressed */
     status: string;
     draft_text?: string | null;
     reviewed?: boolean;
+    /** Cleared to publish: reviewed *and* the automated checks passed. */
+    publication_ready?: boolean;
     model_version?: string | null;
     prompt_version?: string | null;
     text_sha256?: string | null;

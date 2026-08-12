@@ -98,7 +98,9 @@ export default function AboutPage() {
           that every prediction is a guess.
         </p>
         <p>
-          Preview letters are generated, unreviewed AI drafts. They are not
+          Letters are generated AI drafts. Every one has now been read by a
+          human, and the 22 carrying an automated finding are not cleared for
+          publication as written. They are not
           participant testimony and are not publication-ready.
         </p>
 
