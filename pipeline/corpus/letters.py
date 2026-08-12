@@ -155,6 +155,33 @@ def build_preview(
     return preview, queue
 
 
+REVIEW_COLUMNS = ("review_status", "primary_reviewer", "secondary_reviewer")
+
+
+def _existing_review_state(path: Path) -> dict[tuple[str, str], dict[str, str]]:
+    """Read review columns already recorded in a queue, keyed by id and hash.
+
+    Human review is the one artifact in this pipeline that a rerun cannot
+    reproduce, so a regenerated queue has to carry it forward. The key includes
+    `text_sha256` on purpose: a draft whose text changed is a different draft,
+    and the project's rule is that any edit invalidates prior QC and review
+    evidence. Such a row simply misses the lookup and resets to unreviewed.
+    """
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames or not set(REVIEW_COLUMNS) <= set(reader.fieldnames):
+            return {}
+        return {
+            (row["corpus_id"], row["text_sha256"]): {
+                column: (row.get(column) or "") for column in REVIEW_COLUMNS
+            }
+            for row in reader
+            if row.get("corpus_id") and row.get("text_sha256")
+        }
+
+
 def write_review_queue(rows: list[dict[str, Any]], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = [
@@ -168,6 +195,11 @@ def write_review_queue(rows: list[dict[str, Any]], path: Path) -> None:
         "secondary_reviewer",
         "second_read_required",
     ]
+    carried = _existing_review_state(path)
+    for row in rows:
+        recorded = carried.get((row["corpus_id"], row["text_sha256"]))
+        if recorded:
+            row.update(recorded)
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()

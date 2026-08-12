@@ -83,7 +83,7 @@ Each becomes one **volume** in the final work.
 aspirational; additional volumes require the same rights, availability, and
 channel-compatibility gate. The original seven-cohort, ~620-subject estimate is
 superseded by the v0.1 inventory and is documented in the v0.4 closure report at
-`docs/releases/v0.4.0-final.md`.
+`docs/version-history.md`.
 
 **Historical sketches (excluded from the corpus).** Three cohorts that appeared
 in earlier drafts of this manual are not part of the project:
@@ -153,9 +153,9 @@ DE is the standard for EEG emotion recognition and the most interpretable: each 
 
 ### Model & honest validation
 
-The locked v0.3 classifier is a balanced logistic regression with fixed C=1.0 and a StandardScaler pipeline, evaluated by leave-one-subject-out across the 123 FACED subjects. SVM and shallow MLP were considered and explicitly discarded — see `docs/superpowers/specs/2026-07-01-v0.3-faced-model-design.md`.
+The locked v0.3 classifier is a balanced logistic regression with fixed C=1.0 and a StandardScaler pipeline, evaluated by leave-one-subject-out across the 123 FACED subjects. Neural models — EEGNet and similar — were considered and deferred, on the grounds that they add leakage, calibration and reproducibility risk before the baseline contract is proven; higher accuracy was never the objective. Waiting for SEED/DEAP access before modelling at all was also rejected, as it blocks every model decision on access outside repo control. See `docs/decisions.md`.
 
-Reported metrics from the committed v0.3 model card (`docs/releases/v0.3.0-model-card.md`, 44 664 labeled epochs, 123 LOSO folds):
+Reported metrics from the committed v0.3 model card (`docs/model-card.md`, 44 664 labeled epochs, 123 LOSO folds):
 
 - **Overall accuracy:** 0.1983
 - **Balanced accuracy:** 0.1959
@@ -164,11 +164,11 @@ Reported metrics from the committed v0.3 model card (`docs/releases/v0.3.0-model
 - **Sensitivity overall accuracy without sub091:** 0.1983
 - **Sensitivity balanced accuracy without sub091:** 0.1958
 
-These numbers are at or barely above the 9-class chance baseline of 0.111. The model is an honest, reproducible baseline, **not** an accuracy claim. The art object depends on the wrongness being visible. The model's release card (`docs/releases/v0.4.0-model-card-v2.md`) names the projection-domain limits, the alphabetical-to-locked class-order reconciliation, and the cohort-level confidence profile (most subjects sit below the 0.35 mean-confidence threshold on out-of-training cohorts).
+These numbers are at or barely above the 9-class chance baseline of 0.111. The model is an honest, reproducible baseline, **not** an accuracy claim. The art object depends on the wrongness being visible. The model's release card (`docs/model-card.md`) names the projection-domain limits, the alphabetical-to-locked class-order reconciliation, and the cohort-level confidence profile (most subjects sit below the 0.35 mean-confidence threshold on out-of-training cohorts).
 
-Cross-dataset validation is not yet established. DEAP was deferred on 2026-06-30 (`docs/releases/2026-06-30-deap-replacement-decision.md`) and SEED-V/SEED-VII remain the preferred replacement candidates pending rights and access review. Until a replacement cross-dataset source is approved, the work relies on FACED-only validation plus projection-domain diagnostics.
+Cross-dataset validation is not yet established. DEAP was deferred on 2026-06-30 (`docs/decisions.md`) and SEED-V/SEED-VII remain the preferred replacement candidates pending rights and access review. Until a replacement cross-dataset source is approved, the work relies on FACED-only validation plus projection-domain diagnostics.
 
-Confusion-matrix rows, per-class precision/recall/F1, and the labelled confusion matrix itself appear in `docs/releases/v0.3.0-model-card.md`. The matrix is intentionally honest — diagonal dominance is weak and confusion is broadly distributed across classes.
+Confusion-matrix rows, per-class precision/recall/F1, and the labelled confusion matrix itself appear in `docs/model-card.md`. The matrix is intentionally honest — diagonal dominance is weak and confusion is broadly distributed across classes.
 
 ### Inference on projection datasets
 
@@ -187,7 +187,7 @@ This per-subject summary is the **prediction record** that gets passed to the le
 
 ### Cross-subject emotional kinship (for the visualization)
 
-For every pair of subjects across the corpus, compute the cosine similarity of their prediction distributions (the 9-dimensional vector of how often each emotion was assigned). Pairs with similarity ≥ 0.85 are eligible for the constellation graph. Each subject nominates at most its five strongest candidates; the stored graph is the undirected union of those nominations, and the displayed kin list is capped at five. Subjects with fewer than three threshold-clearing candidates keep an honest smaller list. The deterministic tie-handling, cross-cohort tie-break, global `corpus_id`, and `edge_id` policy are recorded in `docs/releases/v0.4.0-edge-policy.md` and implemented in `pipeline/corpus/edges.py`. The resulting constellation is what creates the inter-cohort web — e.g. an Imager from 2009 linked to a Listener from 2022 because the model believes they felt similarly.
+For every pair of subjects across the corpus, compute the cosine similarity of their prediction distributions (the 9-dimensional vector of how often each emotion was assigned). Pairs with similarity ≥ 0.85 are eligible for the constellation graph. Each subject nominates at most its five strongest candidates; the stored graph is the undirected union of those nominations, and the displayed kin list is capped at five. Subjects with fewer than three threshold-clearing candidates keep an honest smaller list. The deterministic tie-handling, cross-cohort tie-break, global `corpus_id`, and `edge_id` policy are recorded in `docs/edge-policy.md` and implemented in `pipeline/corpus/edges.py`. The resulting constellation is what creates the inter-cohort web — e.g. an Imager from 2009 linked to a Listener from 2022 because the model believes they felt similarly.
 
 ---
 
@@ -222,7 +222,7 @@ The historical voice sketches in earlier drafts of this manual included three ad
 
 - **The Sleepers** (historical sketch, excluded). Sleep-EDF was rejected at v0.1 for the locked 14-channel target (see §III). The voice description (nocturnal, tender, weather-aware, present-tense leaning) is preserved as a placeholder in case a future sleep dataset passes the channel-compatibility gate.
 - **The Watchers** (historical sketch, excluded). RSVP was rejected at v0.1 for the same reason.
-- **The Recovered & the Well** (historical sketch, excluded). The Cuban-COVID reference is unresolvable (`docs/releases/v0.1.0-gate.md`, `docs/superpowers/specs/2026-06-20-letters-to-the-thousand-roadmap-design.md`).
+- **The Recovered & the Well** (historical sketch, excluded). The Cuban-COVID reference is unresolvable: the registered DOI returns 404 and Synapse reports the ID does not exist (`docs/decisions.md`).
 
 ### Quality control
 
@@ -427,7 +427,7 @@ These are real and unresolved. Worth thinking about as you build:
 
 1. **Should the letter writer be named?** **Resolved for the private preview.** Every draft records and displays its model provenance (`minimax/MiniMax-M3` through OpenCode); none is presented as anonymous human testimony.
 2. **Should the model card pages live separately, or be embedded inside each letter?** A toggle ("show the math") might be the right answer.
-3. **Should kin-edges be deterministic, or stochastic each visit?** **Resolved at v0.4** — the policy is deterministic and recorded in `docs/releases/v0.4.0-edge-policy.md` (cosine ≥ 0.85, at most five threshold-clearing kin, globally qualified endpoints, no self-edges, cross-cohort tie-break). Implemented in `pipeline/corpus/edges.py` and consumed by `web/components/Constellation.tsx`.
+3. **Should kin-edges be deterministic, or stochastic each visit?** **Resolved at v0.4** — the policy is deterministic and recorded in `docs/edge-policy.md` (cosine ≥ 0.85, at most five threshold-clearing kin, globally qualified endpoints, no self-edges, cross-cohort tie-break). Implemented in `pipeline/corpus/edges.py` and consumed by `web/components/Constellation.tsx`.
 4. **Should there be a way for living participants (some of these datasets are recent) to claim their letter and respond, or opt out?** **Resolved for preview.** Every subject page and `/about` provide the takedown/correction contact `hello@aadrikas.space`; requests are handled before public release.
 5. **Should the work end at the current 265, or grow as compatible datasets are released?** A "living archive" framing vs. a "fixed corpus" framing. Different art objects.
 

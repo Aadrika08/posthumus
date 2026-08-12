@@ -163,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--manifest",
         type=Path,
-        default=Path("docs/releases/v0.3.0-model-bundle-manifest.json"),
+        default=Path("pipeline/artifacts/model-bundle-manifest.json"),
     )
     parser.add_argument("--output", type=Path)
     parser.add_argument("--limit", type=int)

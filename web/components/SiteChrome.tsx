@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { corpusStats } from "@/lib/corpus";
 
-// The honest headline numbers from docs/releases/v0.3.0-model-card.md. The
+// The honest headline numbers from docs/model-card.md. The
 // classifier is weak on purpose and the chrome says so on every page.
 const ACCURACY = "0.198";
 const CHANCE = "0.111";

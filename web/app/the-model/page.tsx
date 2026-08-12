@@ -3,9 +3,9 @@ import { join } from "node:path";
 
 import DotMeter from "@/components/DotMeter";
 
-const DOCS = join(process.cwd(), "..", "docs", "releases");
+const DOCS = join(process.cwd(), "..", "docs");
 
-// Reported in docs/releases/v0.3.0-model-card.md, leave-one-subject-out.
+// Reported in docs/model-card.md, leave-one-subject-out over 123 FACED subjects.
 const ACCURACY = 0.198;
 const CHANCE = 0.111;
 
@@ -55,7 +55,10 @@ function renderMarkdown(source: string): string {
       } else {
         closeList();
         closeTable();
-        rendered.push("<pre>");
+        // .prose pre scrolls horizontally, and a scrollable region has to be
+        // reachable by keyboard or there is no way to read past the overflow
+        // without a mouse. axe flags this as serious.
+        rendered.push('<pre tabindex="0">');
         inCode = true;
       }
       continue;
@@ -119,9 +122,11 @@ export function generateStaticParams() {
 }
 
 export default function TheModelPage() {
-  const cardV1 = readDoc("v0.3.0-model-card.md");
-  const cardV2 = readDoc("v0.4.0-model-card-v2.md");
-  const edgePolicy = readDoc("v0.4.0-edge-policy.md");
+  // The authored documents, not the generated ones. Metrics reported here are
+  // quoted from pipeline/artifacts/model-card-generated.md, which the training
+  // run writes and must never be hand-edited.
+  const modelCard = readDoc("model-card.md");
+  const edgePolicy = readDoc("edge-policy.md");
 
   return (
     <main className="shell" id="main">
@@ -159,10 +164,8 @@ export default function TheModelPage() {
       </section>
 
       <section className="section prose">
-        <p className="tag">Current model card</p>
-        <div dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV2) }} />
-        <p className="tag tag--spaced">Original model card</p>
-        <div dangerouslySetInnerHTML={{ __html: renderMarkdown(cardV1) }} />
+        <p className="tag">Model card</p>
+        <div dangerouslySetInnerHTML={{ __html: renderMarkdown(modelCard) }} />
         <p className="tag tag--spaced">Kinship edge policy</p>
         <div dangerouslySetInnerHTML={{ __html: renderMarkdown(edgePolicy) }} />
       </section>
